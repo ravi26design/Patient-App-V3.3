@@ -633,6 +633,7 @@
 /* question artwork (rings + line icon) */
 .rq-mid{display:grid;place-items:center;padding:4px 0 6px}
 .rq-art{width:min(190px,52vw);height:auto;display:block}
+.rq-art circle,.rq-art g,.rq-art path{transition:fill .28s ease,stroke .28s ease}
 .rq-mid.sm .rq-art{width:150px}
 .rq-mid.xs .rq-art{width:104px}
 .rq-core{transform-origin:center;animation:rqBreath 4s ease-in-out infinite}

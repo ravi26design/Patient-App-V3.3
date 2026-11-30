@@ -440,8 +440,8 @@ const ACT = {
   /* me */
   'me-remind': el => { S.remind = el.dataset.k; save(); renderMe(); },
   'me-replay': () => { renderIntro(); },
-  'me-logout': () => { if (confirm('Log out of Rudra Health on this device?')) { try { localStorage.removeItem(KEY); } catch (e) { } S = DEFAULT(); $$('.layer').forEach(popLayer); renderOnb(); } },
-  'me-reset': () => { if (confirm('Reset the prototype and clear all data?')) { try { localStorage.removeItem(KEY); } catch (e) { } S = DEFAULT(); $$('.layer').forEach(popLayer); renderOnb(); } }
+  'me-logout': () => { if (confirm('Log out of Rudra Health on this device?')) { const th = S.theme; try { localStorage.removeItem(KEY); } catch (e) { } S = DEFAULT(); if (typeof applyTheme === 'function') applyTheme(th); $$('.layer').forEach(popLayer); renderOnb(); } },
+  'me-reset': () => { if (confirm('Reset the prototype and clear all data?')) { const th = S.theme; try { localStorage.removeItem(KEY); } catch (e) { } S = DEFAULT(); if (typeof applyTheme === 'function') applyTheme(th); $$('.layer').forEach(popLayer); renderOnb(); } }
 };
 document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el) return; const f = ACT[el.dataset.act]; if (f) f(el, e); });
 document.addEventListener('input', e => { if (e.target.id !== 'tsearch') return; const q = e.target.value.trim().toLowerCase(); $$('#tgrid .more-row').forEach(b => { b.hidden = q && !b.dataset.name.includes(q); }); });

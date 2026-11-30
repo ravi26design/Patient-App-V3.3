@@ -252,20 +252,50 @@ const PF_PEOPLE = [
   ['#C97B6F', 'MR', 'Mike R.', 'Sponsor · CPRS', '(323) 555-0117'], ['#8A6FB0', 'DE', 'Dr. Elena Rivera', 'Therapist · LCSW', '(310) 555-0164'],
   ['#D8AD63', 'MS', 'Mom (Sarah M.)', 'Family', '(562) 555-0193'], ['#5E8560', 'JP', 'Jack P.', 'Supportive friend', '(213) 555-0175']
 ];
+/* "What helps me": the options a person can pick from, and which are chosen */
+const HELP_OPTS = [
+  { id: 'walk', i: 'run', c: 'g', t: 'Go for a walk' }, { id: 'call', i: 'phone', c: 'b', t: 'Call someone I trust' },
+  { id: 'music', i: 'music', c: 'a', t: 'Listen to music' }, { id: 'breath', i: 'wind', c: 'r', t: 'Breathing exercise' },
+  { id: 'shower', i: 'shower', c: 'b', t: 'Take a shower' }, { id: 'nature', i: 'leaf', c: 'g', t: 'Spend time in nature' },
+  { id: 'sun', i: 'sun', c: 'a', t: 'Get some sunlight' }, { id: 'water', i: 'drop', c: 'b', t: 'Drink a glass of water' },
+  { id: 'journal', i: 'book', c: 'a', t: 'Write in a journal' }, { id: 'game', i: 'game', c: 'r', t: 'Play a game' },
+  { id: 'pet', i: 'paw', c: 'g', t: 'Spend time with a pet' }, { id: 'rest', i: 'moon', c: 'b', t: 'Rest or take a nap' },
+  { id: 'move', i: 'dumbbell', c: 'r', t: 'Stretch or work out' }, { id: 'meeting', i: 'pin', c: 'g', t: 'Go to a meeting' }];
+const HELP_DEFAULT = ['walk', 'call', 'music', 'breath'];
+const helpIds = () => Array.isArray(S.helps) ? S.helps : HELP_DEFAULT;
+const helpSel = () => helpIds().map(id => HELP_OPTS.find(o => o.id === id)).filter(Boolean);
+function helpsEdit() {
+  let draft = helpIds().slice();
+  const row = (o, on) => `<button class="hpc hp-${o.c} ${on ? 'sel' : ''}" data-hid="${o.id}"><span class="hpc-ic">${ic(o.i, 24, 1.7)}</span><b>${o.t}</b><i>${ic('check', 14, 3)}</i></button>`;
+  const draw = () => {
+    const sel = draft.map(id => HELP_OPTS.find(o => o.id === id)).filter(Boolean), more = HELP_OPTS.filter(o => !draft.includes(o.id));
+    $('#hp-body', l).innerHTML = `<h3 class="pa-h">Your choices</h3>${sel.length ? `<div class="hp-grid">${sel.map(o => row(o, true)).join('')}</div>` : '<p class="step-p">Nothing picked yet. Choose a few below.</p>'}
+      ${more.length ? `<h3 class="pa-h">More ideas</h3><div class="hp-grid">${more.map(o => row(o, false)).join('')}</div>` : ''}`;
+  };
+  const l = pushLayer(`<div class="layer-top"><button class="icon-btn" data-act="close-layer" aria-label="Back">${ic('back', 20)}</button></div><div class="pad"><div class="wal-top" style="padding:0 0 6px"><h1>What helps me</h1></div>
+    <p class="step-p" style="margin:0 0 4px">Pick the things that help when things get hard. They show on your profile.</p><div id="hp-body"></div></div>
+    <div class="ci-foot"><button class="btn" id="hp-done">Done</button></div>`, 'pa-layer hp-layer');
+  draw();
+  l.addEventListener('click', e => {
+    const b = e.target.closest('[data-hid]');
+    if (b) { const id = b.dataset.hid, i = draft.indexOf(id); if (i >= 0) draft.splice(i, 1); else draft.push(id); draw(); return; }
+    if (e.target.closest('#hp-done')) { S.helps = draft; save(); popLayer(l); renderMe(); toast('Saved'); }
+  });
+}
 function renderMe() {
   const full = [S.name, S.last].filter(Boolean).join(' ') || 'Friend', name = esc(full), ini = esc(full.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'R');
   const since = fmtD(new Date(Date.now() - (Math.max(1, S.day || 1) - 1) * 864e5));
   const meds = S.meds && S.meds.length ? S.meds : ['Suboxone 8mg / 2mg'];
-  const helps = [['run', 'g', 'Go for a walk'], ['phone', 'b', 'Call someone I trust'], ['music', 'a', 'Listen to music'], ['wind', 'r', 'Breathing exercise']];
+  const helps = helpSel().map(o => [o.i, o.c, o.t]);
   const care = [['sage', 'Dr', 'Dr. Rivera', 'MOUD Prescriber'], ['purple', 'Th', 'Dr. Chen', 'Therapist · CBT'], ['rose', 'Sp', 'Mike R.', 'Sponsor · CPRS']];
   const menu = [['b', 'book', 'Guides', 'pf-soon', 'Guides'], ['a', 'cap', 'Tutorials', 'pf-soon', 'Tutorials'], ['g', 'gear', 'Settings &amp; Preferences', 'pf-soon', 'Settings'], ['b', 'shield', 'Privacy &amp; Data Sharing', 'pf-soon', 'Privacy'], ['b', 'sparkle', 'App Help Guide', 'me-replay', '']];
   const rem = [['morning', 'Morning', '☕'], ['afternoon', 'Midday', '🥗'], ['evening', 'Evening', '🌙']];
   const lab = (title, extra = '') => `<div class="pf-lab"><span>${title}</span>${extra}</div>`;
   $('#v-me').innerHTML = `<div class="pf-top"><button data-act="tab" data-v="home" aria-label="Back">${ic('back', 22)}</button><h2>My Profile</h2><span></span></div>
     <div class="pf-hero"><span class="pf-hero-av">${avatar(full, 'blue', 104)}</span><h1>${name}</h1><p>Clean since ${since}</p>
-      <div class="pf-tags"><span class="gold">Level 4 · Bloom</span><span class="sage">2,340 XP</span></div></div>
+      <div class="pf-tags"><span class="gold">Level 4 · Bloom</span></div></div>
     ${lab('Medication')}<div class="pf-card">${meds.map(m => `<div class="pf-row"><span class="pf-ic blue">${ic('pill', 20, 1.8)}</span><div><b>${esc(m)}</b><small>Daily · Sublingual · Prescribed by Dr. Rivera</small></div></div>`).join('')}</div>
-    ${lab('What Helps Me', `<button class="pf-edit" data-act="pf-soon" data-t="Edit what helps me" aria-label="Edit what helps me">${ic('pencil', 16, 1.8)}</button>`)}<div class="pf-card">
+    ${lab('What Helps Me', `<button class="pf-edit" data-act="pf-helps-edit" aria-label="Edit what helps me">${ic('pencil', 16, 1.8)}</button>`)}<div class="pf-card">
       <div class="pf-help">${helps.map(([i, c, t]) => `<div class="hp-${c}"><span>${ic(i, 24, 1.7)}</span><b>${t}</b></div>`).join('')}</div></div>
     ${lab('My People', `<button class="pf-add" data-act="pf-add">${ic('plus', 14, 2.4)}Add</button>`)}<div class="pf-card"><p class="pf-sub">Call or text anyone in one tap.</p>
       ${[...PF_PEOPLE, ...(S.people || []).map(x => [x.c, x.i, x.n, x.r, x.p])].map(([c, i, n, r, p]) => { const d = String(p || '').replace(/[^\d+]/g, ''); if (!d) return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${esc(n)}</b><small>${esc(r)}</small></div></div>`; return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><a class="call" href="tel:${d}" aria-label="Call ${n}">${ic('phone', 16, 2)}</a><a class="txt" href="sms:${d}" aria-label="Text ${n}">${ic('sms', 16, 2)}</a></span></div>`; }).join('')}</div>
@@ -533,10 +563,11 @@ function claimPopup() {
 /* ═════════ WALLET — this week ═════════ */
 function applyTheme(t) {
   S.theme = t === 'dark' ? 'dark' : 'light'; save();
+  try { localStorage.setItem('rudra_theme', S.theme); } catch (e) { }
   document.documentElement.dataset.theme = S.theme;
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = S.theme === 'dark' ? '#0F1318' : '#F5F7F9';
 }
-applyTheme(S.theme);
+applyTheme(S.theme || (function () { try { return localStorage.getItem('rudra_theme'); } catch (e) { return null; } })());
 function weekLabel() {
   if (WK.back === 0) return 'This week'; if (WK.back === 1) return 'Last week';
   const d = weekDays(), f = x => fmtD(x);
@@ -591,6 +622,7 @@ Object.assign(ACT, {
     S.people = [...(S.people || []), { n, r: rel, p: ph, e: em, access, i: n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(), c: cols[(S.people || []).length % cols.length] }]; save();
     popLayer(l); renderMe(); toast(n + ' added to My People');
   },
+  'pf-helps-edit': () => helpsEdit(),
   'pf-soon': el => soonScreen(el.dataset.t || 'Coming soon', 'gear', 'Coming soon', 'This part of your profile is on its way.'),
   'md-crisis': () => crisisScreen(),
   'md-urge': el => { $$('.md-layer').forEach(popLayer); setTimeout(() => openTool('urge'), 200); },
@@ -716,7 +748,7 @@ function lcMap() {
     <path d="M0 150 Q45 132 90 148 T175 160 L175 260 L0 260 Z" fill="#CFE3B8"/><rect x="210" y="24" width="90" height="80" rx="6" fill="#CFE3B8"/><path d="M-10 220 Q120 205 310 224 L310 260 L-10 260 Z" fill="#DFE9CE"/>
     <g stroke="#fff" stroke-width="8" fill="none"><path d="M-10 74 L310 66"/><path d="M-10 182 L310 196"/><path d="M92 -10 L108 270"/><path d="M204 -10 L222 270"/></g><g stroke="#fff" stroke-width="4" fill="none"><path d="M-10 126 L310 120"/><path d="M150 -10 L150 270"/></g>
     <g fill="#D9D3C9"><rect x="26" y="86" width="54" height="60" rx="3"/><rect x="118" y="84" width="62" height="62" rx="3"/><rect x="232" y="130" width="58" height="46" rx="3"/><rect x="28" y="200" width="48" height="34" rx="3"/><rect x="120" y="196" width="60" height="40" rx="3"/></g></svg>
-    <img class="lc-img" alt="" src="https://staticmap.openstreetmap.de/staticmap.php?center=45.5152,-122.6784&zoom=16&size=680x560&maptype=mapnik" onerror="this.remove()">
+    <iframe class="lc-img lc-real" title="Map of this place" loading="lazy" tabindex="-1" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=-122.6812,45.5136,-122.6756,45.5168&amp;layer=mapnik"></iframe><span class="lc-attr">© OpenStreetMap</span>
     <span class="lc-pin lc-flag" style="top:50%;left:50%"><span class="lc-pulse"></span><span class="lc-time">30+ min</span>${LC_PIN('#C25445')}</span>
     ${[[33, 24], [64, 31], [42, 73], [72, 62]].map(([t, l]) => `<span class="lc-pin lc-alt" style="top:${t}%;left:${l}%">${LC_PIN('#6E9E80')}</span>`).join('')}</div>`;
 }
@@ -727,7 +759,7 @@ function lcRender() {
   $('#lc-sheet').innerHTML = `<div class="lc-top">${LC.step > 0 ? `<button class="lc-bk" type="button" data-act="lc-back" aria-label="Previous question">${ic('back', 20, 2.4)}</button>` : ''}<div class="lc-bar"><i style="width:${Math.round((LC.step + 1) / total * 100)}%"></i></div><span class="lc-cnt"><b>${LC.step + 1}</b>/${total}</span></div>
     <div class="lc-content">${LC.step === 0 ? `<div class="lc-intro"><p>Rudra noticed you recently spent time here. A few quick questions about places you’ve visited more than once in the past 30 days.</p></div>` : ''}
     <h2 class="lc-q">${it.q}</h2>${it.hint ? `<p class="lc-hint">${it.hint}</p>` : ''}
-    ${it.type === 'slider' ? `<div class="scard lc-scard"><div class="rq-mid">${rqArt(it.key === 'pleasant' ? 'pleasant' : 'confidence')}</div><div class="s-val" id="lc-sv">${it.labels[Lv - 1]}</div><div class="s-row"><input class="s-range lc-range" type="range" min="1" max="5" step="1" value="${Lv}" style="--p:${(Lv - 1) * 25}%" aria-label="${esc(it.q)}"></div><div class="s-lab"><span>${it.labels[0]}</span><span>${it.labels[4]}</span></div></div>` : `<div class="lc-opts">${it.options.map((o, i) => { const t = lcT(o), on = it.type === 'multi' ? Array.isArray(sel) && sel.includes(t) : sel === t;
+    ${it.type === 'slider' ? `<div class="scard lc-scard"><div class="rq-mid">${rqArt(it.key === 'pleasant' ? 'pleasant' : 'confidence', Lv)}</div><div class="s-val" id="lc-sv">${it.labels[Lv - 1]}</div><div class="s-row"><input class="s-range lc-range" type="range" min="1" max="5" step="1" value="${Lv}" style="--p:${(Lv - 1) * 25}%" aria-label="${esc(it.q)}"></div><div class="s-lab"><span>${it.labels[0]}</span><span>${it.labels[4]}</span></div></div>` : `<div class="lc-opts">${it.options.map((o, i) => { const t = lcT(o), on = it.type === 'multi' ? Array.isArray(sel) && sel.includes(t) : sel === t;
       return `<button class="lc-opt${on ? ' on' : ''}" type="button" data-act="lc-pick" data-i="${i}"><span class="lc-oi">${ic((it.icons && it.icons[i]) || 'pin', 20, 1.8)}</span><span class="lc-ot">${esc(t)}</span><span class="lc-ck ${it.type === 'multi' ? 'sq' : ''}">${on ? ic('check', 14, 3.2) : ''}</span></button>`; }).join('')}</div>`}</div>
     <div class="lc-foot"><button class="btn lc-next" type="button" data-act="lc-next"${ok ? '' : ' disabled'}>${last ? 'Submit' : 'Next'}</button></div>`;
 }
@@ -754,14 +786,17 @@ Object.assign(ACT, {
       <div class="lo-btns"><button class="btn ghost lo-cancel" data-act="close-layer">Cancel</button><button class="btn lo-yes" data-act="lo-yes">Yes, log out</button></div></div>`, 'sheet-wrap');
     l.addEventListener('click', e => { if (e.target === l) popLayer(l); });
   },
-  'lo-yes': () => { try { localStorage.removeItem(KEY); } catch (e) { } S = DEFAULT(); $$('.layer').forEach(popLayer); renderOnb(); }
+  'lo-yes': () => { const th = S.theme; try { localStorage.removeItem(KEY); } catch (e) { } S = DEFAULT(); applyTheme(th); $$('.layer').forEach(popLayer); renderOnb(); }
 });
 
 /* location sliders */
 function lcSlide(el) {
   const it = LC_Q[LC.step]; if (!it || it.type !== 'slider') return;
   const L = +el.value; LC.ans[it.key] = it.labels[L - 1]; el.style.setProperty('--p', (L - 1) * 25 + '%');
+  const qa = el.closest('.scard') && el.closest('.scard').querySelector('.rq-art'); if (qa && typeof ilVars === 'function') qa.setAttribute('style', ilVars(it.key === 'pleasant' ? 'pleasant' : 'confidence', L));
   const v = $('#lc-sv'); if (v) v.textContent = it.labels[L - 1]; const n = $('.lc-next'); if (n) n.disabled = false;
+  const art = el.closest('.scard') && el.closest('.scard').querySelector('.rq-art');
+  if (art && typeof ilVars === 'function') art.setAttribute('style', ilVars(it.key === 'pleasant' ? 'pleasant' : 'confidence', L));
 }
 document.addEventListener('input', e => { if (e.target.classList && e.target.classList.contains('lc-range')) lcSlide(e.target); });
 document.addEventListener('pointerup', e => { if (e.target.classList && e.target.classList.contains('lc-range')) lcSlide(e.target); });

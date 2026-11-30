@@ -52,7 +52,7 @@ b,strong{font-weight:500}
 /* ── titles ── */
 .tools-head h1,.wal-top h1,.me-head h1,.tool-hero h1,.lesson h1,.setup h1{font-size:42px;font-weight:400;letter-spacing:-.05em}
 .q-text{font-size:33px;line-height:1.08}
-.q-ctx{color:var(--muted);font-weight:400;text-transform:none;font-size:16px;letter-spacing:0}
+.q-ctx{color:var(--muted);font-weight:400;text-transform:none;font-size:18px;letter-spacing:0}
 .q-sub,.tool-hero p,.onb-copy p{color:var(--muted);font-weight:400}
 .onb-copy h2{font-size:33px;font-weight:400;letter-spacing:-.05em}
 
@@ -591,7 +591,7 @@ h1,h2,h3,.q-text,.step-h{font-weight:400}
 
 
 /* ── preferences: more air, fewer boxes ── */
-.ob-page .step-h{margin-top:26px}
+.ob-page .step-h{margin-top:10px}
 .ob-page .step-p{margin:8px 0 32px}
 .ob-page .fld,.ob-page .pill-row .pill{box-shadow:0 0 0 1px rgba(31,42,55,.05) !important;background:rgba(255,255,255,.9)!important}
 .ob-page .fld:has(#dob){padding:16px 22px 10px;margin-bottom:2px}

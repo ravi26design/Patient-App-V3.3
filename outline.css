@@ -346,3 +346,91 @@ h1,h2,h3,.oh-hey,.oh-hey span,.rd-h1,.rd-h1 .g,.rr-h1,.fx-title,.q-text,.rd-card
 .ob-page .step-p{margin-bottom:14px!important}
 .ob-page .mgrid.med-list,.ob-page .subs.med-list{margin-top:0!important;padding-top:0!important}
 .med-list .sub:not(.med-other) .c-ic{display:inline-flex!important;flex:none}
+.oh-score .rr-num b{font-size:26px!important}
+.oh-score .rr-num small,.oh-score .rr-cap{font-size:10px!important;letter-spacing:.1em!important}
+.rd-result .rr-num b,.oh-score .rr-num b{font-size:26px!important}
+.rd-result .rr-num small,.rd-result .rr-cap,.oh-score .rr-num small,.oh-score .rr-cap{font-size:10px!important;letter-spacing:.1em!important;margin-top:6px!important}
+/* reflection illustration: shape shifts a little with the selected value (--sv 0 calm → 4 intense) */
+.rq-art circle,.rq-art>g{transition:transform .45s cubic-bezier(.3,.7,.2,1),fill .35s ease,stroke .35s ease;transform-box:fill-box;transform-origin:center}
+.rq-art circle:nth-child(1){transform:scale(calc(.9 + var(--sv,0)*.035))}
+.rq-art circle:nth-child(2){transform:scale(calc(.92 + var(--sv,0)*.03))}
+.rq-art .rq-core{transform:scale(calc(.9 + var(--sv,0)*.05))}
+.rq-art>g{transform:scale(calc(.9 + var(--sv,0)*.06)) rotate(calc((var(--sv,0) - 2)*3deg))}
+/* grouped emotions screen */
+.em-list{display:flex;flex-direction:column;gap:12px}
+.em-row{background:#fff!important;border-radius:22px!important;padding:16px 18px 18px!important;text-align:left}
+.em-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.em-ic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#EEF3F8;color:#3E6E9E}
+.em-row .s-q{flex:1;font-size:16px!important;font-weight:600!important;color:#1F2A37;margin:0!important}
+.em-row .s-val{font-size:14px!important;font-weight:600!important;margin:0!important;min-height:0!important;color:#3E6E9E}
+/* onboarding question + daily-reflection question share one type spec */
+.ob-page .step-h,.ob-page .step-h em,.q-wrap .q-text{font-family:var(--f-disp,'Fraunces',serif)!important;font-size:24px!important;line-height:1.22!important;font-weight:500!important;letter-spacing:-.01em!important;font-style:normal!important;color:#1F2A37!important}
+/* options */
+.ob-page .med-list .sub b,.q-wrap .subs .sub b{font-family:'Inter',-apple-system,'Segoe UI',sans-serif!important;font-size:16px!important;line-height:1.35!important;font-weight:500!important;letter-spacing:0!important;color:#1F2A37!important}
+.ob-page .med-list .sub,.q-wrap .subs .sub{padding:18px 20px!important;gap:14px!important}
+/* emotions: show the emotion name on each row, value on the right */
+.q-wrap .scards .em-row .s-q{display:block!important;flex:1;font-family:'Inter',sans-serif!important;font-size:17px!important;font-weight:600!important;color:#1F2A37!important;margin:0!important;text-align:left}
+.q-wrap .scards .em-row .s-val{font-family:'Inter',sans-serif!important;font-size:14px!important;font-weight:600!important;color:#3E6E9E!important;margin:0!important;min-height:0!important;text-align:right;white-space:nowrap}
+.em-row .em-top{margin-bottom:14px}
+.em-depressed{--ec:#4E6FA8;--eb:#E4ECF8}
+.em-angry{--ec:#C0503E;--eb:#FBE6E1}
+.em-anxious{--ec:#B8791A;--eb:#FBEFD6}
+.em-relaxed{--ec:#3F8A5F;--eb:#E0F2E8}
+.em-happy{--ec:#8B5CC6;--eb:#EDE6F8}
+.em-row .em-ic{background:var(--eb)!important;color:var(--ec)!important}
+.q-wrap .scards .em-row .s-val{color:var(--ec)!important}
+/* emotions: colours follow the selected value, like the single-question illustration */
+.em-row{--cta:var(--ilc,#6C9FCC);transition:background .3s}
+.em-row .em-ic{background:var(--ila,#EEF3F8)!important;color:var(--ild,#3E6E9E)!important;transition:background .35s,color .35s}
+.q-wrap .scards .em-row .s-val{color:var(--ild,#3E6E9E)!important;transition:color .35s}
+.em-row .s-range{background:none!important}
+.em-row .s-range::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--ilc,#6C9FCC) var(--p,0%),#DCE3E9 var(--p,0%))!important}
+.em-row .s-range::-webkit-slider-thumb{border-color:var(--ilc,#6C9FCC)!important}
+.em-row .s-range::-moz-range-thumb{border-color:var(--ilc,#6C9FCC)!important}
+.em-row .s-range::-moz-range-progress{background:var(--ilc,#6C9FCC)!important}
+
+/* iPhone 16 style device frame: black bezel, titanium rim, 126x37 Dynamic Island, side buttons */
+@media (min-width:481px){
+  .phone{border:10px solid #050506!important;border-radius:65px!important;
+    box-shadow:0 0 0 1.5px #5A5B60,0 0 0 3px #1B1B1E,0 40px 90px rgba(0,0,0,.28)!important;
+    overflow:hidden}
+  .phone::before{top:11px!important;width:126px!important;height:37px!important;margin-left:-63px!important;border-radius:19px!important;background:#000!important}
+  /* side buttons sit outside the clipped screen, centred on the phone (scaled with it) */
+  html::after{content:"";position:fixed;left:50%;top:50%;width:8px;height:36px;margin:-318px 0 0 -216px;transform-origin:216px 318px;transform:scale(var(--ps,1));border-radius:3px 0 0 3px;background:linear-gradient(90deg,#3A3B40,#1F2024);pointer-events:none;z-index:1;
+    box-shadow:0 74px 0 0 #2A2B2F,0 142px 0 0 #2A2B2F,424px 100px 0 0 #2A2B2F}
+}
+/* What helps me editor */
+.hp-layer .pad{padding-bottom:110px}
+.hp-layer .subs{display:flex;flex-direction:column;gap:12px}
+.hp-layer .sub{text-align:left;width:100%}
+.hp-layer .pa-h{font-size:15px;font-weight:600;color:#6B7785;margin:20px 4px 10px}
+.hp-layer .ci-foot{position:sticky;bottom:0;padding:12px 20px calc(16px + var(--sab,0px))}
+.hp-layer .sub{position:relative}
+.hp-layer .sub>i{display:grid!important;place-items:center;margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #C9D2DC;color:transparent;background:transparent}
+.hp-layer .sub.sel>i{background:#6C9FCC;box-shadow:none;color:#fff}
+.hp-layer .sub.sel{border:1.5px solid #6C9FCC!important}
+/* What helps me editor: card grid */
+.hp-layer .hp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hp-layer .hpc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-height:118px;padding:14px;border-radius:22px;background:var(--p);color:var(--a);border:1.5px solid transparent;text-align:left;width:100%}
+.hp-layer .hpc-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:15px;background:rgba(255,255,255,.7)}
+.hp-layer .hpc b{margin-top:auto;font-size:16px;font-weight:600;line-height:1.25;color:#2B3139;padding-right:4px}
+.hp-layer .hpc>i{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.16);color:transparent}
+.hp-layer .hpc.sel{border-color:var(--a);box-shadow:none}
+.hp-layer .hpc.sel>i{background:var(--a);color:#fff;box-shadow:none}
+.hp-layer .hp-layer .ci-foot{background:linear-gradient(180deg,rgba(0,0,0,0),var(--bg) 35%)}
+.hp-layer .ci-foot{z-index:5;background:var(--bg)!important}
+/* Help sheet: smaller card titles (light + dark) */
+.md-911 b{font-size:18px!important;line-height:1.25!important}
+.md-opt b{font-size:16px!important;line-height:1.3!important}
+.md-911 small,.md-opt small{font-size:13px!important}
+/* Help button: no white outline */
+.nav .nav-help{border-color:transparent!important;background-clip:padding-box!important}
+/* Community cards: slightly smaller titles (light + dark) */
+#v-community .zrm-room2 .zrm-r2-t h2,#v-community .zrm-room2.big .zrm-r2-t h2{font-size:18px!important;line-height:1.25!important}
+#v-community .zrm-room2 .zrm-compose2 b{font-size:17px!important}
+#v-community .zrm-room2 .zrm-compose2 small{font-size:14px!important}
+#v-community .zrm-fc-tx b,.zrm-feedcard .zrm-fc-tx b{font-size:18px!important;line-height:1.25!important}
+/* Real map (OpenStreetMap embed) behind the location sheet */
+.lc-map .lc-real{border:0;pointer-events:none;height:calc(100% + 40px);width:100%}
+.lc-map .lc-attr{position:absolute;right:8px;top:calc(var(--sat,0px) + 4px);z-index:2;font:500 10px var(--f-body,Inter,sans-serif);color:#3A4650;background:rgba(255,255,255,.78);padding:2px 6px;border-radius:6px;pointer-events:none}
+.lc-map .lc-real{position:absolute!important;inset:auto!important;left:-40px!important;top:-24px!important;width:calc(100% + 80px)!important;height:calc(100% + 80px)!important}

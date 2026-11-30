@@ -47,11 +47,23 @@ const RQ_ART = {
   depressed: ['blue', 'cloud'], angry: ['coral', 'flame'], anxious: ['amber', 'pulse'], relaxed: ['sage', 'leaf'], happy: ['amber', 'smile'],
   sleep: ['lav', 'moon'], pain: ['coral', 'bolt'], motivation: ['sage', 'rocket'], confidence: ['blue', 'shield'], unreported: ['lav', 'chat'], substances: ['sage', 'checkc']
 };
-function rqArt(k) {
-  const [tone, icon] = RQ_ART[k] || ['blue', 'sparkle'], [a, b, c, d] = RQ_TONE[tone];
+/* severity-based illustration palette: index 0 (calm / good) → 4 (intense / bad) */
+const SEV_TONE = [
+  ['#E8F2EA', '#D6E7D8', '#A9CBAE', '#2F6B45'],  // calm green
+  ['#EAF1F8', '#D6E4F0', '#A9C4DE', '#2F5D7C'],  // blue
+  ['#FAF2E2', '#F3E3C2', '#E7C88E', '#86560F'],  // amber
+  ['#FCEBDD', '#F7D6BB', '#EFB184', '#9A571C'],  // orange
+  ['#FBEAE6', '#F5D3CC', '#E7A99D', '#9A4136']   // coral / red
+];
+/* 0..4 severity for an item at level L (1..5): high value is worse unless it.inv === false */
+const sevIdx = (k, L) => { const it = ITEMS().find(i => i.k === k); return (it && it.inv === false) ? (5 - L) : (L - 1); };
+const ilVars = (k, L) => { const [a, b, c, d] = SEV_TONE[sevIdx(k, L)]; return `--ila:${a};--ilb:${b};--ilc:${c};--ild:${d};--sv:${sevIdx(k, L)}`; };
+function rqArt(k, L) {
+  const [, icon] = RQ_ART[k] || ['blue', 'sparkle'];
+  if (L == null) L = (typeof CI !== 'undefined' && CI) ? lvl(CI.a, k) : 1;
   const g = icon === 'wave' ? '<path d="M-26 0c9-13 17-13 26 0s17 13 26 0" fill="none" stroke-width="5" stroke-linecap="round"/>'
     : `<g transform="translate(-24 -24) scale(2)" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${P[icon] || P.sparkle || ''}</g>`;
-  return `<svg class="rq-art" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" fill="${a}"/><circle r="72" fill="${b}"/><circle class="rq-core" r="50" fill="${c}"/><g stroke="${d}" color="${d}">${g}</g></svg>`;
+  return `<svg class="rq-art" style="${ilVars(k, L)}" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" style="fill:var(--ila)"/><circle r="72" style="fill:var(--ilb)"/><circle class="rq-core" r="50" style="fill:var(--ilc)"/><g style="stroke:var(--ild);color:var(--ild)">${g}</g></svg>`;
 }
 
 /* ═════════ the screens ═════════ */
@@ -68,12 +80,12 @@ const SCREENS = [
     sl('pleasant', 'Most pleasant moment?', 'Not at all pleasant', 'Extremely pleasant', 'sun', 'amber', '😕', '😄', false),
     sl('sleep', 'Sleep quality?', 'Very poor', 'Excellent', 'moon', 'slate', '😫', '😊', false),
     sl('pain', 'Worst pain?', 'No pain', 'Worst pain', 'bolt', 'coral', '🙂', '😣', true)),
-  grp('emotions', 'Emotions', 'Rate how strong this emotion is right now', null,
-    sl('depressed', 'Depressed?', 'Not at all', 'Extremely', 'cloud', 'slate', '🙂', '😢', true),
-    sl('angry', 'Angry?', 'Not at all', 'Extremely', 'flame', 'coral', '🙂', '😠', true),
-    sl('anxious', 'Anxious?', 'Not at all', 'Extremely', 'pulse', 'amber', '🙂', '😰', true),
-    sl('relaxed', 'Relaxed?', 'Not at all', 'Extremely', 'leaf', 'green', '😐', '😌', false),
-    sl('happy', 'Happy?', 'Not at all', 'Extremely', 'smile', 'amber', '😐', '😄', false)),
+  { id: 'emotions', type: 'sliders', compact: true, ctx: 'Rate how strong each emotion is <strong>right now</strong>', title: 'How are you feeling?', sub: '', items: [
+    sl('depressed', 'Depressed', 'Not at all', 'Extremely', 'cloud', 'slate', '🙂', '😢', true),
+    sl('angry', 'Angry', 'Not at all', 'Extremely', 'flame', 'coral', '🙂', '😠', true),
+    sl('anxious', 'Anxious', 'Not at all', 'Extremely', 'pulse', 'amber', '🙂', '😰', true),
+    sl('relaxed', 'Relaxed', 'Not at all', 'Extremely', 'leaf', 'green', '😐', '😌', false),
+    sl('happy', 'Happy', 'Not at all', 'Extremely', 'smile', 'amber', '😐', '😄', false)] },
   grp('outlook', 'Next week', 'Thinking about the next week…', null,
     sl('motivation', 'Motivation to reduce or avoid non-prescribed opioid use?', 'Not motivated', 'Extremely motivated', 'rocket', 'green', '😐', '🔥', false),
     sl('confidence', 'Confidence you can?', 'Not confident', 'Extremely confident', 'shield', 'blue', '😟', '😎', false)),
@@ -142,7 +154,7 @@ const medName = () => S.meds.length === 1 ? S.meds[0] : S.meds.length > 1 ? 'med
 const lastRaw = () => { const p = S.history[S.history.length - 1]; return p && p.raw ? p.raw : null; };
 const screenTitle = s => s.id === 'meds' ? `Did you take your ${medName()} yesterday (${yesterday()})?` : s.title;
 function screenReady(s) {
-  if (s.type === 'sliders') return true;   // default value is a valid answer
+  if (s.type === 'sliders') return true;   // the default value is a valid answer
   if (s.id === 'meds') return CI.a.meds != null;
   if (s.id === 'unreported') return CI.a.unreported === 'no' || (CI.a.unreported === 'yes' && (CI.a.dates || []).length > 0);
   return !!(CI.a.subs && CI.a.subs.length);
@@ -152,6 +164,13 @@ function bodyHTML(s) {
   if (s.id === 'meds') {
     return `${raw && raw.meds != null ? `<div class="q-memory">Last time: ${MED_OPTS[raw.meds][0]}</div>` : ''}
       <div class="choices">${MED_OPTS.map(([l, i], k) => `<button class="choice ${CI.a.meds === k ? 'sel' : ''}" data-act="ci-pick" data-k="${k}"><span class="c-ic">${ic(i, 26, 1.8)}</span><b>${l}</b></button>`).join('')}</div>`;
+  }
+  if (s.type === 'sliders' && s.compact) {
+    return `<div class="scards em-list">${s.items.map(it => {
+      const L = lvl(CI.a, it.k), lab = labelsFor(it.k);
+      return `<div class="scard em-row" style="${ilVars(it.k, L)}"><div class="em-top"><span class="em-ic">${ic(it.icon, 20, 1.8)}</span><b class="s-q">${it.q}</b><span class="s-val" id="sv-${it.k}">${lab[L - 1]}</span></div>
+        <div class="s-row"><input class="s-range" type="range" min="1" max="5" step="1" value="${L}" data-k="${it.k}" data-s="${s.id}" style="--p:${(L - 1) * 25}%" aria-label="${esc(it.q)}"></div></div>`;
+    }).join('')}</div>`;
   }
   if (s.type === 'sliders') {
     return `<div class="scards">${s.items.map(it => {
@@ -265,7 +284,11 @@ function advance() {
 }
 function sliderInput(el) {
   const L = +el.value, k = el.dataset.k; CI.a[k] = (L - 1) * 2.5; CI.touched[k] = true;
-  el.style.setProperty('--p', (L - 1) * 25 + '%'); $('#sv-' + k, CI.layer).textContent = labelsFor(k)[L - 1]; updateQGauge();
+  el.style.setProperty('--p', (L - 1) * 25 + '%'); $('#sv-' + k, CI.layer).textContent = labelsFor(k)[L - 1];
+  const card = el.closest('.scard'), art = card && card.querySelector('.rq-art');
+  if (art) art.setAttribute('style', ilVars(k, L));
+  if (card && card.classList.contains('em-row')) card.setAttribute('style', ilVars(k, L));
+  updateQGauge();
 }
 function speakScreen() {
   if (!window.speechSynthesis) return toast('Read-aloud isn’t supported on this device');
