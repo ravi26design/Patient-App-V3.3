@@ -435,3 +435,22 @@ h1,h2,h3,.oh-hey,.oh-hey span,.rd-h1,.rd-h1 .g,.rr-h1,.fx-title,.q-text,.rd-card
 .lc-map .lc-attr{position:absolute;right:8px;top:calc(var(--sat,0px) + 4px);z-index:2;font:500 10px var(--f-body,Inter,sans-serif);color:#3A4650;background:rgba(255,255,255,.78);padding:2px 6px;border-radius:6px;pointer-events:none}
 .lc-map .lc-real{position:absolute!important;inset:auto!important;left:-40px!important;top:-24px!important;width:calc(100% + 80px)!important;height:calc(100% + 80px)!important}
 .st-time .st-by{display:block;margin-top:2px;font-size:12px;line-height:1.35;color:#7B8794}
+
+/* Preview size switch (desktop only): Mobile / Tablet */
+#devsw{display:none}
+@media (min-width:481px){
+  #devsw{display:flex;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:100000;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.86);box-shadow:0 4px 18px rgba(0,0,0,.14),inset 0 0 0 1px rgba(0,0,0,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  #devsw button{height:32px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#4A5663;font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer}
+  #devsw button.on{background:#26323D;color:#fff}
+  html[data-theme="dark"] #devsw{background:rgba(40,42,48,.9);box-shadow:0 4px 18px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.08)}
+  html[data-theme="dark"] #devsw button{color:#B7BEC8}
+  html[data-theme="dark"] #devsw button.on{background:#E8EAED;color:#14171B}
+  body{box-sizing:border-box;padding-top:48px}
+  html[data-device="tablet"] .phone{width:768px!important;height:1024px!important;border-width:12px!important;border-radius:44px!important}
+  html[data-device="tablet"] .phone::before{display:none!important}
+  html[data-device="tablet"]::after{display:none!important}
+}
+/* Tablet preview: bigger Recovery Score number, sitting a little higher in the gauge */
+html[data-device="tablet"] .oh-score .rr-num b,html[data-device="tablet"] .rd-result .rr-num b{font-size:42px!important;line-height:1!important}
+html[data-device="tablet"] .oh-score .rr-num,html[data-device="tablet"] .rd-result .rr-num{bottom:46px!important}
+html[data-device="tablet"] .oh-score .rr-num small,html[data-device="tablet"] .oh-score .rr-cap,html[data-device="tablet"] .rd-result .rr-cap{font-size:12px!important;margin-top:8px!important}
