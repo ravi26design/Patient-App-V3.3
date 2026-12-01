@@ -350,7 +350,6 @@ html[data-theme="dark"] .add-b,html[data-theme="dark"] .zp1-cta,html[data-theme=
 html[data-theme="dark"] .pa-f.on{color:#0B0B0D!important}
 html[data-theme="dark"] .btn:not(.ghost):not(.light):not(.intro-btn):not(:disabled) svg,
 html[data-theme="dark"] .zp1-cta svg{stroke:#0B0B0D!important}
-html[data-theme="dark"] .rd-spin-core b,html[data-theme="dark"] .rd-spin-core{color:#0B0B0D!important}
 /* Home: the wrapper divs carry no card; the rounded inner cards do */
 html[data-theme="dark"] .oh-score,html[data-theme="dark"] .oh-score.oh-next{background:transparent!important;box-shadow:none!important;border:0!important}
 html[data-theme="dark"] .oh-score .rr-score,html[data-theme="dark"] .oh-score .rd-card,html[data-theme="dark"] .oh-next .rr-next{background:radial-gradient(120% 90% at 20% 85%,#DBDCE0 0,#E5E6E9 60%)!important;border:1px solid #D2D4D9!important;border-radius:28px!important;box-shadow:none!important}
@@ -575,3 +574,9 @@ html[data-theme="dark"] #phone .btn:not(.ghost):not(.light):not(.intro-btn):not(
 /* activity illustration: same colours as light mode */
 html[data-theme="dark"] .fx-art{filter:hue-rotate(180deg) invert(1) contrast(1.19)!important}
 html[data-theme="dark"] #phone .fx-next:disabled,html[data-theme="dark"] #phone .fx-next:disabled *,html[data-theme="dark"] #phone .fx-next[disabled]{color:#0B0B0D!important;opacity:1}
+
+/* Reflect orb: same look as light mode */
+html[data-theme="dark"] .rd-art{background:transparent!important}
+html[data-theme="dark"] .rd-spin,html[data-theme="dark"] .rd-pulse{filter:hue-rotate(180deg) invert(1) contrast(1.19)!important}
+/* analysing screen chips: same colours as light mode */
+html[data-theme="dark"] .pb-chips span{filter:hue-rotate(180deg) invert(1) contrast(1.19)!important}

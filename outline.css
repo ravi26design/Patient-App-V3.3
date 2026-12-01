@@ -434,3 +434,4 @@ h1,h2,h3,.oh-hey,.oh-hey span,.rd-h1,.rd-h1 .g,.rr-h1,.fx-title,.q-text,.rd-card
 .lc-map .lc-real{border:0;pointer-events:none;height:calc(100% + 40px);width:100%}
 .lc-map .lc-attr{position:absolute;right:8px;top:calc(var(--sat,0px) + 4px);z-index:2;font:500 10px var(--f-body,Inter,sans-serif);color:#3A4650;background:rgba(255,255,255,.78);padding:2px 6px;border-radius:6px;pointer-events:none}
 .lc-map .lc-real{position:absolute!important;inset:auto!important;left:-40px!important;top:-24px!important;width:calc(100% + 80px)!important;height:calc(100% + 80px)!important}
+.st-time .st-by{display:block;margin-top:2px;font-size:12px;line-height:1.35;color:#7B8794}
