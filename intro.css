@@ -56,3 +56,8 @@ html[data-theme="dark"] .phone.on-intro>*{filter:none}
 #v-onb .onb2 .onb-img img{-webkit-user-drag:none;pointer-events:none}
 .intro-word,#v-onb .onb2 .onb-top .intro-word{font-size:24px!important}
 #v-onb .onb2 .onb-copy h2,.intro-copy h1{font-size:28px!important;line-height:1.15!important}
+/* Intro screens: keep "Insights" and "Skip" readable on bright photos */
+#v-onb .onb2::before,#v-onb .intro::before{content:"";position:absolute;left:0;right:0;top:0;height:170px;background:linear-gradient(180deg,rgba(14,18,22,.55) 0%,rgba(14,18,22,.28) 55%,rgba(14,18,22,0) 100%);z-index:1;pointer-events:none}
+#v-onb .onb2 .onb-top,#v-onb .intro-top{z-index:3}
+.intro-word,#v-onb .onb2 .onb-top .intro-word{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.45),0 2px 16px rgba(0,0,0,.35)!important}
+.intro-skip,#v-onb .onb2 .onb-top .skip-link{background:rgba(18,23,26,.42)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
