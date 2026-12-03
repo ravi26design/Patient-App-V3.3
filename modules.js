@@ -282,12 +282,47 @@ function helpsEdit() {
     if (e.target.closest('#hp-done')) { S.helps = draft; save(); popLayer(l); renderMe(); toast('Saved'); }
   });
 }
+/* Care team: in-app call and chat (prototype: simulated connection and replies) */
+const CARE_REPLIES = ['Thanks for telling me. I’m glad you reached out.', 'That sounds like a lot. Want to talk it through at our next visit?', 'Proud of you for checking in. One step at a time.', 'I hear you. If it gets heavy, tap Help any time.'];
+function careCall(el) {
+  const { n, i, r, t } = el.dataset; let secs = 0, tick = null, muted = false, spk = false;
+  const l = pushLayer(`<div class="cc-call"><div class="cc-top"><span class="cc-st" id="cc-st">Calling…</span></div>
+    <div class="cc-who"><span class="pf-ic ${t} cc-av">${i}</span><h2>${esc(n)}</h2><p>${esc(r)}</p><b class="cc-time" id="cc-time">&nbsp;</b></div>
+    <div class="cc-ctl"><button class="cc-b" data-cc="mute"><span>${ic('speaker', 22, 1.8)}</span>Mute</button><button class="cc-b" data-cc="spk"><span>${ic('wave', 22, 1.8)}</span>Speaker</button><button class="cc-b" data-cc="chat"><span>${ic('sms', 22, 1.8)}</span>Message</button></div>
+    <button class="cc-end" data-cc="end" aria-label="End call">${ic('phone', 28, 2)}</button></div>`, 'care-layer cc-layer');
+  const fmt = x => Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0');
+  const go = setTimeout(() => { const st = $('#cc-st', l); if (!st) return; st.textContent = 'Connected'; tick = setInterval(() => { secs++; const tm = $('#cc-time', l); if (tm) tm.textContent = fmt(secs); }, 1000); }, 2200);
+  l._cleanup = () => { clearTimeout(go); clearInterval(tick); };
+  l.addEventListener('click', e => {
+    const b = e.target.closest('[data-cc]'); if (!b) return; const k = b.dataset.cc;
+    if (k === 'mute') { muted = !muted; b.classList.toggle('on', muted); }
+    else if (k === 'spk') { spk = !spk; b.classList.toggle('on', spk); }
+    else if (k === 'chat') { popLayer(l); setTimeout(() => careChat(el), 280); }
+    else if (k === 'end') { const took = secs; popLayer(l); toast(took ? 'Call ended · ' + fmt(took) : 'Call ended'); }
+  });
+}
+function careChat(el) {
+  const { n, i, r, t } = el.dataset; S.chats = S.chats || {};
+  const th = S.chats[n] || (S.chats[n] = [{ me: false, x: 'Hi, how are you feeling today? I’m here if you want to talk.', ts: Date.now() - 36e5 }]);
+  const l = pushLayer(`<div class="cch"><div class="cch-top"><button class="icon-btn" data-act="close-layer" aria-label="Back">${ic('back', 20)}</button><span class="pf-ic ${t} cc-av sm">${i}</span><div><b>${esc(n)}</b><small>${esc(r)}</small></div></div>
+    <div class="cch-body" id="cch-body"></div>
+    <form class="cch-in" id="cch-form" autocomplete="off"><input id="cch-msg" placeholder="Message ${esc(n.split(' ')[0] === 'Dr.' ? n : n.split(' ')[0])}…" aria-label="Message"><button class="cch-send" type="submit" aria-label="Send">${ic('next', 20, 2.4)}</button></form></div>`, 'care-layer cch-layer');
+  const time = ts => new Date(ts).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  const draw = typing => { const b = $('#cch-body', l); if (!b) return; b.innerHTML = `<div class="cch-day">Today</div>` + th.map(m => `<div class="cch-m ${m.me ? 'me' : 'them'}"><p>${esc(m.x)}</p><small>${time(m.ts)}</small></div>`).join('') + (typing ? `<div class="cch-m them"><p class="cch-typing"><i></i><i></i><i></i></p></div>` : ''); b.scrollTop = b.scrollHeight; };
+  draw(false);
+  $('#cch-form', l).addEventListener('submit', e => {
+    e.preventDefault(); const inp = $('#cch-msg', l), v = inp.value.trim(); if (!v) return;
+    th.push({ me: true, x: v, ts: Date.now() }); inp.value = ''; save(); draw(true);
+    setTimeout(() => { if (!l.isConnected) { th.push({ me: false, x: CARE_REPLIES[th.length % CARE_REPLIES.length], ts: Date.now() }); save(); return; } th.push({ me: false, x: CARE_REPLIES[th.length % CARE_REPLIES.length], ts: Date.now() }); save(); draw(false); }, 1700);
+  });
+  setTimeout(() => { const m = $('#cch-msg', l); m && m.focus({ preventScroll: true }); }, 350);
+}
 function renderMe() {
   const full = [S.name, S.last].filter(Boolean).join(' ') || 'Friend', name = esc(full), ini = esc(full.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'R');
   const since = fmtD(new Date(Date.now() - (Math.max(1, S.day || 1) - 1) * 864e5));
   const meds = S.meds && S.meds.length ? S.meds : ['Suboxone 8mg / 2mg'];
   const helps = helpSel().map(o => [o.i, o.c, o.t]);
-  const care = [['sage', 'Dr', 'Dr. Rivera', 'MOUD Prescriber'], ['purple', 'Th', 'Dr. Chen', 'Therapist · CBT'], ['rose', 'Sp', 'Mike R.', 'Sponsor · CPRS']];
+  const care = [['sage', 'Dr', 'Dr. Rivera', 'MOUD Prescriber', '(310) 555-0123'], ['purple', 'Th', 'Dr. Chen', 'Therapist · CBT', '(310) 555-0145'], ['rose', 'Sp', 'Mike R.', 'Sponsor · CPRS', '(310) 555-0166']];
   const menu = [['b', 'book', 'Guides', 'pf-soon', 'Guides'], ['a', 'cap', 'Tutorials', 'pf-soon', 'Tutorials'], ['g', 'gear', 'Settings &amp; Preferences', 'pf-soon', 'Settings'], ['b', 'shield', 'Privacy &amp; Data Sharing', 'pf-soon', 'Privacy'], ['b', 'sparkle', 'App Help Guide', 'me-replay', '']];
   const rem = [['morning', 'Morning', '☕'], ['afternoon', 'Midday', '🥗'], ['evening', 'Evening', '🌙']];
   const lab = (title, extra = '') => `<div class="pf-lab"><span>${title}</span>${extra}</div>`;
@@ -299,7 +334,7 @@ function renderMe() {
       <div class="pf-help">${helps.map(([i, c, t]) => `<div class="hp-${c}"><span>${ic(i, 24, 1.7)}</span><b>${t}</b></div>`).join('')}</div></div>
     ${lab('My People', `<button class="pf-add" data-act="pf-add">${ic('plus', 14, 2.4)}Add</button>`)}<div class="pf-card"><p class="pf-sub">Call or text anyone in one tap.</p>
       ${[...PF_PEOPLE, ...(S.people || []).map(x => [x.c, x.i, x.n, x.r, x.p])].map(([c, i, n, r, p]) => { const d = String(p || '').replace(/[^\d+]/g, ''); if (!d) return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${esc(n)}</b><small>${esc(r)}</small></div></div>`; return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><a class="call" href="tel:${d}" aria-label="Call ${n}">${ic('phone', 16, 2)}</a><a class="txt" href="sms:${d}" aria-label="Text ${n}">${ic('sms', 16, 2)}</a></span></div>`; }).join('')}</div>
-    ${lab('Care Team')}<div class="pf-card">${care.map(([t, i, n, r]) => `<div class="pf-row"><span class="pf-ic ${t}">${i}</span><div><b>${n}</b><small>${r}</small></div></div>`).join('')}</div>
+    ${lab('Care Team')}<div class="pf-card">${care.map(([t, i, n, r]) => `<div class="pf-row"><span class="pf-ic ${t}">${i}</span><div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><button class="call" data-act="care-call" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Call ${n}">${ic('phone', 16, 2)}</button><button class="txt" data-act="care-chat" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Chat with ${n}">${ic('sms', 16, 2)}</button></span></div>`).join('')}</div>
     ${lab('Setup reminders')}<div class="pf-card">
       <div class="st-row"><span class="pf-ic blue">${ic('clock', 22, 1.7)}</span><div><b>Daily Reflection reminders</b><small id="st-state">${S.remindOn === false ? 'Disabled' : 'Enabled'}</small></div><button class="st-sw${S.remindOn === false ? '' : ' on'}" id="st-sw" role="switch" aria-checked="${S.remindOn !== false}" aria-label="Daily Reflection reminders" data-act="pf-rem-toggle"><i></i></button></div>
       <div class="st-row st-time${S.remindOn === false ? ' off' : ''}" id="st-time"><span class="pf-ic amber">${ic('sun', 22, 1.7)}</span><div><b>Daily Reflection time</b><small>${remindTime()} PT</small><small class="st-by">${S.remindCustom ? 'Your preferred time' : 'Set by your care team. You can choose your own time.'}</small></div><select id="pf-time" aria-label="Daily Reflection time"${S.remindOn === false ? ' disabled' : ''}>${Array.from({ length: 17 }, (_, k) => k + 6).map(h => { const v = String(h).padStart(2, '0') + ':00', cur = (S.remindTime || '').slice(0, 5) || ({ morning: '08:00', afternoon: '13:00', evening: '20:00' })[S.remind]; return `<option value="${v}"${v === cur ? ' selected' : ''}>${h % 12 || 12}:00 ${h < 12 ? 'AM' : 'PM'}</option>`; }).join('')}</select></div></div>
@@ -623,6 +658,8 @@ Object.assign(ACT, {
     popLayer(l); renderMe(); toast(n + ' added to My People');
   },
   'pf-helps-edit': () => helpsEdit(),
+  'care-call': el => careCall(el),
+  'care-chat': el => careChat(el),
   'pf-soon': el => soonScreen(el.dataset.t || 'Coming soon', 'gear', 'Coming soon', 'This part of your profile is on its way.'),
   'md-crisis': () => crisisScreen(),
   'md-urge': el => { $$('.md-layer').forEach(popLayer); setTimeout(() => openTool('urge'), 200); },

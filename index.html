@@ -20,12 +20,12 @@
 <link rel="stylesheet" href="welcome.css?v=227f">
 <link rel="stylesheet" href="weekly.css?v=107f">
 <link rel="stylesheet" href="community.css?v=184f">
-<link rel="stylesheet" href="outline.css?v=198c">
-<link rel="stylesheet" href="dark2.css?v=63">
+<link rel="stylesheet" href="outline.css?v=200a">
+<link rel="stylesheet" href="dark2.css?v=64">
 <script>try{if(!sessionStorage.getItem("rudra_demo_started")){sessionStorage.setItem("rudra_demo_started","1");localStorage.removeItem("rudra_mobile_v1")}}catch(e){}</script>
 <script>try{var s=JSON.parse(localStorage.getItem("rudra_mobile_v1")||"{}");if(s.onboarded&&!/notrigger|nogate/.test(location.search))document.documentElement.classList.add("gated")}catch(e){}</script>
 <script>(function(){var d="mobile";try{d=localStorage.getItem("rudra_device")==="tablet"?"tablet":"mobile"}catch(e){}document.documentElement.setAttribute("data-device",d);function f(){var t=document.documentElement.getAttribute("data-device")==="tablet",W=t?792:413,H=t?1048:872,top=innerWidth>480?56:0,k=Math.min(1,(innerHeight-24-top)/H,(innerWidth-24)/W);document.documentElement.style.setProperty("--ps",Math.max(.3,k).toFixed(3))}window.__devFit=f;f();addEventListener("resize",f)})()</script>
-<div id="devsw" role="group" aria-label="Preview size"><button type="button" data-dev="mobile">Mobile</button><button type="button" data-dev="tablet">Tablet</button></div>
+<div id="devsw" role="group" aria-label="Preview size"><button type="button" data-dev="mobile">Mobile</button><button type="button" data-dev="tablet">Tablet</button><a href="components.html" class="devlink">Components</a></div>
 <script>(function(){var b=document.getElementById("devsw");function mark(){var d=document.documentElement.getAttribute("data-device");[].forEach.call(b.querySelectorAll("button"),function(x){x.classList.toggle("on",x.dataset.dev===d)})}mark();b.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;document.documentElement.setAttribute("data-device",t.dataset.dev);try{localStorage.setItem("rudra_device",t.dataset.dev)}catch(x){}window.__devFit&&window.__devFit();mark()})})()</script>
 </head>
 <body>
@@ -38,7 +38,7 @@
 <script src="app.js?v=339s"></script>
 <script src="tools.js?v=331s"></script>
 <script src="survey.js?v=317s"></script>
-<script src="modules.js?v=258s"></script>
+<script src="modules.js?v=260s"></script>
 <script src="onboarding.js?v=296r"></script>
 <script src="weekly.js?v=103r"></script>
 <script src="flows.js?v=107r"></script>

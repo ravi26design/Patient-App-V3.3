@@ -580,3 +580,12 @@ html[data-theme="dark"] .rd-art{background:transparent!important}
 html[data-theme="dark"] .rd-spin,html[data-theme="dark"] .rd-pulse{filter:hue-rotate(180deg) invert(1) contrast(1.19)!important}
 /* analysing screen chips: same colours as light mode */
 html[data-theme="dark"] .pb-chips span{filter:hue-rotate(180deg) invert(1) contrast(1.19)!important}
+/* Care team call + chat (dark) */
+html[data-theme="dark"] .pf-btns button{filter:invert(1) hue-rotate(180deg);width:42px!important;height:42px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+html[data-theme="dark"] .pf-btns .call{background:#2F5E43!important;color:#BDEBCB!important}
+html[data-theme="dark"] .pf-btns .txt{background:#2D4B6E!important;color:#BFDCF7!important}
+html[data-theme="dark"] .pf-btns button svg{stroke:currentColor!important}
+html[data-theme="dark"] .cc-call{filter:hue-rotate(180deg) invert(1) contrast(1.19)!important}
+html[data-theme="dark"] .cch-m.me p,html[data-theme="dark"] .cch-send{color:#0B0B0D!important}
+html[data-theme="dark"] .cch-m.them p{background:#DCDDE2!important;color:#14171B!important}
+html[data-theme="dark"] .cch-in input{background:#DCDDE2!important;border-color:#C7CAD1!important}

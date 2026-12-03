@@ -454,3 +454,41 @@ h1,h2,h3,.oh-hey,.oh-hey span,.rd-h1,.rd-h1 .g,.rr-h1,.fx-title,.q-text,.rd-card
 html[data-device="tablet"] .oh-score .rr-num b,html[data-device="tablet"] .rd-result .rr-num b{font-size:42px!important;line-height:1!important}
 html[data-device="tablet"] .oh-score .rr-num,html[data-device="tablet"] .rd-result .rr-num{bottom:46px!important}
 html[data-device="tablet"] .oh-score .rr-num small,html[data-device="tablet"] .oh-score .rr-cap,html[data-device="tablet"] .rd-result .rr-cap{font-size:12px!important;margin-top:8px!important}
+
+/* Care team: call + chat buttons, in-app call screen, in-app chat */
+.pf-btns button{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;padding:0}
+.care-layer{padding:0!important;overflow:hidden}
+.cc-call{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;color:#fff;background:radial-gradient(120% 70% at 80% 0%,rgba(130,180,235,.35) 0,transparent 60%),linear-gradient(170deg,#2F5379 0%,#13233A 100%);padding:calc(var(--sat,0px) + 40px) 24px calc(var(--sab,0px) + 36px)}
+.cc-st{font:600 15px Inter,sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.8)}
+.cc-who{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.cc-who .cc-av{width:120px;height:120px;border-radius:40px;font-size:38px;font-weight:700;margin-bottom:18px;box-shadow:0 0 0 8px rgba(255,255,255,.1)}
+.cc-who h2{margin:0;font:500 30px var(--f-ui,Fraunces,serif);color:#fff}
+.cc-who p{margin:0;font-size:16px;color:rgba(255,255,255,.75)}
+.cc-time{margin-top:10px;font:600 18px Inter,sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+.cc-ctl{display:flex;gap:28px;margin-bottom:34px}
+.cc-b{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:#fff;font:500 13px Inter,sans-serif;cursor:pointer}
+.cc-b span{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.16);transition:background .2s}
+.cc-b.on span{background:#fff;color:#13233A}
+.cc-end{width:72px;height:72px;border-radius:50%;border:0;background:#D9534A;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(217,83,74,.45)}
+.cc-end svg{transform:rotate(135deg)}
+.cch{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg,#F6F5F2);padding-top:calc(var(--sat,0px) + 8px)}
+.cch-top{display:flex;align-items:center;gap:12px;padding:8px 16px 12px;border-bottom:1px solid #E6ECF2}
+.cch-top b{display:block;font-size:17px;font-weight:600;color:#1F2A37}.cch-top small{display:block;font-size:13px;color:#7B8794}
+.cc-av.sm{width:44px;height:44px;border-radius:15px;font-size:15px;font-weight:700;display:grid;place-items:center}
+.cch-body{flex:1;overflow-y:auto;padding:16px 16px 8px;display:flex;flex-direction:column;gap:10px}
+.cch-day{align-self:center;font-size:12px;color:#8A94A0;margin-bottom:4px}
+.cch-m{max-width:78%;display:flex;flex-direction:column;gap:3px}
+.cch-m p{margin:0;padding:11px 15px;font-size:16px;line-height:1.4}
+.cch-m small{font-size:11px;color:#8A94A0;padding:0 6px}
+.cch-m.them{align-self:flex-start}.cch-m.them p{background:#fff;color:#1F2A37;border-radius:20px 20px 20px 6px;box-shadow:inset 0 0 0 1px #E6ECF2}
+.cch-m.me{align-self:flex-end;align-items:flex-end}.cch-m.me p{background:#6C9FCC;color:#fff;border-radius:20px 20px 6px 20px}
+.cch-typing{display:flex;gap:5px;padding:14px 16px!important}.cch-typing i{width:7px;height:7px;border-radius:50%;background:#9AA6B2;animation:cchDot 1.1s infinite}.cch-typing i:nth-child(2){animation-delay:.18s}.cch-typing i:nth-child(3){animation-delay:.36s}
+@keyframes cchDot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.cch-in{display:flex;gap:10px;align-items:center;padding:10px 14px calc(var(--sab,0px) + 14px);border-top:1px solid #E6ECF2;background:var(--bg,#F6F5F2)}
+.cch-in input{flex:1;height:48px;border-radius:24px;border:1px solid #DDE3EA;background:#fff;padding:0 18px;font:16px Inter,sans-serif;outline:0}
+.cch-in input:focus{border-color:#6C9FCC}
+.cch-send{width:48px;height:48px;border-radius:50%;border:0;background:#6C9FCC;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+#devsw .devlink{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;font:600 13px/1 Inter,system-ui,sans-serif;color:#3E6E9E;text-decoration:none}
+@media (min-width:481px){html[data-theme="dark"] #devsw .devlink{color:#9DC3E8}}
+/* call screen avatar: circular */
+.cc-who .cc-av{border-radius:50%!important}
