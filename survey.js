@@ -152,7 +152,7 @@ function updateQGauge() { const b = $('#ci-adv', CI.layer); if (b) b.disabled = 
 const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return fmtD(d); };
 const medName = () => S.meds.length === 1 ? S.meds[0] : S.meds.length > 1 ? 'medications' : 'medication';
 const lastRaw = () => { const p = S.history[S.history.length - 1]; return p && p.raw ? p.raw : null; };
-const screenTitle = s => s.id === 'meds' ? `Did you take your ${medName()} yesterday (${yesterday()})?` : s.title;
+const screenTitle = s => s.id === 'meds' ? `Did you take your opioid recovery medication yesterday (${yesterday()})?` : s.title;
 function screenReady(s) {
   if (s.type === 'sliders') return true;   // the default value is a valid answer
   if (s.id === 'meds') return CI.a.meds != null;

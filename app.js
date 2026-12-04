@@ -349,13 +349,13 @@ function streaksCard() {
 /* Home score card: same card as the reflection result (arc + score + trend line) */
 function homeScoreCard(last) {
   const hist = S.history, v = last ? last.overall : 0, prev = hist.length > 1 ? hist[hist.length - 2].overall : null, d = prev == null ? null : v - prev;
-  const side = d == null ? 'First reflection' : d > 0 ? '▲ ' + d + ' from last time' : d < 0 ? '▼ ' + -d + ' from last time' : 'Same as last time';
+  const delta = d == null ? '' : d > 0 ? '▲ ' + d + ' from last time' : d < 0 ? '▼ ' + -d + ' from last time' : 'Same as last time';
   const A = Math.PI * 70, off = A * (1 - clamp(v / 100, 0, 1));
-  return `<div class="oh-score"><div class="rr-score"><div class="rr-arc"><svg viewBox="0 0 180 100" aria-hidden="true"><defs><linearGradient id="rrgh" x1="0" x2="1"><stop offset="0" stop-color="#BBD0E6"/><stop offset="1" stop-color="#4F82B0"/></linearGradient></defs>
+  return `<div class="oh-score"><div class="rr-score"><h3 class="rr-ttl">Recovery Health</h3><div class="rr-arc"><svg viewBox="0 0 180 100" aria-hidden="true"><defs><linearGradient id="rrgh" x1="0" x2="1"><stop offset="0" stop-color="#BBD0E6"/><stop offset="1" stop-color="#4F82B0"/></linearGradient></defs>
     <path d="M20 90A70 70 0 0 1 160 90" fill="none" stroke="#E8EDF3" stroke-width="14" stroke-linecap="round"/>
     <path d="M20 90A70 70 0 0 1 160 90" fill="none" stroke="url(#rrgh)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${A}" stroke-dashoffset="${off}"/></svg>
-    <div class="rr-num"><b>${v}</b></div><small class="rr-cap">RECOVERY SCORE</small></div>
-    <div class="rr-side"><b>${side}</b><div class="rr-trend">${typeof rrTrend === 'function' ? rrTrend(hist.slice(0, -1).map(h => h.overall).slice(-6), v) : ''}</div></div></div></div>`;
+    <div class="rr-num"><b>${v}</b></div><small class="rr-cap">Today’s forecast</small></div>
+    <div class="rr-side"><b>Trend</b>${delta ? `<span class="rr-delta">${delta}</span>` : ''}<div class="rr-trend">${typeof rrTrend === 'function' ? rrTrend(hist.slice(0, -1).map(h => h.overall).slice(-6), v) : ''}</div></div></div></div>`;
 }
 
 /* Home "Next up" activity card (same as the reflection result page) */

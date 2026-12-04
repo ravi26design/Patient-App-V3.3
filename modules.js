@@ -409,11 +409,11 @@ function renderScore(root) {
     <div class="rd-top rd-hdr"><span class="rd-wk">Week ${Math.ceil(day / 7)} · Day ${dIn}</span><button class="rd-help" data-act="help">${ic('plus', 14, 2.8)}Help</button></div>
     <div class="rd-prog"><div class="seg"><i class="on"></i><i></i></div><div class="lbl"><span class="ok">Reflection <b>+${usd(10)}</b></span><span>Activity <b>+${usd(20)}</b></span></div></div>
     <h1 class="rd-h1 rr-h1">${first && !prev ? 'Your first reflection is done.' : 'Your reflection is done.'}</h1>
-    <div class="rr-score"><div class="rr-arc"><svg viewBox="0 0 180 100" aria-hidden="true"><defs><linearGradient id="rrg" x1="0" x2="1"><stop offset="0" stop-color="#BBD0E6"/><stop offset="1" stop-color="#4F82B0"/></linearGradient></defs>
+    <div class="rr-score"><h3 class="rr-ttl">Recovery Health</h3><div class="rr-arc"><svg viewBox="0 0 180 100" aria-hidden="true"><defs><linearGradient id="rrg" x1="0" x2="1"><stop offset="0" stop-color="#BBD0E6"/><stop offset="1" stop-color="#4F82B0"/></linearGradient></defs>
         <path d="M20 90A70 70 0 0 1 160 90" fill="none" stroke="#E8EDF3" stroke-width="14" stroke-linecap="round"/>
         <path class="rr-fill" d="M20 90A70 70 0 0 1 160 90" fill="none" stroke="url(#rrg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${A}" stroke-dashoffset="${A}" data-off="${off}"/></svg>
-        <div class="rr-num"><b id="g-num" data-score="${overall}">0</b></div><small class="rr-cap">RECOVERY SCORE</small></div>
-      <div class="rr-side"><b>${side[0]} ${side[1]}</b>
+        <div class="rr-num"><b id="g-num" data-score="${overall}">0</b></div><small class="rr-cap">Today’s forecast</small></div>
+      <div class="rr-side"><b>Trend</b>${d == null ? '' : `<span class="rr-delta">${side[0]} ${side[1]}</span>`}
         <div class="rr-trend">${rrTrend(S.history.map(h => h.overall).slice(-7), overall)}</div></div></div>
     <p class="rr-ins"><b class="hi">${hi.label}</b> is your strongest area today. <b class="lo">${lo.label}</b> could use a little care.</p>
     ${e.base ? `<div class="rr-earn"><span class="rr-eic">${ic('check', 18, 2.8)}</span><div><b>Reflection complete</b></div><strong>+${usd(e.base)}</strong></div>` : ''}
@@ -458,6 +458,8 @@ const FOCUS = {
     steps: [['Name your why', 'Write one reason recovery matters to you today.'], ['Count a win', 'List one thing you’ve done well this week, however small.'], ['Picture tomorrow', 'Imagine a good day ahead. What does it look like?'], ['Pick one small step', 'Choose one thing you can do in the next hour to move forward.'], ['Tell someone', 'Share your win or your plan with someone on your team.']],
     works: 'Remembering your reasons and counting small wins builds confidence, which makes the next step easier.' }
 };
+/* every activity is three short steps: the first two, then the closing one */
+Object.values(FOCUS).forEach(f => { if (f.steps.length > 3) f.steps = f.steps.slice(0, 2).concat(f.steps.slice(-1)); });
 const FP = { done: new Set() };
 function focusKey(h) { const q = Q.map(x => [x.k, h.vals[x.k]]).sort((a, b) => a[1] - b[1])[0]; return q[0]; }
 function focusCard() {
@@ -724,16 +726,23 @@ function triggerSheet() {
 
 /* little line graph of recent recovery scores (last 7 reflections); a single score shows a dot with a dashed path ahead */
 function rrTrend(prevs, cur) {
-  const v = prevs.length && prevs[prevs.length - 1] === cur && CI && CI.saved ? prevs : prevs.concat(cur);
-  const w = 132, h = 62, py = 8, px = 6;
-  if (v.length < 2) {
-    const y = h - py - (cur / 100) * (h - 2 * py);
-    return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" aria-hidden="true"><path d="M${px} ${y.toFixed(1)}H${w - px}" stroke="#B9CCE0" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/><circle cx="${px + 3}" cy="${y.toFixed(1)}" r="9" fill="#6C9FCC" opacity=".18"/><circle cx="${px + 3}" cy="${y.toFixed(1)}" r="5" fill="#5B8FC0" stroke="#fff" stroke-width="2"/></svg><small>Your trend builds here</small>`;
-  }
-  const mn = Math.max(0, Math.min(...v) - 8), mx = Math.min(100, Math.max(...v) + 8), st = (w - 2 * px) / (v.length - 1);
-  const pts = v.map((x, i) => [px + i * st, h - py - ((x - mn) / ((mx - mn) || 1)) * (h - 2 * py)]);
-  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' '), l = pts[pts.length - 1];
-  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" aria-hidden="true"><defs><linearGradient id="rtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6C9FCC" stop-opacity=".28"/><stop offset="1" stop-color="#6C9FCC" stop-opacity="0"/></linearGradient></defs><path d="${d} L${l[0].toFixed(1)} ${h} L${px} ${h}Z" fill="url(#rtg)"/><path d="${d}" fill="none" stroke="#5B8FC0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${l[0].toFixed(1)}" cy="${l[1].toFixed(1)}" r="4.5" fill="#5B8FC0" stroke="#fff" stroke-width="2"/></svg><small>Last ${v.length} reflections</small>`;
+  /* this week, Monday to Sunday: past days (real or sample) as a line, today highlighted, days to come as empty rings */
+  const nCount = (prevs.length && prevs[prevs.length - 1] === cur && CI && CI.saved ? prevs : prevs.concat(cur)).length;
+  const days = typeof weekDays === 'function' ? weekDays(0) : [];
+  const w = 132, h = 66, py = 10, px = 8, base = 54, st = (w - 2 * px) / 6;
+  const vals = days.map(d => d.now ? cur : (d.h ? d.h.overall : null));
+  const known = vals.filter(x => x != null);
+  const mn = Math.max(0, Math.min(...known) - 10), mx = Math.min(100, Math.max(...known) + 10);
+  const Y = x => py + (1 - (x - mn) / ((mx - mn) || 1)) * (base - py);
+  const pts = vals.map((x, i) => x == null ? null : [px + i * st, Y(x)]);
+  const solid = pts.filter(Boolean), nowI = days.findIndex(d => d.now);
+  const d = solid.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const last = solid[solid.length - 1];
+  const area = solid.length > 1 ? `<path d="${d} L${last[0].toFixed(1)} ${base} L${px} ${base}Z" fill="url(#rtg)"/>` : '';
+  const dots = pts.map((p, i) => p ? (i === nowI ? '' : `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.4" fill="#fff" stroke="#5B8FC0" stroke-width="2"/>`) : `<circle cx="${(px + i * st).toFixed(1)}" cy="${base}" r="3" fill="#fff" stroke="#C5D5E6" stroke-width="2" stroke-dasharray="2 2"/>`).join('');
+  const now = nowI >= 0 && pts[nowI] ? `<circle cx="${pts[nowI][0].toFixed(1)}" cy="${pts[nowI][1].toFixed(1)}" r="9" fill="#6C9FCC" opacity=".18"/><circle cx="${pts[nowI][0].toFixed(1)}" cy="${pts[nowI][1].toFixed(1)}" r="5" fill="#5B8FC0" stroke="#fff" stroke-width="2"/>` : '';
+  const labels = days.map((dy, i) => `<text x="${(px + i * st).toFixed(1)}" y="${h - 6}" text-anchor="middle" font-size="9" font-weight="${dy.now ? 700 : 500}" fill="${dy.now ? '#3E6E9E' : '#8A94A0'}" font-family="Inter,sans-serif">${dy.l}</text>`).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" aria-hidden="true"><defs><linearGradient id="rtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6C9FCC" stop-opacity=".26"/><stop offset="1" stop-color="#6C9FCC" stop-opacity="0"/></linearGradient></defs>${area}<path d="${d}" fill="none" stroke="#5B8FC0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}${now}</svg><small>${nCount < 2 ? 'Your trend builds here' : 'Last ' + nCount + ' reflections'}</small>`;
 }
 
 /* ═════════ GATE — Home stays hidden until today's reflection and activity are done ═════════ */

@@ -492,3 +492,12 @@ html[data-device="tablet"] .oh-score .rr-num small,html[data-device="tablet"] .o
 @media (min-width:481px){html[data-theme="dark"] #devsw .devlink{color:#9DC3E8}}
 /* call screen avatar: circular */
 .cc-who .cc-av{border-radius:50%!important}
+
+/* Recovery score card: title on top, forecast caption, Trend heading */
+.oh-score .rr-score,.rd-result .rr-score{flex-wrap:wrap}
+.rr-ttl{flex:0 0 100%;margin:0 0 4px;font:500 20px var(--f-disp,Fraunces,serif);letter-spacing:-.01em;color:var(--ink,#1F2A37)}
+.rr-cap{text-transform:none!important;letter-spacing:.02em!important;font-size:13px!important;font-weight:600!important}
+.rr-side .rr-delta{display:block;font-size:12px;color:var(--muted,#7B8794);font-weight:500}
+.oh-score .rr-cap,.rd-result .rr-cap,.oh-score .rr-num small{text-transform:none!important;letter-spacing:.02em!important;font-size:13px!important;font-weight:600!important}
+/* score number a little higher in the gauge */
+.oh-score .rr-num,.rd-result .rr-num{bottom:32px!important}
