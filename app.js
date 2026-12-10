@@ -371,6 +371,7 @@ function homeNextCard(last) {
     <button class="btn" data-act="fpr-go" data-k="${k}">Restart Activity ${ic('next', 18, 2.4)}</button></div></div>`;
 }
 function renderWaitHome() {
+  $('#nav').hidden = true;   // no bottom bar while waiting for Monday
   $('#v-home').innerHTML = `
   <div class="oh-top"><div class="oh-lead"><button class="oh-chip" data-act="tab" data-v="me" aria-label="Profile">${ic('user', 22, 1.6)}</button><img class="oh-logo" src="assets/logo.webp" alt="RudraHealth.ai"></div></div>
   <h1 class="oh-hey"><span>Hey,</span> ${esc(S.name || 'friend')}</h1>
