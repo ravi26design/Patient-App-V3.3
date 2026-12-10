@@ -979,3 +979,12 @@ html body #phone .pg-card2 .pg-grid .pg-item{position:relative;padding:0 42px 0 
 html body #phone .pg-card2 .pg-grid .pg-item::after{content:""!important;position:absolute;right:12px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;box-sizing:border-box;background:#fff!important;border:1.5px solid color-mix(in srgb,var(--cat) 45%,#fff);transition:background .2s,border-color .2s}
 html body #phone .pg-card2 .pg-grid .pg-item.on{padding-right:42px!important}
 html body #phone .pg-card2 .pg-grid .pg-item.on::after{right:12px!important;border-color:var(--cat);background:var(--cat) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat!important}
+
+/* Saved empty state: illustrated, no card */
+#phone .zv-empty.sv{background:transparent!important;border:0!important;margin-top:0!important;min-height:62vh;justify-content:center;padding:0 24px 60px!important}
+#phone .zv-empty.sv .zv-ic.zv-art{background:transparent!important;width:auto!important;height:auto!important;border-radius:0!important;margin:0 0 6px!important}
+#phone .zv-empty.sv .zv-ic.zv-art svg{stroke:none!important;display:block}
+#phone .zv-empty.sv .zv-ic.zv-art svg path[stroke]{stroke:#6B5BA8!important}
+#phone .zv-empty.sv>b{font:600 22px/1.2 Fraunces,Georgia,serif!important;letter-spacing:-.01em}
+#phone .zv-empty.sv .zv-sub{max-width:24ch!important;font-size:14.5px!important}
+#phone .zv-empty.sv .zv-go{background:#6C9FCC!important;color:#fff!important;min-width:0!important;padding:0 28px!important;height:48px!important;border-radius:24px!important;margin-top:18px!important}
