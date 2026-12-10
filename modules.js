@@ -137,6 +137,7 @@ function pgPaint() {
   $('#pg-wk', v).textContent = PG.off === 0 ? 'This week' : PG.off === 1 ? 'Last week' : PG.off + ' weeks ago';
   $('#pg-prev', v).disabled = PG.off >= PG_MAXOFF; $('#pg-next', v).disabled = PG.off <= 0;
   $$('.pg-item', v).forEach(b => b.classList.toggle('on', PG.items.includes(b.dataset.k)));
+  const hint = $('.pg-hint', v); if (hint) hint.textContent = PG.items.length >= 2 ? '2 of 2 selected. Tap one to swap it.' : PG.items.length + ' of 2 selected. Pick one more to compare.';
   $('#pg-legend', v).innerHTML = PG.items.map(k => `<span><svg width="30" height="10" viewBox="0 0 30 10"><path d="M0 5h30" stroke="${PG_DATA[k].hex}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 14" stroke-dashoffset="-1"/><circle cx="15" cy="5" r="4.2" fill="${PG_DATA[k].hex}"/></svg>${PG_DATA[k].label}</span>`).join('');
 }
 function renderProgress() {
@@ -302,19 +303,41 @@ function careCall(el) {
   });
 }
 function careVideo(el) {
-  const { n, i, r, t } = el.dataset; let secs = 0, tick = null, mic = true, cam = true;
-  const l = pushLayer(`<div class="cc-call cv-call"><div class="cc-top"><span class="cc-st" id="cc-st">Connecting video…</span></div>
-    <div class="cc-who"><span class="pf-ic ${t} cc-av">${i}</span><h2>${esc(n)}</h2><p>${esc(r)}</p><b class="cc-time" id="cc-time">&nbsp;</b></div>
-    <div class="cv-self" id="cv-self"><span>You</span></div>
-    <div class="cc-ctl"><button class="cc-b" data-cc="mic"><span>${ic('speaker', 22, 1.8)}</span>Mute</button><button class="cc-b" data-cc="cam"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="6" width="13" height="12" rx="3"/><path d="M15.500 10.500l6-3.500v10l-6-3.500"/></svg></span>Camera</button><button class="cc-b" data-cc="chat"><span>${ic('sms', 22, 1.8)}</span>Chat</button></div>
-    <button class="cc-end" data-cc="end" aria-label="End call">${ic('phone', 28, 2)}</button></div>`, 'care-layer cc-layer');
+  const { n, i, r, t } = el.dataset; let secs = 0, tick = null, mic = true, cam = true, stream = null, ctl = true, hideT = null;
+  const svgCam = (w, off) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="6" width="13" height="12" rx="3"/><path d="M15.500 10.500l6-3.500v10l-6-3.500"/>${off ? '<path d="M3 3l18 18"/>' : ''}</svg>`;
+  const l = pushLayer(`<div class="cc-call cv-call"><div class="cv-remote"><i class="cv-blob a"></i><i class="cv-blob b"></i>
+      <div class="cv-peer" id="cv-peer"><span class="cv-ring"></span><span class="cv-ring r2"></span><span class="pf-ic ${t} cc-av">${i}</span></div></div>
+    <div class="cv-top"><b>${esc(n)}</b><span id="cc-st">Connecting video…</span></div>
+    <div class="cv-self" id="cv-self"><video id="cv-vid" autoplay muted playsinline></video><em id="cv-off">Camera off</em><span>You</span></div>
+    <div class="cv-bar" id="cv-bar"><div class="cc-ctl"><button class="cc-b" data-cc="mic"><span id="cv-mic">${ic('speaker', 22, 1.8)}</span><u>Mute</u></button><button class="cc-b" data-cc="cam"><span id="cv-cam">${svgCam(22, false)}</span><u>Camera</u></button><button class="cc-b" data-cc="chat"><span>${ic('sms', 22, 1.8)}</span><u>Chat</u></button></div>
+      <button class="cc-end" data-cc="end" aria-label="End call">${ic('phone', 28, 2)}</button></div></div>`, 'care-layer cc-layer');
   const fmt = x => Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0');
-  const go = setTimeout(() => { const st = $('#cc-st', l); if (!st) return; st.textContent = 'Connected'; tick = setInterval(() => { secs++; const tm = $('#cc-time', l); if (tm) tm.textContent = fmt(secs); }, 1000); }, 2200);
-  l._cleanup = () => { clearTimeout(go); clearInterval(tick); };
+  const vid = $('#cv-vid', l), self = $('#cv-self', l), bar = $('#cv-bar', l);
+  const camOff = msg => { self.classList.add('off'); $('#cv-off', l).textContent = msg || 'Camera off'; };
+  const startCam = () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { camOff('Camera unavailable'); return; }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false }).then(s => {
+      if (!l.isConnected) { s.getTracks().forEach(x => x.stop()); return; }
+      stream = s; vid.srcObject = s; self.classList.remove('off');
+    }).catch(() => camOff('Camera unavailable'));
+  };
+  const stopCam = () => { if (stream) { stream.getTracks().forEach(x => x.stop()); stream = null; } vid.srcObject = null; };
+  startCam();
+  const go = setTimeout(() => { const st = $('#cc-st', l); if (!st) return; st.textContent = '0:00'; l.classList.add('live'); tick = setInterval(() => { secs++; const x = $('#cc-st', l); if (x) x.textContent = fmt(secs); }, 1000); }, 2200);
+  const peek = () => { bar.classList.remove('hide'); clearTimeout(hideT); hideT = setTimeout(() => { if (l.classList.contains('live')) bar.classList.add('hide'); }, 4500); };
+  hideT = setTimeout(peek, 2300);
+  /* drag the self view */
+  let dr = null;
+  self.addEventListener('pointerdown', e => { const pr = l.getBoundingClientRect(), sr = self.getBoundingClientRect(); dr = { dx: e.clientX - sr.left, dy: e.clientY - sr.top, pr }; self.setPointerCapture(e.pointerId); self.classList.add('drag'); e.stopPropagation(); });
+  self.addEventListener('pointermove', e => { if (!dr) return; const w = self.offsetWidth, h = self.offsetHeight; const x = Math.min(Math.max(8, e.clientX - dr.pr.left - dr.dx), dr.pr.width - w - 8), y = Math.min(Math.max(8, e.clientY - dr.pr.top - dr.dy), dr.pr.height - h - 8); self.style.left = x + 'px'; self.style.top = y + 'px'; self.style.right = 'auto'; });
+  self.addEventListener('pointerup', () => { dr = null; self.classList.remove('drag'); });
+  l._cleanup = () => { clearTimeout(go); clearInterval(tick); clearTimeout(hideT); stopCam(); };
   l.addEventListener('click', e => {
-    const b = e.target.closest('[data-cc]'); if (!b) return; const k = b.dataset.cc;
-    if (k === 'mic') { mic = !mic; b.classList.toggle('on', !mic); b.lastChild.textContent = mic ? 'Mute' : 'Unmute'; }
-    else if (k === 'cam') { cam = !cam; b.classList.toggle('on', !cam); $('#cv-self', l).classList.toggle('off', !cam); }
+    const b = e.target.closest('[data-cc]');
+    if (!b) { if (!e.target.closest('.cv-self')) { bar.classList.contains('hide') ? peek() : bar.classList.add('hide'); } return; }
+    peek(); const k = b.dataset.cc;
+    if (k === 'mic') { mic = !mic; b.classList.toggle('on', !mic); $('u', b).textContent = mic ? 'Mute' : 'Unmute'; $('#cv-mic', b).innerHTML = ic('speaker', 22, 1.8) + (mic ? '' : '<svg class="cv-slash" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l16 16"/></svg>'); l.classList.toggle('muted', !mic); }
+    else if (k === 'cam') { cam = !cam; b.classList.toggle('on', !cam); $('u', b).textContent = cam ? 'Camera' : 'Camera off'; $('#cv-cam', b).innerHTML = svgCam(22, !cam); if (cam) startCam(); else { stopCam(); camOff('Camera off'); } }
     else if (k === 'chat') { popLayer(l); setTimeout(() => careChat(el), 280); }
     else if (k === 'end') { const took = secs; popLayer(l); toast(took ? 'Video call ended · ' + fmt(took) : 'Video call ended'); }
   });

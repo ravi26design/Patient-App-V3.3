@@ -418,10 +418,10 @@ PODS.forEach(p => p.tp = _relTag(p.tp)); BOOKS.forEach(b => b.tp = _relTag(b.tp)
         <a class="zp1-cta" href="${ARCO_URL}" target="_blank" rel="noopener">${ic('pin', 18, 2)}Find support near me${ic('ext', 15, 2.2)}</a></section>
 
       <h3 class="zp1-h">Someone who’s been there</h3>
-      <div class="zp1-talk">${TALK.map(([u, i, n, d, cta], k) => `<a class="zt-${k}" href="${u}"><span class="zri">${ic(i, 18, 2)}</span><b>${n}</b><small>${d}</small><em>${cta}</em></a>`).join('')}</div>
+      <div class="zp1-talk">${TALK.map(([u, i, n, d, cta], k) => `<a class="zt-${k}" href="${u}"><span class="zri">${ic(i, 18, 2)}</span><b>${n}</b><small>${d}</small><em>${ic(cta === 'Text' ? 'sms' : 'phone', 15, 2.2)}${cta}</em></a>`).join('')}</div>
 
       <h3 class="zp1-h">How it works</h3>
-      <ol class="zp1-steps"><li><b>1</b><span>Find one near you</span></li><li><b>2</b><span>Ask for a first chat</span></li><li><b>3</b><span>Meet regularly</span></li></ol>
+      <ol class="zp1-steps"><li><b>1</b><div><span>Find one near you</span><small>Use the map or directories below</small></div></li><li><b>2</b><div><span>Ask for a first chat</span><small>Say hello and share what you need</small></div></li><li><b>3</b><div><span>Meet regularly</span><small>Build a steady, trusted routine</small></div></li></ol>
 
       <h3 class="zp1-h">They can help with</h3>
       <div class="zp1-help">${HELP.map(([i, l, c]) => `<div class="zg-${c}"><span>${ic(i, 20, 1.9)}</span>${l}</div>`).join('')}</div>
@@ -464,7 +464,8 @@ PODS.forEach(p => p.tp = _relTag(p.tp)); BOOKS.forEach(b => b.tp = _relTag(b.tp)
   let SUB = null;
   const SUBS = { meet: ['Find a meeting', () => meetingsHTML()], one: ['1:1 Support', () => oneHTML()], events: ['Events', () => eventsHTML()], res: ['Resources', () => resourcesHTML()], feed: ['Community feed', () => feedListHTML()] };
   function openSub(k) { SUB = { k, l: cmLayer('', '', '') }; drawSub(); }
-  function drawSub() { if (!SUB || !SUB.l.isConnected) return (SUB = null); const y = SUB.l.scrollTop; setLay(SUB.l, `<h1 class="zcm-lh" style="margin-bottom:14px">${SUBS[SUB.k][0]}</h1>${SUBS[SUB.k][1]()}`); SUB.l.scrollTop = y; }
+  function drawSub() { if (!SUB || !SUB.l.isConnected) return (SUB = null); const y = SUB.l.scrollTop; setLay(SUB.l, `<h1 class="zcm-lh" style="margin-bottom:14px">${SUBS[SUB.k][0]}</h1>${SUBS[SUB.k][1]()}`); SUB.l.scrollTop = y;
+    if (SUB.k === 'res') { const top = $('.zcm-ltop', SUB.l); if (top) { let bt = $('.zrx-savedbtn', top); if (!bt) { top.insertAdjacentHTML('beforeend', '<button class="zrx-savedbtn" data-act="zrx-open" data-k="saved"></button>'); bt = $('.zrx-savedbtn', top); } const sv = S.resSaved.length; bt.setAttribute('aria-label', 'Saved' + (sv ? ', ' + sv + ' items' : '')); bt.innerHTML = ic('mark', 18, 2) + (sv ? `<i>${sv}</i>` : ''); } } }
 
   /* composer */
   const CRISIS = /suicid|kill (my ?self|me)|end it all|want to die|don.?t want to (live|be here)|hurt (my ?self)|overdos/i;
@@ -547,9 +548,9 @@ PODS.forEach(p => p.tp = _relTag(p.tp)); BOOKS.forEach(b => b.tp = _relTag(b.tp)
   const RCATS = [['journal', 'Articles', 'paper', 'zg-gold', () => JOURNAL.length], ['listen', 'Podcasts', 'headph', 'zg-blue', () => PODS.length], ['read', 'Books', 'book', 'zg-coral', () => BOOKS.length], ['web', 'Websites', 'globe', 'zg-sage', () => SITES.reduce((a, g) => a + g.items.length, 0)]];
   function resourcesHTML() {
     const st = JOURNAL.find(j => j.id === 'j3'), sv = S.resSaved.length;
-    return `<div class="zrx-grid">${RCATS.map(([k, l, i, g, n]) => `<button class="zrx-tile ${g}" data-act="zrx-open" data-k="${k}"><span class="zri">${ic(i, 26, 1.8)}</span><b>${l}</b><small>${n()}</small></button>`).join('')}</div>
-      <button class="zrx-row" data-act="zcm-read" data-id="${st.id}"><span class="zri zg-gold">${ic('sparkle', 18, 2)}</span><span><small>Start here</small><b>${esc(st.t)}</b></span>${ic('next', 16, 2.4)}</button>
-      <button class="zrx-row" data-act="zrx-open" data-k="saved"><span class="zri" style="background:#EEEDE8">${ic('mark', 18, 2)}</span><span><b>Saved</b><small>${sv ? `${sv} item${sv > 1 ? 's' : ''}` : 'Nothing yet'}</small></span>${ic('next', 16, 2.4)}</button>`;
+    return `<p class="zmt-intro">Read, listen and explore at your own pace.</p>
+      <div class="zrx-grid">${RCATS.map(([k, l, i, g, n]) => `<button class="zrx-tile ${g}" data-act="zrx-open" data-k="${k}"><span class="zri">${ic(i, 26, 1.8)}</span><b>${l}</b><small>${n()} ${l.toLowerCase()}</small></button>`).join('')}</div>
+      <button class="zrx-row" data-act="zcm-read" data-id="${st.id}"><span class="zri zg-gold">${ic('sparkle', 18, 2)}</span><span><small>Start here</small><b>${esc(st.t)}</b><em>${st.min} min read</em></span>${ic('next', 16, 2.4)}</button>`;
   }
   let RX = null;
   const RX_TOP = [['all', 'All'], ['moud', 'Medication'], ['safety', 'Safety'], ['health', 'Health'], ['rel', 'Relationships'], ['faith', 'Faith'], ['work', 'Work'], ['housing', 'Housing'], ['legal', 'Legal'], ['mind', 'Mind']];
@@ -557,22 +558,24 @@ PODS.forEach(p => p.tp = _relTag(p.tp)); BOOKS.forEach(b => b.tp = _relTag(b.tp)
   function rxDraw() {
     if (!RX || !RX.l.isConnected) return;
     const { k } = RX, T = RX.topic, has = tp => T === 'all' || (Array.isArray(tp) ? tp.includes(T) : tp === T);
+    const tOf = toneOf; /* one fixed colour per item, same in All and in every category */
     const name = k === 'saved' ? 'Saved' : RCATS.find(c => c[0] === k)[1];
     const row = (act, attrs, lead, title, sub, tone) => `<button class="zrx-item tn-${tone || 'blue'}" data-act="${act}" ${attrs}>${lead}<span class="tx"><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>${ic('next', 16, 2.4)}</button>`;
-    const art = j => row('zcm-read', `data-id="${j.id}"`, `<span class="lead" style="background:${SRC[j.src].c}">${ic('paper', 16, 2)}</span>`, j.t, `${j.min} min read`, toneOf(j.tp));
-    const pod = ([p, i]) => row('zrx-pod', `data-i="${i}"`, `<span class="lead" style="background:${p.c}">${ic('headph', 16, 2)}</span>`, p.n, p.h, toneOf(p.tp));
-    const book = ([b, i]) => row('zrx-book', `data-i="${i}"`, `<span class="lead bk">${cover(b, i)}</span>`, b.n, b.a, toneOf(b.tp));
+    const art = j => row('zcm-read', `data-id="${j.id}"`, `<span class="lead" style="background:${SRC[j.src].c}">${ic('paper', 16, 2)}</span>`, j.t, `${j.min} min read`, tOf(j.tp));
+    const pod = ([p, i]) => row('zrx-pod', `data-i="${i}"`, `<span class="lead" style="background:${p.c}">${ic('headph', 16, 2)}</span>`, p.n, p.h, tOf(p.tp));
+    const book = ([b, i]) => row('zrx-book', `data-i="${i}"`, `<span class="lead bk">${cover(b, i)}</span>`, b.n, b.a, tOf(b.tp));
     let list = '';
     if (k === 'journal') list = JOURNAL.filter(j => has(j.tp)).map(art).join('');
     if (k === 'listen') list = PODS.map((p, i) => [p, i]).filter(([p]) => has(p.tp)).map(pod).join('');
     if (k === 'read') list = BOOKS.map((b, i) => [b, i]).filter(([b]) => has(b.tp)).map(book).join('');
-    if (k === 'web') list = SITES.filter(g => has(g.tp)).map(g => `<p class="zrx-g tn-${toneOf(g.tp)}">${g.g}</p>${g.items.map(s => `<a class="zrx-item tn-${toneOf(g.tp)}" href="${s.u}" target="_blank" rel="noopener"><span class="lead" style="background:${s.c}">${ic('globe', 16, 2)}</span><span class="tx"><b>${esc(s.n)}</b><small>${host(s.u)}</small></span>${ic('ext', 15, 2.2)}</a>`).join('')}`).join('');
-    if (k === 'saved') { const sv = S.resSaved; list = [...JOURNAL.filter(j => sv.includes(j.id)).map(art), ...PODS.map((p, i) => [p, i]).filter(([, i]) => sv.includes('p' + i)).map(pod), ...BOOKS.map((b, i) => [b, i]).filter(([, i]) => sv.includes('b' + i)).map(book)].join(''); }
+    const webRow = (s, g) => { const on = S.resSaved.includes('w:' + s.u); return `<div class="zrx-item zrx-web tn-${tOf(g.tp)}"><a class="zrx-wl" href="${s.u}" target="_blank" rel="noopener"><span class="lead" style="background:${s.c}">${ic('globe', 16, 2)}</span><span class="tx"><b>${esc(s.n)}</b><small>${host(s.u)}</small></span>${ic('ext', 15, 2.2)}</a><button class="zrx-bm ${on ? 'on' : ''}" data-act="zrc-save" data-id="w:${s.u}" aria-label="${on ? 'Remove from Saved' : 'Save'} ${esc(s.n)}">${ic('mark', 18, 2)}</button></div>`; };
+    if (k === 'web') list = SITES.filter(g => has(g.tp)).map(g => `<p class="zrx-g tn-${tOf(g.tp)}">${g.g}</p>${g.items.map(s => webRow(s, g)).join('')}`).join('');
+    if (k === 'saved') { const sv = S.resSaved; list = [...JOURNAL.filter(j => sv.includes(j.id)).map(art), ...PODS.map((p, i) => [p, i]).filter(([, i]) => sv.includes('p' + i)).map(pod), ...BOOKS.map((b, i) => [b, i]).filter(([, i]) => sv.includes('b' + i)).map(book), ...SITES.flatMap(g => g.items.filter(s => sv.includes('w:' + s.u)).map(s => webRow(s, g)))].join(''); }
     setLay(RX.l, `<h1 class="zcm-lh">${name}</h1>
       ${k === 'saved' ? '' : `<div class="zrx-chips">${RX_TOP.map(([t, l]) => `<button class="${T === t ? 'on' : ''}" data-act="zrx-topic" data-t="${t}">${l}</button>`).join('')}</div>`}
       <div class="zrx-list">${list || `<div class="zv-empty ${k === 'saved' ? 'sv' : ''}">${k === 'saved'
-        ? `<span class="zv-art" aria-hidden="true"><svg viewBox="0 0 160 120"><circle cx="80" cy="60" r="52" fill="#E4DDF3"/><circle cx="80" cy="60" r="36" fill="#F1EDFA"/><path d="M56 30h30a6 6 0 0 1 6 6v54l-21-13-21 13V36a6 6 0 0 1 6-6z" fill="#fff" stroke="#8E7CC4" stroke-width="3.5" stroke-linejoin="round"/><path d="M72 22h30a6 6 0 0 1 6 6v54" fill="none" stroke="#B8AADD" stroke-width="3.5" stroke-linecap="round"/><path d="M124 34l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#E0B454"/><circle cx="34" cy="84" r="4" fill="#F0A596"/><circle cx="130" cy="92" r="3" fill="#8DB89A"/></svg></span>`
-        : ic('search', 32, 1.6)}<b>${k === 'saved' ? 'Nothing saved yet' : 'Nothing here yet'}</b>${k === 'saved' ? '<span class="zv-sub">Tap the bookmark on any article, podcast, book or website and it will wait for you here.</span>' : '<span>Try All.</span>'}${k === 'saved' ? '<button class="btn zv-go" data-act="zrx-open" data-k="journal">Browse articles</button>' : ''}</div>`}</div>`);
+        ? `<span class="zv-ic" aria-hidden="true">${ic('mark', 30, 1.8)}</span>`
+        : `<span class="zv-ic" aria-hidden="true">${ic('search', 30, 1.8)}</span>`}<b>${k === 'saved' ? 'Nothing saved yet' : 'Nothing on this topic yet'}</b>${k === 'saved' ? '<span class="zv-sub">Tap the bookmark on any article, podcast, book or website and it will wait for you here.</span>' : `<span class="zv-sub">We add new ${({ journal: 'articles', listen: 'podcasts', read: 'books', web: 'websites' })[k] || 'items'} often. Try another topic, or see everything.</span>`}${k === 'saved' ? '<button class="btn zv-go" data-act="zrx-open" data-k="journal">Browse articles</button>' : '<button class="btn zv-go" data-act="zrx-topic" data-t="all">Show all</button>'}</div>`}</div>`);
     const on = $('.zrx-chips .on', RX.l); if (on) on.parentElement.scrollLeft = Math.max(0, on.offsetLeft - 40);
   }
   function rxDetailHTML(kind, i) {
@@ -586,10 +589,11 @@ PODS.forEach(p => p.tp = _relTag(p.tp)); BOOKS.forEach(b => b.tp = _relTag(b.tp)
   /* dummy book cover: spine, gradient, a simple motif and abstract title lines (no real cover art is used) */
   /* one soft colour per category, so the list reads by topic */
   const TONE = { moud: 'blue', safety: 'coral', health: 'sage', recovery: 'gold', rel: 'blush', family: 'blush', friends: 'blush', faith: 'lav', work: 'sky', housing: 'sand', legal: 'slate', mind: 'lav' };
-  const toneOf = tp => TONE[Array.isArray(tp) ? tp[0] : tp] || 'blue';
+  const toneOf = tp => { const a = Array.isArray(tp) ? tp : [tp]; return TONE[a.find(x => x !== 'recovery') || a[0]] || 'blue'; };
   const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, m = c => Math.max(0, Math.min(255, Math.round(c + (f > 0 ? (255 - c) * f : c * f)))); return '#' + [m(r), m(g), m(b)].map(v => v.toString(16).padStart(2, '0')).join(''); };
+  const TONE_C = { blue: '#4B77A6', coral: '#B8584C', sage: '#4E7A5E', gold: '#9A7A2E', blush: '#B04F6E', lav: '#6B5BA8', sky: '#2F7C88', sand: '#8A6E3E', slate: '#5A6676' };
   const cover = (b, i) => {
-    const c = b.c, hi = shade(c, .28), lo = shade(c, -.28), id = 'bc' + i, v = i % 5;
+    const c = TONE_C[toneOf(b.tp)] || b.c, hi = shade(c, .28), lo = shade(c, -.28), id = 'bc' + i, v = i % 5;
     const motif = [
       `<circle cx="60" cy="62" r="26" fill="#fff" opacity=".22"/><circle cx="60" cy="62" r="15" fill="#fff" opacity=".3"/>`,
       `<path d="M10 100q25-30 50-6t50-6V140H10z" fill="#fff" opacity=".22"/><path d="M10 112q25-24 50-4t50-4V140H10z" fill="#fff" opacity=".18"/>`,
@@ -620,7 +624,10 @@ PODS.forEach(p => p.tp = _relTag(p.tp)); BOOKS.forEach(b => b.tp = _relTag(b.tp)
     'zrc-save': el => {
       const id = el.dataset.id, on = S.resSaved.includes(id); S.resSaved = on ? S.resSaved.filter(x => x !== id) : [...S.resSaved, id]; save();
       toast(on ? 'Removed from Saved' : 'Saved to Resources');
-      if (el.dataset.in) { el.textContent = on ? 'Save' : 'Saved'; el.classList.toggle('ghost', on); rxDraw(); drawSub(); } else resync();
+      if (el.dataset.in) { el.innerHTML = ic('mark', 18, 2) + (on ? 'Save' : 'Saved'); el.classList.toggle('ghost', on); el.classList.toggle('on', !on); } else if (!RX || !RX.l.isConnected) resync();
+      else { el.classList.toggle('on', !on); el.innerHTML = ic('mark', el.classList.contains('zrx-bm') ? 18 : 16, 2.2) + (el.classList.contains('zrx-bm') ? '' : (on ? 'Save' : 'Saved')); }
+      if (RX && RX.l.isConnected && RX.k === 'saved') { const y = RX.l.scrollTop; rxDraw(); RX.l.scrollTop = y; }
+      if (SUB && SUB.k === 'res' && SUB.l.isConnected) { const y = SUB.l.scrollTop; drawSub(); SUB.l.scrollTop = y; }
     },
     'zrc-reading': el => { const id = el.dataset.id, on = S.reading.includes(id); S.reading = on ? S.reading.filter(x => x !== id) : [...S.reading, id]; save(); resync(); }
   });
