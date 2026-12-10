@@ -89,7 +89,7 @@
     pri: 'Continue', sec: 'Add', out: 'Edit', gh: 'Cancel', dng: 'Delete', txt: 'Skip'
   };
 
-  /* 1 — buttons */
+  /* 1 - buttons */
   var bStates = ['Default', 'Hover', 'Pressed', 'Focus', 'Disabled', 'Loading', 'Success'], bk = ['default', 'hover', 'press', 'focus', 'dis', 'load', 'ok'];
   sec('st-buttons', 'Button states', 'Buttons · all states', 'Every button style in every state. Hover, pressed and focus are real too: try them on the page.',
     table(bStates, [['Primary', bk.map(function (s) { return btn('pri', s, P.pri); })], ['Secondary', bk.map(function (s) { return btn('sec', s, P.sec); })], ['Outline', bk.map(function (s) { return btn('out', s, P.out); })],
@@ -97,7 +97,7 @@
       ['Icon', ['', ' is-hover', ' is-press', ' is-focus', '" disabled="', '', ''].map(function (c, i) { return i > 4 ? '<span class="ib" style="background:' + (i === 6 ? 'var(--sage-t)' : 'var(--fill)') + '">' + (i === 6 ? ic('check', 20, 2.6) : '<span class="spn" style="width:18px;height:18px"></span>') + '</span>' : '<button class="ib' + c + '">' + ic('plus', 20) + '</button>'; })],
       ['Help (FAB)', ['', ' is-hover', ' is-press', ' is-focus', '', '', ''].map(function (c, i) { return i > 3 ? '<span class="small" style="font-size:12px;color:var(--mute)">n/a</span>' : '<button class="fab' + c + '" style="width:64px;height:64px">' + ic('plus', 20, 2.4) + 'HELP</button>'; })]]));
 
-  /* 2 — fields */
+  /* 2 - fields */
   var fStates = [['Default', ''], ['Focus', 'focus'], ['Filled', 'filled'], ['Error', 'err'], ['Success', 'ok'], ['Disabled', 'dis'], ['Read-only', 'ro']];
   sec('st-fields', 'Field states', 'Text fields · all states', 'Labels sit above the field, with one line of help text under it.',
     '<h3 class="sub" style="margin-top:6px">Form fields · onboarding & profile (grouped)</h3><div class="grid w" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))">' +
@@ -116,7 +116,7 @@
     cell('Verification code', '<div class="otp"><span></span><span></span><span></span><span></span></div><div class="otp"><span>4</span><span>2</span><span class="on"></span><span></span></div><div class="otp err"><span>4</span><span>2</span><span>7</span><span>1</span></div><div class="fld"><span class="h e">That code didn’t match. Try again.</span></div>', 'Empty · typing · error') +
     cell('Message box (counter)', '<textarea class="inp" placeholder="Share a win, a question or a hard moment"></textarea><div style="text-align:right;font-size:12px;color:var(--mute)">0 / 500</div>') + '</div>');
 
-  /* 3 — toggle / checkbox / radio */
+  /* 3 - toggle / checkbox / radio */
   var tStates = ['Off', 'On', 'Pressed', 'Focus', 'Disabled off', 'Disabled on'];
   sec('st-toggles', 'Selection controls', 'Toggle, checkbox & radio · all states', 'Controls for yes/no and pick-one choices.',
     table(tStates, [
@@ -125,7 +125,7 @@
       ['Radio', ['<button class="rdo"></button>', '<button class="rdo on"></button>', '<button class="rdo is-focus"></button>', '<button class="rdo on is-focus"></button>', '<button class="rdo dis"></button>', '<button class="rdo on dis"></button>']],
       ['Checkbox error', ['<button class="cbx err"></button>', '<span class="msg" style="font-size:12px">Required</span>', '', '', '', '']]]));
 
-  /* 4 — option cards, chips, segmented */
+  /* 4 - option cards, chips, segmented */
   var oStates = [['Default', ''], ['Hover', 'is-hover'], ['Pressed', 'is-press'], ['Selected', 'sel'], ['Error', 'err'], ['Disabled', 'dis']];
   function opt(c, label) { return '<button class="opt ' + c + '"><span class="oi">' + ic('home', 24, 1.8) + '</span>' + label + '</button>'; }
   sec('st-options', 'Option states', 'Option cards, chips & segmented · all states', 'Used on every question screen. The selected card shows a blue outline, like in the app.',
@@ -134,13 +134,13 @@
     '<div style="height:12px"></div>' + table(['Default', 'Hover', 'Selected', 'Focus', 'With count', 'Disabled'], [['Chip', ['<button class="chip">All</button>', '<button class="chip is-hover">All</button>', '<button class="chip on">All</button>', '<button class="chip is-focus">All</button>', '<button class="chip">Pending<span class="n">2</span></button>', '<button class="chip dis">All</button>']]]) +
     '<h3 class="sub">Segmented control</h3><div class="row"><div class="tabs"><button class="on">W</button><button>M</button><button>6M</button><button>Y</button></div><div class="row"><button class="chip on">All</button><button class="chip">Completed</button><button class="chip">Pending</button></div></div>');
 
-  /* 5 — slider levels */
+  /* 5 - slider levels */
   var labs = ['None', 'Mild', 'Moderate', 'Considerable', 'Extreme'];
   sec('st-slider', 'Slider states', 'Slider · every level', 'The colour moves from calm to intense as the value rises.',
     '<div class="grid w">' + labs.map(function (l, i) { return cell('Level ' + (i + 1), '<input class="rng lv' + i + '" type="range" min="1" max="5" value="' + (i + 1) + '" style="--p:' + i * 25 + '%"><b style="text-align:center">' + l + '</b>'); }).join('') +
     cell('Disabled', '<input class="rng dis" type="range" min="1" max="5" value="3" style="--p:50%"><b style="text-align:center;color:var(--mute)">Moderate</b>') + '</div>');
 
-  /* 6 — cards & lists */
+  /* 6 - cards & lists */
   function srow(tone, icn, t, s, right) { return '<div class="srow"><span class="ic" style="background:var(--' + tone + '-t);color:var(--' + tone + ')">' + ic(icn, 20) + '</span><div><b>' + t + '</b><small>' + s + '</small></div>' + right + '</div>'; }
   sec('st-cards', 'Card states', 'Cards, tiles & list rows · all states', 'Same card, different situations.',
     '<div class="mxw" style="padding:18px"><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px 16px">' + [['Default', ''], ['Pressed', 'is-press'], ['Selected', 'sel'], ['Disabled', 'dis'], ['Error', 'err'], ['Loading', 'ld']].map(function (o) {
@@ -154,7 +154,7 @@
     cell('With toggle', srow('blue', 'bell', 'Daily reminders', 'Enabled', '<button class="sw on"><i></i></button>') + srow('gold', 'clock', 'Reminder time', '8:00 AM PT', '<span class="tag b1">8:00 AM</span>')) +
     cell('With status', srow('sage', 'check', 'Building Confidence', 'Today', '<span class="tag b2">Completed</span>') + srow('gold', 'clock', 'Staying Safe', '11/17/26', '<span class="tag b3">Pending</span>')) + '</div>');
 
-  /* 7 — feedback */
+  /* 7 - feedback */
   sec('st-feedback', 'Feedback states', 'Banners, toasts, progress & loading · all states', 'Everything the app uses to say what is happening.',
     '<div class="grid w">' +
     cell('Banners (dismissible, with action)', '<div class="al i"><div><b>New insight ready</b>Your daily summary is in Insights.<span class="a">View insight</span></div><span class="x">×</span></div><div class="al s"><div><b>Reflection saved</b>+$1.00 earned.</div><span class="x">×</span></div><div class="al w"><div><b>You’re offline</b>We’ll sync when you’re back.</div></div><div class="al e"><div><b>Couldn’t save</b>Check your connection.<span class="a">Try again</span></div></div>') +
@@ -166,7 +166,7 @@
     cell('Error states', e2('coral', 'warn', 'Something went wrong', 'We couldn’t load this. It isn’t your fault.', 'Try again')) +
     cell('Inline validation', vfield('Email', 'john@rudra', 'err', 'warn', 'Enter a valid email address') + vfield('Phone', '(310) 555-0142', 'ok', 'check', 'Verified') + vfield('Password', '', '', 'info', '8–40 characters, with one number')) + '</div>');
 
-  /* 8 — update window states */
+  /* 8 - update window states */
   var verRow = '<div class="vers"><span>v3.2</span><span>→</span><span class="n">v3.3</span></div>';
   sec('st-update', 'Update window states', 'App update · all states', 'From “new version” to “up to date”, including failure.',
     '<div class="stagegrid">' +
@@ -178,7 +178,7 @@
     cell('6 · Updated (what’s new)', stage('<div class="dlg upd"><div class="uart" style="--t:var(--gold);--tt:var(--gold-t)"><i></i><i></i><span>' + ic('star', 30, 2) + '</span></div><h4>What’s new in v3.3</h4><p>Call and chat with your care team, plus a new dark mode.</p><button class="b">Got it</button></div>')) +
     cell('7 · Already up to date', stage('<div class="toast" style="position:absolute;left:50%;bottom:90px;transform:translateX(-50%);z-index:3">You’re up to date · v3.3</div>', false)) + '</div>');
 
-  /* 9 — rating flow */
+  /* 9 - rating flow */
   sec('st-review', 'Review capture states', 'Rate the app · full flow', 'Happy ratings are invited to the store. Lower ratings go to private feedback.',
     '<div class="stagegrid">' +
     cell('1 · Ask', stage('<div class="sheet"><div class="gr"></div><h4 style="text-align:center">Enjoying Rudra?</h4><p style="text-align:center">Tap a star to rate your experience.</p>' + stars(0) + '<button class="b dis full">Submit</button><button class="lk" style="display:block;width:100%;margin-top:8px;border:0;background:none;color:var(--sub);font-weight:600">Not now</button></div>')) +
@@ -188,7 +188,7 @@
     cell('5 · Thank you', stage(dlg('check', 'sage', 'Thank you!', 'Your feedback helps us improve Rudra for everyone.', '<button class="b">Done</button>'))) +
     cell('6 · Couldn’t send', stage(dlg('warn', 'coral', 'Couldn’t send feedback', 'We’ll keep it and try again when you’re online.', '<button class="b">OK</button>'))) + '</div>');
 
-  /* 10 — dialogs & sheets */
+  /* 10 - dialogs & sheets */
   sec('st-dialogs', 'Dialogs', 'Alerts, confirmations & sheets · all variants', 'Pick the lightest one that fits.',
     '<div class="stagegrid">' +
     cell('Alert (one button)', stage(dlg('info', '', 'Heads up', 'Your reminder time changed to 8:00 AM.', '<button class="b">OK</button>'))) +
@@ -201,7 +201,7 @@
     cell('Offline', stage('<div class="al w" style="position:absolute;left:14px;right:14px;top:56px;z-index:3"><div><b>You’re offline</b>Some features need internet.</div></div>', false)) +
     cell('Maintenance', stage(dlg('', '', 'We’ll be right back', 'Rudra is getting a quick update. Try again in a few minutes.', '<button class="b ghost" style="width:100%;height:42px">Check again</button>'))) + '</div>');
 
-  /* 11 — notifications */
+  /* 11 - notifications */
   function push(color, icn, app, time, title, body, extra) { return '<div class="push" style="position:static"><span class="ai"><i class="bdg" style="background:var(--' + color + ');color:var(--card)">' + ic(icn, 11, 2.6) + '</i></span><span class="tx"><span class="hd"><span>' + app + '</span><span>' + time + '</span></span><b>' + title + '</b>' + (body ? '<p>' + body + '</p>' : '') + (extra || '') + '</span></div>'; }
   var blue = 'blue', green = 'sage', gold = 'gold', coral = 'coral', lav = 'lav';
   sec('st-push', 'Notification states', 'Push notifications · all states', 'Every kind of notification, how it looks collapsed, expanded and grouped, and where people control it.',
@@ -221,7 +221,7 @@
     cell('Quiet hours', srow('blue', 'clock', 'Quiet hours', '10:00 PM – 7:00 AM', '<button class="sw on"><i></i></button>')) +
     cell('Badge states', '<div class="row" style="gap:26px"><span class="appicon dot"></span><span class="appicon" style="position:relative"><span class="cnt" style="position:absolute;top:-8px;right:-8px">2</span></span><span class="appicon" style="position:relative"><span class="cnt" style="position:absolute;top:-8px;right:-12px">12</span></span></div>', 'Dot · count · two digits') + '</div>');
 
-  /* 12 — permissions */
+  /* 12 - permissions */
   sec('st-perms', 'Permission states', 'Permissions · all states', 'Plain-words pre-prompt, system prompt, denied and granted.',
     '<div class="stagegrid">' +
     cell('1 · Pre-prompt', stage(dlg('bell', '', 'Stay on track with reminders', 'One gentle reminder a day, at the time you choose.', '<button class="b">Turn on reminders</button><button class="lk">Not now</button>'))) +
@@ -232,7 +232,7 @@
     cell('Location denied', stage(dlg('pin', 'gold', 'Location is off', 'Turn it on to get place questions.', '<button class="b">Open Settings</button><button class="lk">Skip</button>'))) +
     cell('Microphone / camera', stage(dlg('lock', '', 'Allow microphone?', 'Needed for calls with your care team.', '<button class="b">Allow</button><button class="lk">Not now</button>'))) + '</div>');
 
-  /* 13 — navigation */
+  /* 13 - navigation */
   sec('st-nav', 'Navigation states', 'Navigation · all states', 'Tab bar, back button and steppers.',
     '<div class="grid w">' +
     '<div class="navstates">' +
@@ -242,7 +242,7 @@
     cell('Top bar', '<div class="row" style="justify-content:space-between"><button class="ib">' + ic('chev', 20).replace('M9 6l6 6-6 6', 'M15 6l-6 6 6 6') + '</button><b style="font:500 18px var(--f-disp)">Daily Reflection <small style="color:var(--mute);font:600 12px var(--f-ui)">3/12</small></b><button class="ib">' + ic('bell', 20) + '</button></div><div class="bar"><i style="--w:25%"></i></div>') +
     cell('Step dots', '<div class="dots"><i class="on"></i><i></i><i></i><i></i></div><div class="dots"><i></i><i></i><i class="on"></i><i></i></div>') + '</div>');
 
-  /* 14 — chat & call states */
+  /* 14 - chat & call states */
   sec('st-chat', 'Chat & call states', 'Chat messages and calls · all states', 'What a message and a call look like at each step.',
     '<div class="grid w">' +
     cell('Message states', '<div class="col"><div class="bub them">How are you feeling today?</div><div class="bub me">Better, thanks</div><div class="meta" style="align-self:flex-end">Sent · 2:34 PM</div><div class="bub me">Talk later?</div><div class="meta" style="align-self:flex-end">Delivered ✓✓</div><div class="bub me fail">Can you call me?</div><div class="meta e" style="align-self:flex-end">Not sent · Tap to retry</div><div class="bub them" style="display:flex;gap:5px;padding:14px"><i class="spn" style="width:8px;height:8px;border-width:2px"></i><i class="spn" style="width:8px;height:8px;border-width:2px"></i><i class="spn" style="width:8px;height:8px;border-width:2px"></i></div><div class="sysm">Dr. Rivera replies within a few hours</div></div>') +
@@ -250,7 +250,7 @@
     '<h3 class="sub">Calls (full screen in the app)</h3><div class="stagegrid">' +
     cell('Calling', callScr('call')) + cell('Connected', callScr('conn')) + cell('Muted', callScr('mute')) + cell('Call ended', callScr('end')) + cell('Couldn’t connect', callScr('fail')) + '</div>');
 
-  /* 15 — charts & scores */
+  /* 15 - charts & scores */
   function gauge(v, color) { var off = 220 * (1 - v / 100); return '<div class="gauge"><svg width="170" height="98" viewBox="0 0 180 100"><path d="M20 90A70 70 0 0 1 160 90" fill="none" stroke="var(--fill)" stroke-width="14" stroke-linecap="round"/><path d="M20 90A70 70 0 0 1 160 90" fill="none" stroke="' + color + '" stroke-width="14" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="' + off + '"/><text x="90" y="86" text-anchor="middle" font-family="Fraunces,serif" font-size="28" fill="currentColor">' + v + '</text></svg></div>'; }
   sec('st-data', 'Data states', 'Scores, charts & trackers · all states', 'Recovery score at different levels and chart states.',
     '<div class="grid w">' + cell('Score: low', gauge(28, '#D4736A')) + cell('Score: medium', gauge(55, '#D8B15E')) + cell('Score: high', gauge(88, '#5E9A73')) + cell('Score: no data', '<div class="gauge"><svg width="170" height="98" viewBox="0 0 180 100"><path d="M20 90A70 70 0 0 1 160 90" fill="none" stroke="var(--fill)" stroke-width="14" stroke-linecap="round" stroke-dasharray="3 9"/><text x="90" y="86" text-anchor="middle" font-size="26" fill="var(--mute)">–</text></svg></div>') +
@@ -259,14 +259,14 @@
     cell('Chart: empty', '<div class="chart"><div class="empty" style="padding-top:26px"><small>Your trend builds here</small></div></div>') +
     cell('Week tracker (all days)', '<div class="row" style="gap:10px"><span style="width:30px;height:30px;border-radius:50%;background:var(--blue)"></span><span style="width:30px;height:30px;border-radius:50%;background:linear-gradient(90deg,var(--blue) 50%,var(--fill) 50%)"></span><span style="width:30px;height:30px;border-radius:50%;background:var(--fill)"></span><span style="width:30px;height:30px;border-radius:50%;border:2px dotted var(--mute)"></span></div><small>Full · half · missed · upcoming</small>') + '</div>');
 
-  /* 16 — avatars & tags */
+  /* 16 - avatars & tags */
   sec('st-misc', 'Avatars & tags', 'Avatars, tags & badges · all variants', 'Sizes and tones.',
     '<div class="grid w">' + cell('Avatars', '<div class="row"><span class="av s" style="background:var(--sage-t);color:var(--sage)">Dr</span><span class="av m" style="background:var(--lav-t);color:var(--lav)">Th</span><span class="av l" style="background:var(--coral-t);color:var(--coral)">Sp</span><span class="av m r" style="background:var(--blue-t);color:var(--blue-d)">JP</span></div><small>Small · medium · large · round</small>') +
     cell('Tags', '<div class="row"><span class="tag b1">Level 4</span><span class="tag b2">Completed</span><span class="tag b3">Pending</span><span class="tag b4">Urgent</span><span class="tag b5">New</span></div>') +
     cell('Counts', '<div class="row"><span class="cnt">2</span><span class="cnt">12</span><span class="cnt">99+</span></div>') + '</div>');
 
 
-  /* 17 — empty screens (full-screen empty states, one per place that can be empty) */
+  /* 17 - empty screens (full-screen empty states, one per place that can be empty) */
 
   /* flat, soft illustrations for the empty screens (same palette as the app) */
   var ILLK = { 'Home': 'sun', 'Insights': 'bulb', 'Progress': 'chart', 'Rewards': 'coin', 'Past activities': 'list', 'This week': 'cal', 'Community Room': 'chat', 'Find a meeting': 'pin', 'Events': 'cal', 'Saved': 'bookmark', 'Search': 'search', '1:1 Support': 'heart', 'Care Team': 'heart', 'My People': 'people', 'What helps me': 'star', 'Medication': 'pill', 'Appointments': 'cal', 'Dr. Rivera': 'chat', 'Notifications': 'bell', 'Places': 'pin', 'Resources': 'book', 'Rudra': 'gear', 'Welcome back': 'lock' };
@@ -313,7 +313,7 @@
     cell('Insights · nothing yet', scr('Insights', 'lav', 'pulse', 'Your first insight is on its way', 'After a few reflections, Rudra shows what is helping and what could use care.', cta1('Start a reflection'), { bottom: tabsBot })) +
     cell('Progress · no data', '<div class="stage"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="scr"><div class="hd"><h2>Progress</h2></div><p style="margin:2px 0 14px;font-size:14px;line-height:1.45;color:var(--sub)">See how your recovery health and daily factors trend over time.</p><div style="background:var(--card);border-radius:24px;box-shadow:0 0 0 1px rgba(31,42,55,.06),0 8px 22px rgba(63,110,153,.07);padding:16px 16px 14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font:500 19px/1.2 Fraunces,Georgia,serif;color:#3E5E8E">Recovery Health</span><span style="width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #B7C3D3;display:grid;place-items:center;font-size:12px;color:#8A94A0;font-weight:600">i</span></div><div style="display:flex;gap:8px;margin-bottom:10px"><span style="flex:1;text-align:center;padding:8px 0;border-radius:99px;background:#7BA3D1;color:#fff;font-weight:600;font-size:13px">W</span><span style="flex:1;text-align:center;padding:8px 0;border-radius:99px;box-shadow:inset 0 0 0 1px #DCE2EA;font-size:13px;color:var(--sub)">M</span><span style="flex:1;text-align:center;padding:8px 0;border-radius:99px;box-shadow:inset 0 0 0 1px #DCE2EA;font-size:13px;color:var(--sub)">6M</span><span style="flex:1;text-align:center;padding:8px 0;border-radius:99px;box-shadow:inset 0 0 0 1px #DCE2EA;font-size:13px;color:var(--sub)">Y</span></div><div style="flex:1;text-align:center;padding:8px 0;border-radius:99px;box-shadow:inset 0 0 0 1px #DCE2EA;font-size:13px;color:var(--sub);margin-bottom:12px;flex:none">This week</div><svg viewBox="0 0 300 110" width="100%" height="92" aria-hidden="true"><line x1="0" y1="10" x2="300" y2="10" stroke="#DDE4EC" stroke-width="1" stroke-dasharray="3 5"/><line x1="0" y1="40" x2="300" y2="40" stroke="#DDE4EC" stroke-width="1" stroke-dasharray="3 5"/><line x1="0" y1="70" x2="300" y2="70" stroke="#DDE4EC" stroke-width="1" stroke-dasharray="3 5"/><line x1="0" y1="100" x2="300" y2="100" stroke="#DDE4EC" stroke-width="1" stroke-dasharray="3 5"/><path d="M14 86H286" stroke="#BFD0E4" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/><circle cx="14" cy="86" r="4.2" fill="var(--card)" stroke="#9DB7D6" stroke-width="2" stroke-dasharray="2 2.4"/><circle cx="61" cy="86" r="4.2" fill="var(--card)" stroke="#9DB7D6" stroke-width="2" stroke-dasharray="2 2.4"/><circle cx="108" cy="86" r="4.2" fill="var(--card)" stroke="#9DB7D6" stroke-width="2" stroke-dasharray="2 2.4"/><circle cx="155" cy="86" r="4.2" fill="var(--card)" stroke="#9DB7D6" stroke-width="2" stroke-dasharray="2 2.4"/><circle cx="202" cy="86" r="4.2" fill="var(--card)" stroke="#9DB7D6" stroke-width="2" stroke-dasharray="2 2.4"/><circle cx="249" cy="86" r="4.2" fill="var(--card)" stroke="#9DB7D6" stroke-width="2" stroke-dasharray="2 2.4"/><circle cx="286" cy="86" r="4.2" fill="var(--card)" stroke="#9DB7D6" stroke-width="2" stroke-dasharray="2 2.4"/></svg><div style="display:flex;justify-content:space-between;margin-top:4px;font-size:11px;color:var(--sub)"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div><div class="mid" style="gap:0;padding:0 0 14px"><div style="transform:scale(.8);margin:-8px 0 -14px">' + art('blue', 'chart', 'Progress') + '</div><h3>Your trend builds here</h3><p>Complete a few reflections and your recovery health shows up as a chart.</p><button class="b" style="margin-top:12px;height:54px;font-size:16px;width:100%;max-width:260px">Start a reflection</button></div>' + tabsBot + '</div></div>') +
     cell('Past activities · none', scr('Past activities', 'sage', 'check', 'No activities yet', 'Finish an activity and it will show up here.', cta1('Start an activity'), { top: chipsTop }, true)) +
-    cell('Home · registered mid-week (starts Monday)', '<div class="stage"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="scr"><div class="row" style="flex-wrap:nowrap;align-items:center;gap:10px;margin:2px 0 10px"><span class="ib" style="width:42px;height:42px;flex:none;background:var(--card);box-shadow:0 0 0 1px rgba(31,42,55,.06)">' + ic('user', 20) + '</span><img src="assets/logo.webp" alt="RudraHealth.ai" style="height:26px;width:auto;display:block"></div><div class="hd"><h2>Hey, Alex</h2></div><div style="margin-top:12px;background:#fff;border-radius:26px;padding:26px 18px 24px;text-align:center;box-shadow:0 0 0 1px rgba(31,42,55,.06),0 10px 28px rgba(63,110,153,.08)"><div style="transform:scale(.85);margin:-8px 0 0">' + art('blue', 'cal', 'Home') + '</div><h3 style="font:500 25px/1.2 Fraunces,Georgia,serif;color:var(--ink);margin:14px 0 10px">You’re all set</h3><p style="margin:0 auto;max-width:250px;font-size:14px;line-height:1.6;color:var(--sub)">Your daily check-in and activity begin on Monday. Nothing to do until then.</p><div style="display:flex;justify-content:space-between;gap:2px;margin-top:26px"><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><small style="font-size:10px;font-weight:600;color:#3F6E99">M</small><i style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;background:linear-gradient(160deg,#7BA3D1,#4F83BA);color:#fff;box-shadow:0 0 0 3px #E3EDF9,0 4px 10px rgba(63,110,153,.3)">14</i></span><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><small style="font-size:10px;font-weight:600;color:var(--mute)">T</small><i style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);background:#fff;box-shadow:inset 0 0 0 1.5px #DCE2EA">15</i></span><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><small style="font-size:10px;font-weight:600;color:var(--mute)">W</small><i style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);background:#fff;box-shadow:inset 0 0 0 1.5px #DCE2EA">16</i></span><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><small style="font-size:10px;font-weight:600;color:var(--mute)">T</small><i style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);background:#fff;box-shadow:inset 0 0 0 1.5px #DCE2EA">17</i></span><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><small style="font-size:10px;font-weight:600;color:var(--mute)">F</small><i style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);background:#fff;box-shadow:inset 0 0 0 1.5px #DCE2EA">18</i></span><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><small style="font-size:10px;font-weight:600;color:var(--mute)">S</small><i style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);background:#fff;box-shadow:inset 0 0 0 1.5px #DCE2EA">19</i></span><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><small style="font-size:10px;font-weight:600;color:var(--mute)">S</small><i style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);background:#fff;box-shadow:inset 0 0 0 1.5px #DCE2EA">20</i></span></div><div style="margin-top:16px;font-size:13px;font-weight:600;color:#3F6E99">Starts Monday, Dec 14</div><div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;padding-top:20px;border-top:1px solid #EEF1F5;font-size:13px;color:var(--sub)"><span>Reflection <b style="margin-left:3px;color:var(--ink)">+$1.00</b></span><i style="width:4px;height:4px;border-radius:50%;background:#C9D1DB"></i><span>Activity <b style="margin-left:3px;color:var(--ink)">+$2.00</b></span></div></div></div></div>') +
+    cell('Home · registered mid-week (starts Monday)', '<div class="stage"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="scr"><div class="row" style="flex-wrap:nowrap;align-items:center;gap:10px;margin:2px 0 10px"><span class="ib" style="width:42px;height:42px;flex:none;background:var(--card);box-shadow:0 0 0 1px rgba(31,42,55,.06)">' + ic('user', 20) + '</span><img src="assets/logo.webp" alt="RudraHealth.ai" style="height:26px;width:auto;display:block"><span style="margin-left:auto;font:600 16px Inter,sans-serif;color:#B8584C">Help</span></div><div class="hd"><h2>Hey, Alex</h2></div><div style="margin-top:12px;background:#fff;border-radius:26px;padding:26px 18px 24px;text-align:center;box-shadow:0 0 0 1px rgba(31,42,55,.06),0 10px 28px rgba(63,110,153,.08)"><div style="transform:scale(.85);margin:-8px 0 0">' + art('blue', 'cal', 'Home') + '</div><h3 style="font:500 25px/1.2 Fraunces,Georgia,serif;color:var(--ink);margin:14px 0 10px">You’re all set</h3><p style="margin:0 auto;max-width:250px;font-size:14px;line-height:1.6;color:var(--sub)">Your daily check-in and activity begin on Monday. Nothing to do until then.</p><div style="display:flex;justify-content:space-between;gap:2px;margin-top:26px"><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><small style="font-size:10px;font-weight:600;color:#3F6E99">M</small><i style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;background:linear-gradient(160deg,#7BA3D1,#4F83BA);color:#fff;box-shadow:0 0 0 3px #E3EDF9,0 4px 10px rgba(63,110,153,.3)">14</i></span><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><small style="font-size:10px;font-weight:600;color:var(--mute)">T</small><i style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);background:#fff;box-shadow:inset 0 0 0 1.5px #DCE2EA">15</i></span><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><small style="font-size:10px;font-weight:600;color:var(--mute)">W</small><i style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);background:#fff;box-shadow:inset 0 0 0 1.5px #DCE2EA">16</i></span><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><small style="font-size:10px;font-weight:600;color:var(--mute)">T</small><i style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);background:#fff;box-shadow:inset 0 0 0 1.5px #DCE2EA">17</i></span><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><small style="font-size:10px;font-weight:600;color:var(--mute)">F</small><i style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);background:#fff;box-shadow:inset 0 0 0 1.5px #DCE2EA">18</i></span><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><small style="font-size:10px;font-weight:600;color:var(--mute)">S</small><i style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);background:#fff;box-shadow:inset 0 0 0 1.5px #DCE2EA">19</i></span><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><small style="font-size:10px;font-weight:600;color:var(--mute)">S</small><i style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;color:var(--mute);background:#fff;box-shadow:inset 0 0 0 1.5px #DCE2EA">20</i></span></div><div style="margin-top:16px;font-size:13px;font-weight:600;color:#3F6E99">Starts Monday, Dec 14</div><div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;padding-top:20px;border-top:1px solid #EEF1F5;font-size:13px;color:var(--sub)"><span>Reflection <b style="margin-left:3px;color:var(--ink)">+$1.00</b></span><i style="width:4px;height:4px;border-radius:50%;background:#C9D1DB"></i><span>Activity <b style="margin-left:3px;color:var(--ink)">+$2.00</b></span></div></div></div></div>') +
     '</div>' +
     '<h3 class="sub">Community & resources</h3><div class="stagegrid">' +
     cell('Community room · no posts', scr('Community Room', 'coral', 'chat', 'Be the first to post', 'Share a win, a question or a hard moment. Posts are moderated.', cta1('Write a post'), { bottom: tabsBot })) +

@@ -1,4 +1,4 @@
-/* Dark mode — the screen is inverted (lightness flipped, hue kept); colourful art is flipped back */
+/* Dark mode - the screen is inverted (lightness flipped, hue kept); colourful art is flipped back */
 html[data-theme="dark"] body{background:#0A0D12!important}
 html[data-theme="dark"] .phone{background:#0F1318!important}
 html[data-theme="dark"] .phone>*:not(.dark-keep){filter:invert(.92) hue-rotate(180deg)}

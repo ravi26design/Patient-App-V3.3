@@ -1,4 +1,4 @@
-/* Help, Progress and Community modules — ported from Patient Dashboard Version 2.0 */
+/* Help, Progress and Community modules - ported from Patient Dashboard Version 2.0 */
 Object.assign(P, {
   mic: '<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.2-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.8c2 .7 3.2 2.5 3.5 5.2"/>',
@@ -45,14 +45,14 @@ const CONTACTS = {
 const ctRow = ([bg, icon, name, role, num, btns]) => `<div class="ct-row"><span class="ct-av" style="background:${bg}">${/^\d+$/.test(icon) ? icon : ic(icon, 20, 1.8)}</span>
   <div class="ct-main"><b>${name}</b><small>${role}</small>${num ? `<em>${num}</em>` : ''}</div>
   <div class="ct-btns">${btns.map(([k, h]) => `<a class="ct-btn ${k}" href="${h}">${ic(k === 'call' ? 'phone' : k === 'email' ? 'mail' : 'sms', 15, 2)}${k[0].toUpperCase() + k.slice(1)}</a>`).join('')}</div></div>`;
-const call911 = () => `<a class="md-911" href="tel:911"><span class="md-911-ic">${ic('phone', 22, 1.8)}</span><div><b>Call 911</b><small>Overdose or medical emergency — call now</small></div><span class="md-go">${ic('chev', 16, 2.2)}</span></a>`;
+const call911 = () => `<a class="md-911" href="tel:911"><span class="md-911-ic">${ic('phone', 22, 1.8)}</span><div><b>Call 911</b><small>Overdose or medical emergency - call now</small></div><span class="md-go">${ic('chev', 16, 2.2)}</span></a>`;
 const mdOpt = (act, tone, icon, t, d) => `<button class="md-opt t-${tone}" data-act="${act}"><span class="md-opt-ic">${ic(icon, 22, 1.8)}</span><div><b>${t}</b><small>${d}</small></div><span class="md-go">${ic('chev', 16, 2.2)}</span></button>`;
 
 function helpSheet() {
   mdLayer('Help', `${call911()}
     <div class="eyebrow md-eb">What's going on?</div>
     ${mdOpt('md-crisis', 'r', 'pulse', 'I’m in crisis', '988 Lifeline, crisis text line &amp; naloxone help')}
-    ${mdOpt('md-urge', 'a', 'wave', 'I’m having cravings', 'Ride it out — breathing, grounding &amp; your people')}
+    ${mdOpt('md-urge', 'a', 'wave', 'I’m having cravings', 'Ride it out - breathing, grounding &amp; your people')}
     ${mdOpt('md-team', 'g', 'hands', 'Reach my support team', 'Family, friends, sponsor, coach, peer, therapist &amp; doctor')}
     <div class="eyebrow md-eb">New to the app?</div>
     ${mdOpt('md-guide', 'b', 'sparkle', 'App Help Guide', 'A quick tour of the app’s main features')}
@@ -155,15 +155,15 @@ const TINT = { blue: '#DEEAF4', sage: '#E1ECE2', gold: '#FAEFD6', coral: '#F8E5E
 const REACT = [['heart', 'heart', 'Been there', 'hearts', '#C56A5E'], ['support', 'sparkle', 'Proud of you', 'supports', '#C9973B'], ['strong', 'dumbbell', 'Stay strong', 'strong', '#4B77A6'], ['pray', 'shield', 'Holding you', 'pray', '#4E7A5E']];
 const mk = (id, user, tint, channel, time, text, hearts, supports, replies = [], extra = {}) => ({ id, user, tint, channel, time, text, hearts, supports, strong: 0, pray: 0, replies, ...extra });
 const POSTS = [
-  mk(9, 'northstar', 'gold', 'community', '12m ago', 'If today’s your first day back after a hard stretch — that’s not a demotion. Recovery isn’t linear for anyone in here. Proud of you for showing up.', 41, 19),
+  mk(9, 'northstar', 'gold', 'community', '12m ago', 'If today’s your first day back after a hard stretch - that’s not a demotion. Recovery isn’t linear for anyone in here. Proud of you for showing up.', 41, 19),
   mk(8, 'tidewalker', 'blue', 'community', '38m ago', 'Anyone else awake at 2am white-knuckling it? Just needed to say it somewhere.', 27, 8, [{ user: 'riverbend', text: 'Here. Not going anywhere. What’s the loudest thought right now?' }]),
-  mk(104, 'stepbystep', 'blue', 'community', '40m ago', '90 days today. Working Step 4 with my sponsor this week — the searching-and-fearless part is no joke. Anyone got a gentle way to think about the resentment list?', 52, 31, [{ user: 'Marcus T.', text: 'Recovery coach here — a lot of people write the resentment first and the “my part” column last, on a different day. You don’t have to do it all in one sitting.' }]),
+  mk(104, 'stepbystep', 'blue', 'community', '40m ago', '90 days today. Working Step 4 with my sponsor this week - the searching-and-fearless part is no joke. Anyone got a gentle way to think about the resentment list?', 52, 31, [{ user: 'Marcus T.', text: 'Recovery coach here - a lot of people write the resentment first and the “my part” column last, on a different day. You don’t have to do it all in one sitting.' }]),
   mk(7, 'Denise R.', 'blue', 'community', '1h ago', 'Question from a few of you this week: yes, it’s normal for cravings to spike around custody visits. It’s a trigger, not a setback. Plan the hour before and the hour after, not just the visit itself.', 63, 22),
   mk(103, 'toolbox', 'gold', 'community', '1h ago', 'Used the SMART cost-benefit worksheet on my 5pm craving instead of just white-knuckling. Writing down what using would actually cost me tomorrow killed most of the urge.', 38, 16),
-  mk(6, 'emberly', 'coral', 'community', '2h ago', 'Does buprenorphine make anyone else feel foggy in the mornings, or is that just me still adjusting?', 9, 4, [{ user: 'James O.', text: 'Common in the first few weeks — worth mentioning your dose timing to your prescriber. Mine moved mine to bedtime and it helped a lot.' }]),
-  mk(102, 'stillwater', 'sage', 'community', '2h ago', 'Reminder for anyone sitting with a craving right now: you can watch it rise and pass without acting on it. It’s a wave, not a command. Ten slow breaths — I’ll sit with you.', 74, 29),
+  mk(6, 'emberly', 'coral', 'community', '2h ago', 'Does buprenorphine make anyone else feel foggy in the mornings, or is that just me still adjusting?', 9, 4, [{ user: 'James O.', text: 'Common in the first few weeks - worth mentioning your dose timing to your prescriber. Mine moved mine to bedtime and it helped a lot.' }]),
+  mk(102, 'stillwater', 'sage', 'community', '2h ago', 'Reminder for anyone sitting with a craving right now: you can watch it rise and pass without acting on it. It’s a wave, not a command. Ten slow breaths - I’ll sit with you.', 74, 29),
   mk(5, 'quietpine', 'sage', 'community', '3h ago', 'Took my kid to school again this morning. Eight years ago I couldn’t have named her teacher. Small, but it’s mine.', 118, 54),
-  mk(101, 'dawnlight', 'blue', 'community', '3h ago', 'Faith is the thing that gets me to my morning meeting some days. Not preaching to anyone — just grateful there’s a room here where I can say that without it being weird. What keeps you grounded?', 61, 24),
+  mk(101, 'dawnlight', 'blue', 'community', '3h ago', 'Faith is the thing that gets me to my morning meeting some days. Not preaching to anyone - just grateful there’s a room here where I can say that without it being weird. What keeps you grounded?', 61, 24),
   mk(4, 'riverbend', 'sage', 'community', '5h ago', 'Nearest meeting is two counties over and today’s harder than usual. Anyone from a rural area have tips for the in-between days?', 14, 11),
   mk(256, 'tendergrief', 'blue', 'community', '1d ago', 'Grief and recovery both ask me to feel things. Taking it one breath at a time.', 68, 47),
   mk(257, 'slowtrust', 'sage', 'community', '1d ago', 'Rebuilding trust with my partner is slow. We agreed on weekly reflections and it’s helping.', 93, 7),
@@ -212,7 +212,7 @@ function csRefresh(p) {
 function cmFeed() {
   const box = $('#cm-feed'); if (!box) return;
   const list = POSTS;
-  box.innerHTML = (list.length ? list.map(cmPostHTML).join('') : '<div class="cm-empty"><b>Quiet in this room right now.</b>Be the first to say something — someone will see it.</div>');
+  box.innerHTML = (list.length ? list.map(cmPostHTML).join('') : '<div class="cm-empty"><b>Quiet in this room right now.</b>Be the first to say something - someone will see it.</div>');
     const st = $('#cm-sup'); if (st) st.textContent = CM.support; const rk = $('#cm-rank'); if (rk) rk.textContent = cmRank();
 }
 function composeSheet() {
@@ -246,7 +246,7 @@ function roomsSheet() {
 }
 
 
-/* ═════════ PROFILE (Me) — content ported from Patient Dashboard Version 2.0 ═════════ */
+/* ═════════ PROFILE (Me) - content ported from Patient Dashboard Version 2.0 ═════════ */
 const PF_PEOPLE = [
   ['#6E9E80', 'DR', 'Daniel Ruiz', 'Your recovery coach', '(310) 555-0142'], ['#4A90D9', 'TB', 'Tasha Brooks', 'Your recovery coach', '(310) 555-0188'],
   ['#C97B6F', 'MR', 'Mike R.', 'Sponsor · CPRS', '(323) 555-0117'], ['#8A6FB0', 'DE', 'Dr. Elena Rivera', 'Therapist · LCSW', '(310) 555-0164'],
@@ -299,6 +299,24 @@ function careCall(el) {
     else if (k === 'spk') { spk = !spk; b.classList.toggle('on', spk); }
     else if (k === 'chat') { popLayer(l); setTimeout(() => careChat(el), 280); }
     else if (k === 'end') { const took = secs; popLayer(l); toast(took ? 'Call ended · ' + fmt(took) : 'Call ended'); }
+  });
+}
+function careVideo(el) {
+  const { n, i, r, t } = el.dataset; let secs = 0, tick = null, mic = true, cam = true;
+  const l = pushLayer(`<div class="cc-call cv-call"><div class="cc-top"><span class="cc-st" id="cc-st">Connecting video…</span></div>
+    <div class="cc-who"><span class="pf-ic ${t} cc-av">${i}</span><h2>${esc(n)}</h2><p>${esc(r)}</p><b class="cc-time" id="cc-time">&nbsp;</b></div>
+    <div class="cv-self" id="cv-self"><span>You</span></div>
+    <div class="cc-ctl"><button class="cc-b" data-cc="mic"><span>${ic('speaker', 22, 1.8)}</span>Mute</button><button class="cc-b" data-cc="cam"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="6" width="13" height="12" rx="3"/><path d="M15.500 10.500l6-3.500v10l-6-3.500"/></svg></span>Camera</button><button class="cc-b" data-cc="chat"><span>${ic('sms', 22, 1.8)}</span>Chat</button></div>
+    <button class="cc-end" data-cc="end" aria-label="End call">${ic('phone', 28, 2)}</button></div>`, 'care-layer cc-layer');
+  const fmt = x => Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0');
+  const go = setTimeout(() => { const st = $('#cc-st', l); if (!st) return; st.textContent = 'Connected'; tick = setInterval(() => { secs++; const tm = $('#cc-time', l); if (tm) tm.textContent = fmt(secs); }, 1000); }, 2200);
+  l._cleanup = () => { clearTimeout(go); clearInterval(tick); };
+  l.addEventListener('click', e => {
+    const b = e.target.closest('[data-cc]'); if (!b) return; const k = b.dataset.cc;
+    if (k === 'mic') { mic = !mic; b.classList.toggle('on', !mic); b.lastChild.textContent = mic ? 'Mute' : 'Unmute'; }
+    else if (k === 'cam') { cam = !cam; b.classList.toggle('on', !cam); $('#cv-self', l).classList.toggle('off', !cam); }
+    else if (k === 'chat') { popLayer(l); setTimeout(() => careChat(el), 280); }
+    else if (k === 'end') { const took = secs; popLayer(l); toast(took ? 'Video call ended · ' + fmt(took) : 'Video call ended'); }
   });
 }
 function careChat(el) {
@@ -368,7 +386,7 @@ function openAddPerson() {
 }
 
 
-/* ═════════ WALLET — bonuses ═════════ */
+/* ═════════ WALLET - bonuses ═════════ */
 function bonusCard() {
   const week = S.history.filter(h => (Date.now() - new Date(h.date + 'T12:00:00').getTime()) < 7 * 864e5).length;
   const items = [
@@ -381,7 +399,7 @@ function bonusCard() {
 }
 
 
-/* ═════════ REFLECTION RESULT — speedometer modal, then back to Home ═════════ */
+/* ═════════ REFLECTION RESULT - speedometer modal, then back to Home ═════════ */
 function renderScore(root) {
   const vals = strengthVals(CI.a), overall = Math.round(finalPts());
   const pi = CI.saved ? S.history.length - 2 : S.history.length - 1, prev = pi >= 0 ? S.history[pi].overall : null;
@@ -429,10 +447,10 @@ function renderScore(root) {
 }
 
 
-/* ═════════ HOME — Today's focus card + guided activity page ═════════ */
+/* ═════════ HOME - Today's focus card + guided activity page ═════════ */
 const FOCUS = {
   cravings: { name: 'Craving', icon: 'wave', tone: 'r', line: 'Cravings look like the biggest challenge today.', cta: 'Start Managing Cravings', mins: 4, page: 'Managing Cravings', hero: 'life', why: 'Surf the urge until it passes',
-    steps: [['Name it and rate it', 'Say it plainly: “I’m having a craving.” Rate it 1–10. Naming it moves it from the driver’s seat to the passenger seat — you’re observing it now, not obeying it.'],
+    steps: [['Name it and rate it', 'Say it plainly: “I’m having a craving.” Rate it 1–10. Naming it moves it from the driver’s seat to the passenger seat - you’re observing it now, not obeying it.'],
       ['Delay - set a 15-minute deal', 'You don’t have to promise forever, just 15 minutes. Tell yourself “I can revisit this in 15 minutes” and set an actual timer. Almost every craving loses its grip inside that window.'],
       ['Distance - change your surroundings', 'Leave the room, step outside, put physical space between you and the cue. Cravings feed on cues; starve this one.'],
       ['Distract - give your hands and mind a job', 'Splash cold water on your face, do 10 slow squats, play the number game, make tea. Strong sensation + simple task = the craving loses your attention.'],
@@ -555,7 +573,7 @@ function fpSteps(k) {
   const x = 46 + (tot > 1 ? n / (tot - 1) : 0) * 208, y = [122, 88, 116, 82, 110, 78][n % 6];
   return `<div class="fx-prog"><span>Step ${n + 1} of ${tot}</span><b>${pct}% done</b></div><div class="fx-seg">${f.steps.map((_, i) => `<i class="${i < FP.max ? 'done' : i === FP.max ? 'now' : ''}${i === n ? ' vw' : ''}${i <= FP.max ? ' go' : ''}"${i <= FP.max ? ` data-act="fp-goto" data-i="${i}" data-k="${k}" role="button" aria-label="Go to step ${i + 1}"` : ''}></i>`).join('')}</div>
     <div class="fx-art">${fpArt(k, n)}<span class="fx-time" id="fp-timer">0:00</span></div>
-    <div class="fx-card"><span class="fx-num">${String(n + 1).padStart(2, '0')}</span><small class="fx-eye">${ic('sparkle', 14, 2)}${FP.step < FP.max || fin ? 'Review' : 'Do this now'}</small><h2 class="fx-st">${st[0]}</h2><p class="fx-sd">${st[1].replace(/ — /g, ' - ')}</p></div>
+    <div class="fx-card"><span class="fx-num">${String(n + 1).padStart(2, '0')}</span><small class="fx-eye">${ic('sparkle', 14, 2)}${FP.step < FP.max || fin ? 'Review' : 'Do this now'}</small><h2 class="fx-st">${st[0]}</h2><p class="fx-sd">${st[1].replace(/ - /g, ' - ')}</p></div>
     <div class="fx-nav">${n > 0 ? `<button class="fx-back" data-act="fp-back" data-k="${k}" aria-label="Previous step">${ic('back', 22, 2.2)}</button>` : ''}<button class="btn fx-next" id="fp-next" data-act="fp-next" data-k="${k}" disabled>Next step</button></div>`;
 }
 function fpTick() {
@@ -587,17 +605,17 @@ function claimPopup() {
   const bonusLine = wk >= 6 ? 'Weekly bonus unlocked · ' + usd(15) + ' added' : (6 - wk) + ' more ' + (6 - wk === 1 ? 'activity' : 'activities') + ' this week for the ' + usd(15) + ' bonus';
   pushLayer(`<div class="fx-wrap fx-done"><div class="fx-top"><span class="fx-wk">Week ${Math.ceil(day / 7)} · Day ${dIn} · Complete</span><button class="fx-help" data-act="help">Help</button></div>
     <div class="fx-steps2"><div><i></i><span>${ic('check', 14, 2.8)}Reflection done</span></div><div><i></i><span>${ic('check', 14, 2.8)}Activity done</span></div></div>
-    <div class="fx-hero"><svg viewBox="0 0 220 150" aria-hidden="true"><circle cx="110" cy="75" r="72" fill="#E4EEE6"/><circle cx="110" cy="75" r="54" fill="#D3E4D7"/><circle class="fx-halo2" cx="110" cy="75" r="40" fill="#fff" opacity=".85"/><circle cx="110" cy="75" r="34" fill="#fff"/>
+    <div class="fx-card2"><div class="fx-hero"><svg viewBox="0 0 220 150" aria-hidden="true"><circle cx="110" cy="75" r="72" fill="#E4EEE6"/><circle cx="110" cy="75" r="54" fill="#D3E4D7"/><circle class="fx-halo2" cx="110" cy="75" r="40" fill="#fff" opacity=".85"/><circle cx="110" cy="75" r="34" fill="#fff"/>
       <g transform="translate(84 49) scale(2.17)" fill="none" stroke="#3F6B4E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${P.checkc}</g>
       <g fill="#E0B454"><path d="M26 34l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" opacity=".9"/><path d="M190 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".8"/><circle cx="184" cy="112" r="4" opacity=".7"/><circle cx="34" cy="108" r="3" opacity=".6"/></g></svg>
       <h1 class="fx-title">${k === 'cravings' ? 'You rode it out.' : 'Well done.'}</h1><p class="fx-sub">Today’s reflection and activity are complete.</p></div>
-    <div class="fx-tiles"><div class="fx-tile"><span class="fx-tic">${ic('bolt', 18, 2)}</span><b>+${usd(20)}</b><span>Activity earnings</span></div></div>
+    <div class="fx-tiles"><div class="fx-tile"><span class="fx-tic">${ic('bolt', 18, 2)}</span><b>+${usd(20)}</b><span>Activity earnings</span></div></div></div>
     <div class="fx-bonus">${ic('coin', 16, 2)}<span>${bonusLine}</span></div>
     <button class="btn fx-next" data-act="fx-wallet">Go to Rewards</button></div>`, 'fx-layer');
   setTimeout(confetti, 300);
 }
 
-/* ═════════ WALLET — this week ═════════ */
+/* ═════════ WALLET - this week ═════════ */
 function applyTheme(t) {
   S.theme = t === 'dark' ? 'dark' : 'light'; save();
   try { localStorage.setItem('rudra_theme', S.theme); } catch (e) { }
@@ -662,6 +680,7 @@ Object.assign(ACT, {
   'pf-helps-edit': () => helpsEdit(),
   'care-call': el => careCall(el),
   'care-chat': el => careChat(el),
+  'care-video': el => careVideo(el),
   'pf-soon': el => soonScreen(el.dataset.t || 'Coming soon', 'gear', 'Coming soon', 'This part of your profile is on its way.'),
   'md-crisis': () => crisisScreen(),
   'md-urge': el => { $$('.md-layer').forEach(popLayer); setTimeout(() => openTool('urge'), 200); },
@@ -703,7 +722,7 @@ document.addEventListener('change', e => {
 });
 
 
-/* ═════════ Reflection welcome — full screen, replaces the "Time for your reflection" sheet ═════════ */
+/* ═════════ Reflection welcome - full screen, replaces the "Time for your reflection" sheet ═════════ */
 function triggerSheet() {
   if (waitingForMonday() || S.remindOn === false || checkedInToday() || $$('.layer').length) return;
   const first = !S.history.length, day = Math.max(1, S.day || 1), dIn = ((day - 1) % 7) + 1;
@@ -745,7 +764,7 @@ function rrTrend(prevs, cur) {
   return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" aria-hidden="true"><defs><linearGradient id="rtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6C9FCC" stop-opacity=".26"/><stop offset="1" stop-color="#6C9FCC" stop-opacity="0"/></linearGradient></defs>${area}<path d="${d}" fill="none" stroke="#5B8FC0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}${now}</svg><small>${nCount < 2 ? 'Your trend builds here' : 'Last ' + nCount + ' reflections'}</small>`;
 }
 
-/* ═════════ GATE — Home stays hidden until today's reflection and activity are done ═════════ */
+/* ═════════ GATE - Home stays hidden until today's reflection and activity are done ═════════ */
 const GATE_ON = !/notrigger|nogate/.test(location.search);
 const gateOn = () => GATE_ON && !!S.onboarded && !waitingForMonday() && (!checkedInToday() || S.focusDone !== today());
 const updGate = () => document.documentElement.classList.toggle('gated', gateOn());

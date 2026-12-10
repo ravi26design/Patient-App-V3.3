@@ -1,9 +1,9 @@
-/* Rudra Health — daily reflection survey (9 screens) + scoring
+/* Rudra Health - daily reflection survey (9 screens) + scoring
    1 medication yesterday · 2 past 24 hours · 3 emotions · 4 body · 5 next week · 6 unreported use (+dates) · 7 substances.
    Every screen is worth 100/7 ≈ 14.3 points; the speedometer at the top climbs to the final score (0–100). */
 'use strict';
 
-/* Strengths shown on the score screen (0–10 each, higher is better) — derived from the survey answers */
+/* Strengths shown on the score screen (0–10 each, higher is better) - derived from the survey answers */
 const Q = [
   { k: 'meds', label: 'Medication' }, { k: 'cravings', label: 'Craving Control' }, { k: 'risk', label: 'Staying Safe' },
   { k: 'stress', label: 'Stress Management' }, { k: 'emotions', label: 'Emotional Balance' },
@@ -104,7 +104,7 @@ const L_INT = ['None', 'Mild', 'Moderate', 'Considerable', 'Extreme'], L_NA = ['
 const LBL = { craving: L_INT, risk: L_INT, stress: L_INT, pleasant: L_INT, pain: L_INT, sleep: L_SLEEP };
 const labelsFor = k => LBL[k] || L_NA;
 const lvl = (a, k) => a[k] != null ? Math.round(a[k] / 2.5) + 1 : 1;   /* 5-point level (1–5); answers are stored on 0–10 so scoring is unchanged */
-const num = (a, k) => a[k] != null ? a[k] : 0;           // sliders start at 0 — the user has to move them
+const num = (a, k) => a[k] != null ? a[k] : 0;           // sliders start at 0 - the user has to move them
 const inv = v => 10 - v;
 const mean = arr => arr.reduce((x, y) => x + y, 0) / arr.length;
 /* 0..1 for a screen from the current answers, or null while a choice screen is unanswered */
@@ -222,7 +222,7 @@ function renderCI() {
     const prev = S.history[S.history.length - 1];
     root.innerHTML = `${ciHead(0, 'ci-close')}
     <div class="q-wrap"><h1 class="q-text" style="margin-top:22px">${greeting()},<br>${esc(S.name || 'friend')}</h1>
-      <p class="q-sub">${prev ? esc(`Last time you scored ${prev.overall}. Your focus area was ${focusArea(prev)} — let’s see how today feels.`) : 'One question at a time — about two minutes. Your answers build your score.'}</p>
+      <p class="q-sub">${prev ? esc(`Last time you scored ${prev.overall}. Your focus area was ${focusArea(prev)} - let’s see how today feels.`) : 'One question at a time - about two minutes. Your answers build your score.'}</p>
       ${(() => { const base = 10, act = ACT_BONUS[F().level], st = clamp(S.streak + 1, 1, 5), tot = base + act + st, got = checkedInToday();
         return `<div class="rw-panel"><span class="rw-lab">${got ? 'Already earned today' : 'You can earn today'}</span>
         <div class="rw-amt">${usd(tot)}</div><p class="rw-note">Added straight to your rewards wallet.</p>

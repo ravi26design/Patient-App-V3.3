@@ -1,4 +1,4 @@
-/* Rudra Health — soft editorial layer
+/* Rudra Health - soft editorial layer
    White canvas, very light-grey oversized rounded cards, light-weight tight type with a
    greyed lead word, near-black actions, lime highlight, deep-teal brand, ↗ arrows,
    pastel gradient insight banner. Loaded last; overrides ios.css tokens/components. */
@@ -782,7 +782,7 @@ h1,h2,h3,.q-text,.step-h{font-weight:400}
 .oh-purple small{color:rgba(255,255,255,.95)!important}
 
 
-/* status card on top, streak card below — both full width */
+/* status card on top, streak card below - both full width */
 .oh-pair{grid-template-columns:1fr!important;gap:12px}
 .oh-pair .oh-card{min-height:0}
 .oh-purple{min-height:190px!important}
@@ -876,7 +876,7 @@ h1,h2,h3,.q-text,.step-h{font-weight:400}
 .wheel li.on{color:var(--ink);font-weight:700}
 .sheet.dob .btn{width:100%}
 
-/* intro: Skip pill — equal top and right gap */
+/* intro: Skip pill - equal top and right gap */
 .onb2 .onb-top{margin-top:calc(var(--sat) + 23px)!important}
 .onb2 .onb-top{margin-top:calc(var(--sat) + 15px)!important;margin-right:-8px}
 

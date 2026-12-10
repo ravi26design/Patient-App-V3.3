@@ -1,8 +1,8 @@
-/* Rudra Health — iOS design layer
+/* Rudra Health - iOS design layer
    Native iOS look: SF system font, grouped-inset surfaces on systemGroupedBackground,
    system blue accent, large titles, flat squircle icon tiles, hairline separators,
    capsule buttons and a translucent "glass" tab bar.
-   Loaded last — overrides tokens and components from styles.css / theme.css. */
+   Loaded last - overrides tokens and components from styles.css / theme.css. */
 
 :root{
   --font:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Inter','Helvetica Neue',sans-serif;

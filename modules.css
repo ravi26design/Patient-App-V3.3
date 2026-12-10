@@ -206,7 +206,7 @@
 .pg-card2 .pg-item,.pg-card2 .pg-item:last-child:nth-child(odd){flex:1 1 auto}
 .pg-card2 .pg-item.on{background:var(--cat);box-shadow:none}.pg-card2 .pg-item.on .pg-n{color:#fff}
 
-/* Help — soft style */
+/* Help - soft style */
 .md-911{padding:18px;border-radius:28px;background:linear-gradient(135deg,#DB7468,#BC4C42);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .md-911-ic{width:52px;height:52px;border-radius:18px;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 .md-911>svg{display:block;width:30px;height:30px;padding:6px;border-radius:50%;background:rgba(255,255,255,.22);flex:none}
@@ -225,7 +225,7 @@
 .md-eb{margin:26px 6px 4px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8A96A1}
 .md-opt{margin-top:12px}
 .md-reassure{margin-top:28px}
-/* Help — flat pastel style (matches "What would help?" tiles) */
+/* Help - flat pastel style (matches "What would help?" tiles) */
 .md-911{background:#C9695D;box-shadow:none}
 .md-911-ic{background:rgba(255,255,255,.2);box-shadow:none}
 .md-opt{border-radius:26px;background:var(--p);box-shadow:none;gap:16px;padding:18px 16px}
@@ -234,14 +234,14 @@
 .md-opt-ic svg{width:26px;height:26px}
 .md-opt b{font-size:16px;font-weight:600;color:#2B3139}.md-opt small{color:#5F6A73}
 .md-opt .md-go{width:auto;height:auto;background:none;box-shadow:none;color:var(--a);opacity:.8}
-/* Call 911 — flat pastel, matches option cards (slightly stronger tint) */
+/* Call 911 - flat pastel, matches option cards (slightly stronger tint) */
 .md-911{background:#F2CFC9;box-shadow:none;gap:16px;padding:18px 16px;border-radius:26px}
 .md-911,.md-911 b{color:#7A2F27!important}.md-911 small{color:#8A4A43!important;opacity:1}
 .md-911-ic{width:auto;height:auto;border-radius:0;background:none;box-shadow:none;color:#B8584C;align-self:flex-start;margin-top:2px}
 .md-911-ic svg{width:26px;height:26px}
 .md-911>svg{width:auto;height:auto;padding:0;border-radius:0;background:none;color:#B8584C;opacity:.85}
 
-/* Check-in prompt — flat pastel style */
+/* Check-in prompt - flat pastel style */
 .sheet.trig{background:#fff!important}
 .sheet.trig .trig-ic{width:76px;height:76px;margin-top:6px;color:#4F82B0;background:#E3EDF7;box-shadow:none}
 .sheet.trig .trig-eye{margin-top:16px;padding:6px 14px;border-radius:999px;background:#F1F5F9;font-size:12px;font-weight:600;letter-spacing:.08em;color:#7B8793}
@@ -278,7 +278,7 @@
 .pf-mrow.t-b{--p:#DEEAF4;--a:#4B77A6}.pf-mrow.t-a{--p:#F7EFD7;--a:#9A7A2E}.pf-mrow.t-g{--p:#E1ECE2;--a:#4E7A5E}.pf-mrow.t-r{--p:#F8E5E2;--a:#B8584C}
 .pf-chips{gap:6px}.pf-chips span{padding:8px 11px;gap:6px;font-size:12px}
 
-/* Profile — flat pastel pass */
+/* Profile - flat pastel pass */
 #v-me .pf-hero{padding:26px 18px 18px;border-radius:32px;background:linear-gradient(180deg,#DEEAF4,#E8EFF8)}
 .pf-hero-av{display:block;width:96px;height:96px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #fff;background:#fff}.pf-hero-av svg{display:block;width:100%;height:100%}
 .pf-hero h1{font-size:26px}
@@ -297,7 +297,7 @@
 .pf-card .me-seg{background:rgba(255,255,255,.7)}
 .pf-edit{background:#fff;color:var(--a)}.pf-add{background:var(--a);color:#fff}
 
-/* Profile — setup reminders & language */
+/* Profile - setup reminders & language */
 .st-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid rgba(38,50,61,.07)}
 .pf-h+.st-row{border-top:0}
 .st-row b{display:block;font-size:16px;font-weight:600;color:#26323D}.st-row small{display:block;font-size:12px;color:#6B88A6;margin-top:2px}
@@ -310,7 +310,7 @@
 .st-lang button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:46px;border-radius:16px;background:#fff;font-size:16px;font-weight:600;color:#5F6A73;box-shadow:inset 0 0 0 1.5px #DDE7DF}
 .st-lang button.on{background:#4E7A5E;color:#fff;box-shadow:none}
 
-/* Profile — grouped list style (white cards, pastel tiles, outside labels) */
+/* Profile - grouped list style (white cards, pastel tiles, outside labels) */
 .pf-lab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 6px 10px;font-size:16px;font-weight:500;color:#8A96A1}
 .pf-lab+.pf-card{margin-top:0}
 .pf-card,.pf-card.t-b,.pf-card.t-g,.pf-card.t-w,.pf-card.t-p,.pf-card.t-a{background:#fff;box-shadow:none;border-radius:28px;padding:6px 18px}
@@ -335,21 +335,21 @@
 .st-row>div{flex:1;min-width:0}.st-row b{font-size:16px!important;white-space:nowrap}
 .st-time select{padding:8px 10px;font-size:12px}
 
-/* What Helps Me — pastel tiles */
+/* What Helps Me - pastel tiles */
 .pf-help{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 0 16px}
 .pf-help>div{display:flex;flex-direction:column;gap:14px;min-height:104px;padding:14px;border-radius:22px;background:var(--p);color:var(--a)}
 .pf-help>div>span{display:grid;place-items:center;width:44px;height:44px;border-radius:15px;background:rgba(255,255,255,.7)}
 .pf-help b{font-size:16px;font-weight:600;line-height:1.25;color:#2B3139;margin-top:auto}
 .hp-g{--p:#E1ECE2;--a:#4E7A5E}.hp-b{--p:#DEEAF4;--a:#4B77A6}.hp-a{--p:#F7EFD7;--a:#9A7A2E}.hp-r{--p:#F8E5E2;--a:#B8584C}
 .pf-av{font-weight:600}
-/* What Helps Me — horizontal slider */
+/* What Helps Me - horizontal slider */
 .pf-card:has(.pf-help){background:none;box-shadow:none;padding:0;overflow:visible}
 .pf-help{display:flex;gap:10px;margin:0 -20px;padding:2px 20px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .pf-help::-webkit-scrollbar{display:none}
 .pf-help>div{flex:0 0 150px;min-height:132px;scroll-snap-align:start}
 .pf-help{margin:0 calc(-1 * var(--gutter));padding:2px var(--gutter) 6px;scroll-padding-left:var(--gutter)}
 
-/* My Profile — header, hero, no tab bar */
+/* My Profile - header, hero, no tab bar */
 #v-me{padding-bottom:40px!important}
 .pf-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}
 .pf-top button,.pf-top span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#26323D}
@@ -372,7 +372,7 @@
 .pf-stats .lv b,.pf-stats .lv small{color:#2F4F73}.pf-stats .lv small{color:#6B88A6}
 #nav[hidden]{display:none!important}
 .pf-hero-av em{white-space:nowrap}
-/* My Profile hero — wallet card blue */
+/* My Profile hero - wallet card blue */
 #v-me .pf-hero{background:linear-gradient(155deg,#4F82B0 0%,#7FA9CF 100%)!important;box-shadow:none}
 #v-me .pf-hero::before{background:rgba(255,255,255,.12)}#v-me .pf-hero::after{background:rgba(255,255,255,.08)}
 #v-me .pf-hero h1{color:#fff}
@@ -384,7 +384,7 @@
 #v-me .pf-stats .lv b,#v-me .pf-stats .lv small{color:#fff}#v-me .pf-stats .lv small{color:rgba(255,255,255,.78)}
 .pf-hero-av{box-shadow:0 0 0 5px rgba(255,255,255,.9) !important}
 
-/* Profile hero — info only */
+/* Profile hero - info only */
 #v-me .pf-hero{padding:28px 16px 24px}
 #v-me .pf-hero p{padding:0;background:none;font-size:16px;color:rgba(255,255,255,.85)}
 #v-me .pf-hero .pf-tags{margin-top:16px}
@@ -410,7 +410,7 @@
 .ap-foot .btn:disabled{opacity:.5}
 .ap-foot .btn#ap-go{background:linear-gradient(135deg,#7FB0DC,#4F82B0)!important;color:#fff!important}
 #v-me .pf-hero::before,#v-me .pf-hero::after{display:none!important}
-/* Help — polish: centered round icon wells, round chevrons */
+/* Help - polish: centered round icon wells, round chevrons */
 .md-opt,.md-911{align-items:center;padding:16px 14px 16px 16px;gap:14px}
 .md-opt-ic,.md-911-ic{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:50%;background:rgba(255,255,255,.7);align-self:center;margin-top:0;box-shadow:none}
 .md-opt-ic svg,.md-911-ic svg{width:25px;height:25px}
@@ -421,7 +421,7 @@
 .md-911>svg{padding:7px}
 .md-opt small,.md-911 small{line-height:1.4}
 .md-reassure{margin:26px 4px 0;padding:14px 16px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px #E8EDF2;justify-content:center}
-/* Help — "What would help?" tile style: flat pastel, bare line icon beside bold text */
+/* Help - "What would help?" tile style: flat pastel, bare line icon beside bold text */
 .md-opt,.md-911{align-items:center;gap:16px;padding:18px 18px;border-radius:30px;box-shadow:none}
 .md-opt-ic,.md-911-ic{width:auto;height:auto;border-radius:0;background:none!important;box-shadow:none;align-self:center}
 .md-opt-ic svg,.md-911-ic svg{width:28px;height:28px}
@@ -431,7 +431,7 @@
 .md-opt b{font-size:20px;font-weight:700;letter-spacing:-.015em;color:#2B3139}.md-911 b{font-size:20px;font-weight:700}
 .md-opt small{font-size:12px;color:#66717B}
 
-/* post reactions — line icons */
+/* post reactions - line icons */
 .cp-react button{gap:7px;padding:8px 13px;border-radius:999px;background:#F2F5F8;color:#6B7783}
 .cp-react button svg{color:var(--rc,#7B8793);flex:none}
 .cp-react button.on{background:color-mix(in srgb,var(--rc) 14%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rc) 45%,#fff);color:#26323D}
@@ -439,7 +439,7 @@
 .cp-react .rt svg{color:#7B8793}
 .cp-react{gap:6px;flex-wrap:nowrap}.cp-react button{gap:5px;padding:8px 10px;flex:1 1 auto;justify-content:center}
 
-/* Call 911 — identical to the other Help cards */
+/* Call 911 - identical to the other Help cards */
 .md-911{background:#F6E4E1!important;box-shadow:none !important;border-radius:30px;padding:18px;gap:16px;text-decoration:none;--a:#B5604F}
 .md-911,.md-911 b{color:#2B3139!important}.md-911 small{color:#66717B!important;opacity:1;font-size:12px}
 .md-911 b{font-size:20px!important;font-weight:700!important;letter-spacing:-.015em}
@@ -447,7 +447,7 @@
 .md-911 .md-go{display:grid;place-items:center;width:auto;height:auto;background:none!important;color:var(--a);opacity:.7;padding:0}
 .md-911>div{flex:1;min-width:0}
 
-/* Wallet — bonuses */
+/* Wallet - bonuses */
 .bn-card{display:flex;flex-direction:column;gap:10px}
 .bn-row{display:flex;align-items:center;gap:14px;padding:16px;border-radius:26px;background:var(--p)}
 .bn-row.t-r{--p:#F6E4E1;--a:#B5604F}.bn-row.t-a{--p:#F7EFD8;--a:#8E6F1E}.bn-row.t-g{--p:#E1EBE2;--a:#4F7658}.bn-row.t-b{--p:#DFE9F3;--a:#44699A}
@@ -469,7 +469,7 @@
 .cx-sheet p{margin:0 8px 22px;font-size:16px;line-height:1.5;color:#7B8793}
 .cx-sheet .btn{width:100%;height:54px;border-radius:27px;font-size:16px;font-weight:600;margin:0}
 .cx-sheet .btn.ghost{margin-top:8px;background:none!important;color:#B5604F!important;height:48px}
-/* check-in selections — primary colour */
+/* check-in selections - primary colour */
 .sub.sel>i,.sub.sel i{background:var(--cta,#6C9FCC)!important;color:#fff!important;border-color:var(--cta,#6C9FCC)!important}
 .sub.sel .c-ic,.choice.sel .c-ic{color:#4F82B0}
 .sub.sel>i svg,.sub.sel i svg{color:#fff;stroke:#fff}
@@ -484,7 +484,7 @@
 .cm-note{margin:14px 0 0;font-size:12px;color:#8A96A1}
 @keyframes cmIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
 
-/* Home — Today's focus card */
+/* Home - Today's focus card */
 .fc-card{margin:16px 0 0;padding:20px 18px 16px;border-radius:30px;background:linear-gradient(180deg,#F1F6FD,#fff);box-shadow:inset 0 0 0 1px #DCE7F3;text-align:center}
 .fc-top{display:flex;align-items:center;gap:14px;text-align:left}
 .fc-ic{display:grid;place-items:center;width:58px;height:58px;flex:none;border-radius:20px}
@@ -512,13 +512,13 @@
 .fp-wp{margin:-4px 4px 0;padding:14px 16px;border-radius:20px;background:#fff;font-size:16px;line-height:1.55;color:#5C6975}.fp-wp[hidden]{display:none}
 .fp-done{width:100%;height:56px;border-radius:28px;font-size:16px;font-weight:600;margin:4px 0 0}
 .fp-foot{margin:0 6px 10px;text-align:center;font-size:12px;line-height:1.5;color:#8A96A1}
-/* Wallet — streak / activities tiles centred */
+/* Wallet - streak / activities tiles centred */
 .bal-grid>div{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:92px;padding:14px}
 .bal-grid small{display:block;margin:0 0 6px;line-height:1.2}.bal-grid b{display:block;line-height:1.2}
 
 .rh-chips .rh-todo{flex:0 0 auto;margin:0 auto;padding:0 28px;text-align:center}
 
-/* check-in buttons — solid primary */
+/* check-in buttons - solid primary */
 .rh-chips .rh-todo{background:var(--cta,#6C9FCC)!important;color:#fff!important;border:0;box-shadow:none;height:50px;cursor:pointer}
 .fc-btn{background:var(--cta,#6C9FCC)!important;box-shadow:none !important}
 
@@ -529,7 +529,7 @@
 .rh-chips .rh-todo,.fc-btn{font-size:16px!important;font-weight:600!important;line-height:1!important}
 .cx-sheet h2{margin-top:14px}
 
-/* Wallet — this week */
+/* Wallet - this week */
 .wk-card{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;border-radius:32px;background:#fff;box-shadow:none}
 .wk-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 14px 14px;border-radius:22px;background:#F4F6F8}
 .wk-tile small{font-size:16px;font-weight:500;color:#7B8793}
@@ -543,13 +543,13 @@
   .statusbar span{display:flex;align-items:center;gap:6px}
 }
 .rh-xp .rh-xp-t b{margin-top:0}.rh-xp .rh-xp-t small{margin-top:3px}
-/* Home — header stays fixed while the page scrolls */
+/* Home - header stays fixed while the page scrolls */
 #v-home .oh-top{position:sticky;top:0;z-index:30;margin:calc(-1 * (var(--sat) + 16px)) calc(-1 * var(--gutter)) 0;padding:calc(var(--sat) + 16px) var(--gutter) 14px;background:linear-gradient(180deg,#F3F7FC 78%,rgba(243,247,252,0))}
 #v-home .oh-top .oh-lead .oh-logo{top:calc(var(--sat) + 16px + 24px)}
 #v-home .oh-top{top:calc(-1 * (var(--sat) + 16px))}
 #v-home .oh-top{background:#F3F7FC;padding-bottom:12px;box-shadow:none}
 #v-home .oh-top{box-shadow:none !important}
-/* reactions — each pill carries its own colour */
+/* reactions - each pill carries its own colour */
 .cp-react button{background:color-mix(in srgb,var(--rc,#6C8CB0) 9%,#fff);color:#3A4651}
 .cp-react button svg{color:var(--rc,#6C8CB0)}
 .cp-react button.on{background:color-mix(in srgb,var(--rc,#6C8CB0) 18%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rc,#6C8CB0) 55%,#fff)}
@@ -557,24 +557,24 @@
 .cp-react button{background:color-mix(in srgb,var(--rc,#6C8CB0) 13%,#fff)}
 .cp-react button.on{background:color-mix(in srgb,var(--rc,#6C8CB0) 22%,#fff)}
 
-/* Wallet balance card — warm coral → gold gradient */
+/* Wallet balance card - warm coral → gold gradient */
 #v-wallet .bal-card{background:linear-gradient(135deg,#CF7F72 0%,#DC9E7E 52%,#E2B779 100%)!important;box-shadow:none !important}
 #v-wallet .bal-card small{color:rgba(255,255,255,.78)!important}
 #v-wallet .bal-grid>div{background:rgba(255,255,255,.18)!important}
 #v-wallet .bal-card .btn.light{background:#fff!important;color:#2B2F36!important}
 
-/* Check-in prompt — earn card centred, no coin icon */
+/* Check-in prompt - earn card centred, no coin icon */
 .trig-earn{justify-content:center!important;text-align:center}
 .trig-earn>div{text-align:center}
 
-/* Wallet "This week" — three tiles */
+/* Wallet "This week" - three tiles */
 .wk-card{grid-template-columns:repeat(3,1fr)!important;gap:8px!important;padding:10px!important}
 .wk-tile{padding:14px 10px 12px!important;gap:5px!important;min-width:0}
 .wk-tile small{font-size:12px!important}
 .wk-tile b{font-size:20px!important}
 .wk-chip{padding:5px 9px!important;font-size:12px!important;white-space:nowrap}
 
-/* Wallet "This week" — no white backing, gradient tiles */
+/* Wallet "This week" - no white backing, gradient tiles */
 .wk-card{background:transparent!important;box-shadow:none !important;padding:0!important}
 .wk-tile{color:#fff;box-shadow:none}
 .wk-tile:nth-child(1){background:linear-gradient(135deg,#CF7F72 0%,#E2B779 100%)}
@@ -586,12 +586,12 @@
 .sec:has(>.wk-card) .eyebrow{padding-left:0!important}
 .wk-tile:nth-child(1){background:linear-gradient(135deg,#7E6FB5 0%,#B3A5DB 100%)}
 
-/* "Not ready yet" placeholders — slightly smaller */
+/* "Not ready yet" placeholders - slightly smaller */
 .rh-weeks b.mut{font-size:20px!important}
 .fc-top b.muted{font-size:20px!important}
 #v-wallet .sec>.eyebrow{padding-left:0!important}
 
-/* Recent activity — highlighted weekly bonus row */
+/* Recent activity - highlighted weekly bonus row */
 #v-wallet .group .txn.txn-bonus{margin:6px -8px;padding:14px 16px;border:0;border-radius:18px;background:linear-gradient(135deg,#F9E7BC 0%,#F4D58A 100%)}
 .txn-bonus .t{color:#6B4B0E!important;font-weight:700}
 .txn-bonus .t small{color:#9A7326!important;font-weight:500}
@@ -612,7 +612,7 @@
 .wk-nav button{width:32px;height:32px;border-radius:50%;border:0;display:grid;place-items:center;background:#fff;color:#4F82B0;box-shadow:none;cursor:pointer}
 .wk-nav button:disabled{opacity:.35;cursor:default}
 
-/* guided activity — sequential steps */
+/* guided activity - sequential steps */
 .fp-step{align-items:flex-start}
 .fp-step.done .fp-n{background:#6C9FCC;box-shadow:none;color:#fff}
 .fp-step.now .fp-n{background:#fff;box-shadow:inset 0 0 0 2.5px #6C9FCC;color:#4F82B0}
@@ -627,7 +627,7 @@
 
 .consent-req{margin:6px 2px 10px;font-size:12px;font-weight:500;color:#8A96A1}
 
-/* one question per page — the question is already the page title */
+/* one question per page - the question is already the page title */
 .q-wrap .scards .scard .s-q{display:none}
 
 /* question artwork (rings + line icon) */

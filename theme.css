@@ -1,4 +1,4 @@
-/* Rudra Health — fintech-style theme
+/* Rudra Health - fintech-style theme
    Direction: deep indigo home with a big arc gauge, white rounded cards, gradient icon chips,
    floating black nav pill, green step-flow for check-ins, glossy illustrations.
    Loaded after styles.css; redefines the tokens and the components. */
@@ -263,7 +263,7 @@ h1,h2,h3{font-family:var(--font);font-weight:700;letter-spacing:-.03em}
 .segs{display:flex;gap:5px}
 .segs i{flex:1;height:4px;border-radius:2px;transition:background .3s}
 
-/* ═════════ LIGHT MODE — every screen on a light background ═════════ */
+/* ═════════ LIGHT MODE - every screen on a light background ═════════ */
 :root{--tint:#FBF1EC}
 #v-home{background:linear-gradient(180deg,var(--tint) 0,var(--bg) 380px);color:var(--ink)}
 .wordmark{color:var(--ink)}
@@ -668,7 +668,7 @@ h1,h2,h3{font-family:var(--font);font-weight:700;letter-spacing:-.03em}
 .mt-bar i{display:block;height:100%;border-radius:3px;background:var(--tc)}
 .mem-h>b{white-space:nowrap}
 
-/* memory card v3: fixed rhythm — icon row, 12px gap, top-aligned text so labels line up across a row */
+/* memory card v3: fixed rhythm - icon row, 12px gap, top-aligned text so labels line up across a row */
 .mem-grid{grid-auto-rows:1fr;gap:10px}
 .mem-t{min-height:0;justify-content:flex-start;padding:14px;gap:12px}
 .mt-top{height:38px;align-items:center}
@@ -682,7 +682,7 @@ h1,h2,h3{font-family:var(--font);font-weight:700;letter-spacing:-.03em}
 .mt-bot::after{content:"";display:block}
 .mt-pill{line-height:1}
 
-/* ═════════ BRAND PALETTE — from the RudraHealth logo: coral · amber · blue (no green) ═════════ */
+/* ═════════ BRAND PALETTE - from the RudraHealth logo: coral · amber · blue (no green) ═════════ */
 :root{--brand-coral:#E8928A;--brand-amber:#EDB96A;--brand-blue:#6B9FCC}
 .btn{background:var(--brand-blue)}
 .opt.sel i,.ls.done i,.consent input:checked+i,.cd.sel,.row-card .tick,.wd.done i{background:var(--brand-blue)}

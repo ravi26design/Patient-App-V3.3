@@ -1,8 +1,8 @@
-/* Rudra Health — mobile app prototype
-   Part 2: Tools (calming activities — NOT CBT micro-interventions), coach chat, wallet, me, help, wiring. */
+/* Rudra Health - mobile app prototype
+   Part 2: Tools (calming activities - NOT CBT micro-interventions), coach chat, wallet, me, help, wiring. */
 'use strict';
 
-/* ═════════ TOOLS CATALOG — colourful tiles ═════════ */
+/* ═════════ TOOLS CATALOG - colourful tiles ═════════ */
 const g2 = (a, b) => `linear-gradient(160deg,${a},${b})`;
 const TOOLS = [
   { id: 'sound', title: 'Sound Patterns', sub: '4 experiences', ic: 'bars', pc: '#E3EEF8', dur: '5 min', when: 'Evening', hint: 'Let soft sound settle your body for a minute.' },
@@ -10,7 +10,7 @@ const TOOLS = [
   { id: 'quotes', title: 'Quotes', sub: '24 affirmations', ic: 'quote', pc: '#FBE6E3', dur: '1 min', when: 'Morning', hint: 'A few words to carry with you today.' },
   { id: 'emotions', title: 'Emotions 101', sub: '10-part series', ic: 'book', pc: '#E3EEF8', dur: '2 min', when: 'Anytime', hint: 'A short lesson on how feelings work.' },
   { id: 'urge', title: 'Urge Surfing', sub: 'Ride it out', ic: 'wave', pc: '#FDF1DB', dur: '2 min', when: 'Cravings', hint: 'Watch the craving rise, peak and pass.' },
-  { id: 'movement', title: 'Movement', sub: '6 routines', ic: 'run', pc: '#FBE6E3', dur: '2 min', when: 'Morning', hint: 'Get your body moving — gently.' },
+  { id: 'movement', title: 'Movement', sub: '6 routines', ic: 'run', pc: '#FBE6E3', dur: '2 min', when: 'Morning', hint: 'Get your body moving - gently.' },
   { id: 'mindful', title: 'Mindfulness', sub: '4 practices', ic: 'leaf', pc: '#E3EEF8', dur: '3 min', when: 'Anytime', hint: 'A minute of calm, present attention.' },
   { id: 'grounding', title: 'Grounding', sub: '5-4-3-2-1', ic: 'eye', pc: '#FDF1DB', dur: '2 min', when: 'Anxious', hint: 'Come back to this moment through your senses.' }
 ];
@@ -20,18 +20,18 @@ const ringArt = `<svg class="bgart" viewBox="0 0 200 200" preserveAspectRatio="x
 /* ═════════ guided content ═════════ */
 const GUIDES = {
   urge: { title: 'Urge Surfing', steps: [
-    { t: 'Notice the urge. Don’t fight it — just say to yourself, “An urge is here.”', s: 15 },
+    { t: 'Notice the urge. Don’t fight it - just say to yourself, “An urge is here.”', s: 15 },
     { t: 'Where do you feel it in your body? Chest, stomach, hands? Breathe slowly into that spot.', s: 20 },
     { t: 'Picture the urge as a wave. It rises, it peaks, and it passes. You only have to ride it.', s: 20 },
     { t: 'Rate it from 0 to 10. Keep breathing. Notice it beginning to shift.', s: 20 },
-    { t: 'You rode the wave. Urges pass — and you just proved it.', s: 10 }] },
+    { t: 'You rode the wave. Urges pass - and you just proved it.', s: 10 }] },
   grounding: { title: '5-4-3-2-1 Grounding', steps: [
-    { t: 'Look around. Name 5 things you can see.', s: 20 }, { t: 'Notice 4 things you can feel — your feet, the chair, your clothes.', s: 20 },
+    { t: 'Look around. Name 5 things you can see.', s: 20 }, { t: 'Notice 4 things you can feel - your feet, the chair, your clothes.', s: 20 },
     { t: 'Listen for 3 sounds, near or far.', s: 15 }, { t: 'Find 2 things you can smell.', s: 12 }, { t: 'Notice 1 thing you can taste. Take one slow, full breath.', s: 12 }] },
   movement: [
     { id: 'neck', title: 'Neck & shoulder release', d: '2 min', steps: [{ t: 'Sit or stand tall. Drop your shoulders away from your ears.', s: 15 }, { t: 'Slowly tilt your right ear toward your right shoulder. Breathe.', s: 20 }, { t: 'Switch sides. Let the weight of your head do the work.', s: 20 }, { t: 'Roll your shoulders back, five slow circles.', s: 20 }, { t: 'Shake out your arms. Notice how you feel.', s: 10 }] },
     { id: 'walk', title: 'Two-minute walk', d: '2 min', steps: [{ t: 'Stand up and head for the nearest door or window.', s: 10 }, { t: 'Walk at an easy pace. Feel each foot land.', s: 30 }, { t: 'Look up. Notice three colours around you.', s: 25 }, { t: 'Slow down. Take a deep breath of fresh air.', s: 15 }] },
-    { id: 'stretch', title: 'Full-body stretch', d: '3 min', steps: [{ t: 'Reach both arms overhead and stretch tall.', s: 15 }, { t: 'Fold forward gently, knees soft. Let your head hang heavy.', s: 25 }, { t: 'Roll up slowly, one bone at a time.', s: 15 }, { t: 'Open your chest — hands clasped behind your back.', s: 20 }, { t: 'Shake it out, head to toe.', s: 10 }] },
+    { id: 'stretch', title: 'Full-body stretch', d: '3 min', steps: [{ t: 'Reach both arms overhead and stretch tall.', s: 15 }, { t: 'Fold forward gently, knees soft. Let your head hang heavy.', s: 25 }, { t: 'Roll up slowly, one bone at a time.', s: 15 }, { t: 'Open your chest - hands clasped behind your back.', s: 20 }, { t: 'Shake it out, head to toe.', s: 10 }] },
     { id: 'shake', title: 'Shake it out', d: '1 min', steps: [{ t: 'Stand and start shaking your hands, then your arms.', s: 15 }, { t: 'Let the shake travel through your whole body.', s: 20 }, { t: 'Slow down. Stand still and feel the buzz settle.', s: 15 }] },
     { id: 'wall', title: 'Wall push-ups', d: '2 min', steps: [{ t: 'Stand an arm’s length from a wall, palms flat.', s: 10 }, { t: 'Bend your elbows, lean in, then push back. Ten slow reps.', s: 40 }, { t: 'Rest. Roll out your wrists.', s: 15 }] },
     { id: 'flow', title: 'Gentle flow', d: '3 min', steps: [{ t: 'Begin standing. Inhale, arms up. Exhale, fold forward.', s: 20 }, { t: 'Step back to a gentle lunge. Breathe.', s: 20 }, { t: 'Child’s pose, forehead down. Let go of the day.', s: 30 }, { t: 'Roll up slowly and stand tall.', s: 15 }] }
@@ -43,18 +43,18 @@ const GUIDES = {
     { id: 'listen', title: 'Mindful listening', d: '2 min', steps: [{ t: 'Sit quietly. Let sounds come to you.', s: 20 }, { t: 'Notice the nearest sound, then the farthest.', s: 25 }, { t: 'Notice the silence between sounds.', s: 20 }] }
   ]
 };
-const QUOTES = ['This feeling is temporary. I can sit with it.', 'I don’t have to be perfect. I just have to keep going.', 'One day at a time is still moving forward.', 'I am more than my hardest moments.', 'Asking for help is a sign of strength.', 'Every craving I ride out makes me stronger.', 'I am allowed to take up space and rest.', 'Progress is not a straight line — and that’s okay.', 'I choose the next right thing.', 'My story isn’t over. The best chapters are ahead.', 'I can do hard things, one breath at a time.', 'Today, I am doing my best — and that is enough.', 'I deserve care, patience and kindness — from me too.', 'Small steps still count.', 'I am not alone on this road.', 'I’m learning what my body and mind need.', 'Healing takes time, and I’m giving it time.', 'I am proud of showing up today.', 'Calm is something I can return to.', 'I let go of what I can’t control.', 'The wave will pass. I’ll still be here.', 'I am worthy of the life I’m building.', 'Rest is part of recovery.', 'I’m choosing myself today.'];
+const QUOTES = ['This feeling is temporary. I can sit with it.', 'I don’t have to be perfect. I just have to keep going.', 'One day at a time is still moving forward.', 'I am more than my hardest moments.', 'Asking for help is a sign of strength.', 'Every craving I ride out makes me stronger.', 'I am allowed to take up space and rest.', 'Progress is not a straight line - and that’s okay.', 'I choose the next right thing.', 'My story isn’t over. The best chapters are ahead.', 'I can do hard things, one breath at a time.', 'Today, I am doing my best - and that is enough.', 'I deserve care, patience and kindness - from me too.', 'Small steps still count.', 'I am not alone on this road.', 'I’m learning what my body and mind need.', 'Healing takes time, and I’m giving it time.', 'I am proud of showing up today.', 'Calm is something I can return to.', 'I let go of what I can’t control.', 'The wave will pass. I’ll still be here.', 'I am worthy of the life I’m building.', 'Rest is part of recovery.', 'I’m choosing myself today.'];
 const QCOL = ['#9A4F4A', '#3F6F9F', '#B87420', '#4A7FB0', '#C98A2B', '#9A4A4A'];
 const EPISODES = [
   ['So, you’re having a feeling', 'Feelings are signals from your body and mind, not verdicts. The first step is simply noticing: “I’m having a feeling.”', 'Try this: pause and name what you feel in one word. Naming it gives you a little distance from it.'],
-  ['Scientist or judge?', 'A judge says “I shouldn’t feel this.” A scientist says “How interesting — what’s here?” Curiosity opens the door; judgement closes it.', 'Next time a hard feeling shows up, ask: “What do I notice?” instead of “What’s wrong with me?”'],
-  ['There are no bad emotions', 'Even painful emotions carry information — fear points to what matters, sadness to what we’ve lost, anger to a boundary.', 'Uncomfortable doesn’t mean wrong. Emotions are weather; you are the sky.'],
-  ['Feelings are information', 'Emotions tell us what we need — rest, connection, safety, movement. Listening is different from obeying.', 'Ask: “If this feeling could talk, what would it ask for?”'],
-  ['The wave', 'Emotions rise, peak and fall — usually within minutes if we don’t feed them with more thoughts. Cravings do the same.', 'You can ride a wave without fighting it. Breathe, watch, let it pass.'],
+  ['Scientist or judge?', 'A judge says “I shouldn’t feel this.” A scientist says “How interesting - what’s here?” Curiosity opens the door; judgement closes it.', 'Next time a hard feeling shows up, ask: “What do I notice?” instead of “What’s wrong with me?”'],
+  ['There are no bad emotions', 'Even painful emotions carry information - fear points to what matters, sadness to what we’ve lost, anger to a boundary.', 'Uncomfortable doesn’t mean wrong. Emotions are weather; you are the sky.'],
+  ['Feelings are information', 'Emotions tell us what we need - rest, connection, safety, movement. Listening is different from obeying.', 'Ask: “If this feeling could talk, what would it ask for?”'],
+  ['The wave', 'Emotions rise, peak and fall - usually within minutes if we don’t feed them with more thoughts. Cravings do the same.', 'You can ride a wave without fighting it. Breathe, watch, let it pass.'],
   ['Body clues', 'Emotions live in the body first: tight chest, heavy stomach, clenched jaw. Your body often knows before your mind does.', 'Try a quick scan from head to toe. Where do you feel it? Soften that spot.'],
-  ['Name it to tame it', 'Putting a feeling into words calms the brain’s alarm system. Specific words — “disappointed,” “overwhelmed” — work better than “bad.”', 'Pick a more specific word for how you feel right now.'],
+  ['Name it to tame it', 'Putting a feeling into words calms the brain’s alarm system. Specific words - “disappointed,” “overwhelmed” - work better than “bad.”', 'Pick a more specific word for how you feel right now.'],
   ['When feelings point to cravings', 'Stress, loneliness, boredom and shame can all trigger cravings. Noticing the feeling underneath gives you a choice point.', 'Ask: “What am I actually feeling right now?” before you decide what to do.'],
-  ['Being kind to yourself', 'Self-criticism rarely helps people change. Self-compassion does — it makes it safer to try again after a hard day.', 'Speak to yourself like you would to a friend who was struggling.'],
+  ['Being kind to yourself', 'Self-criticism rarely helps people change. Self-compassion does - it makes it safer to try again after a hard day.', 'Speak to yourself like you would to a friend who was struggling.'],
   ['Choosing your next step', 'You can’t always choose what you feel, but you can choose what you do next. Small, kind actions add up.', 'Pick one small thing that helps: a breath, a walk, a message to someone you trust.']
 ];
 
@@ -65,7 +65,7 @@ function finishActivity(ctx, id) {
   const k = id + today(); popLayer($$('.layer').pop());
   if (S.loop.date === today() && S.loop.survey) { S.loop.activity = 1; S.lastActivity = id; }
   if (!S.doneTools[k]) { S.doneTools[k] = 1; S.activities++; earn(3, 'Activity: ' + (toolById(id) ? toolById(id).title : id)); toast(`+${usd(3)} · nice work`); }
-  else toast('Nice work — that’s all for today’s bonus');
+  else toast('Nice work - that’s all for today’s bonus');
   save();
 }
 const endBtn = (ctx, id) => `<button class="btn light" data-act="finish" data-id="${id}" data-ck="${ctx && ctx.checkin ? 1 : 0}">${ctx && ctx.checkin ? 'Finish & collect reward' : 'Finish'}</button>`;
@@ -78,7 +78,7 @@ function renderTools() {
   $('#v-tools').innerHTML = `<div class="tools-head"><h1>Tools</h1><button class="dot-btn" data-act="help" aria-label="Help">${ic('life', 20)}</button></div>
   <label class="searchbar">${ic('search', 20)}<input id="tsearch" placeholder="Search tools…" autocomplete="off" aria-label="Search tools"></label>
   ${S.relief.length ? `<div class="relief-list tools-r"><div class="eyebrow">Your relief list</div><div class="chips-wrap">${S.relief.map(r => `<span class="tag">${esc(r)}</span>`).join('')}</div></div>` : ''}
-  <div class="more-card"><h2>Calming tools</h2><p>Use any time — when you’re stressed, restless, or just need a reset.</p><div id="tgrid">${TOOLS.map(t => `<button class="more-row" data-act="tool" data-id="${t.id}" data-name="${t.title.toLowerCase()}"><span><b>${t.title}</b><small>${t.sub}</small></span><span class="chip-i ${TCHIP[t.id]}">${ic(t.ic, 20)}</span></button>`).join('')}</div></div>
+  <div class="more-card"><h2>Calming tools</h2><p>Use any time - when you’re stressed, restless, or just need a reset.</p><div id="tgrid">${TOOLS.map(t => `<button class="more-row" data-act="tool" data-id="${t.id}" data-name="${t.title.toLowerCase()}"><span><b>${t.title}</b><small>${t.sub}</small></span><span class="chip-i ${TCHIP[t.id]}">${ic(t.ic, 20)}</span></button>`).join('')}</div></div>
   <div class="promo" style="margin:14px var(--gutter) 0"><div class="promo-t"><b>Not sure where to start?</b><small>${rec.title} is a great fit for how you’ve been feeling.</small><button class="pill-btn light" data-act="tool" data-id="${rec.id}">Try ${rec.title}</button></div><svg viewBox="-50 -50 100 100" width="96" height="96" aria-hidden="true">${sphere(5, 38)}</svg></div>`;
 }
 function openTool(id, ctx) {
@@ -147,7 +147,7 @@ function breathPlayer(ctx) {
   let timers = [], key = ctx && ctx.checkin ? 'coherent' : '478';
   l._cleanup = () => timers.forEach(clearTimeout);
   const intro = () => {
-    $('#bp', l).innerHTML = `<div style="flex:1;display:flex;flex-direction:column;justify-content:center;width:100%"><h1 style="font-size:42px;margin-bottom:8px">Choose a rhythm</h1><p class="hint" style="margin-bottom:22px">Sit comfortably. Follow the circle — in through your nose, out slowly through your mouth.</p>
+    $('#bp', l).innerHTML = `<div style="flex:1;display:flex;flex-direction:column;justify-content:center;width:100%"><h1 style="font-size:42px;margin-bottom:8px">Choose a rhythm</h1><p class="hint" style="margin-bottom:22px">Sit comfortably. Follow the circle - in through your nose, out slowly through your mouth.</p>
     ${Object.entries(PATTERNS).map(([k, p]) => `<button class="sound-row ${k === key ? 'on' : ''}" style="background:rgba(255,255,255,.1)" data-act="bp-pick" data-k="${k}"><div style="flex:1"><b style="font-size:20px;font-family:var(--serif)">${p.name}</b><div style="font-size:12px;opacity:.7;margin-top:3px">${p.d}</div></div></button>`).join('')}</div><button class="btn light" id="bp-go">Begin</button>`;
     $$('[data-act=bp-pick]', l).forEach(b => b.addEventListener('click', () => { key = b.dataset.k; $$('[data-act=bp-pick]', l).forEach(x => x.classList.toggle('on', x === b)); }));
     $('#bp-go', l).addEventListener('click', run);
@@ -177,7 +177,7 @@ function breathPlayer(ctx) {
   intro();
 }
 
-/* ── sound patterns (Web Audio, generated — no files) ── */
+/* ── sound patterns (Web Audio, generated - no files) ── */
 const SOUNDS = [
   { id: 0, t: 'Ocean Waves', bg: g2('#3F6F9F', '#1E3550') }, { id: 1, t: 'Soft Rain', bg: g2('#5A7A8A', '#34505E') },
   { id: 2, t: 'Forest Wind', bg: g2('#B87420', '#6B3F1A') }, { id: 3, t: 'Singing Bowls', bg: g2('#C49A3F', '#8A6A22') }
@@ -449,7 +449,7 @@ const ACT = {
 document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el) return; const f = ACT[el.dataset.act]; if (f) f(el, e); });
 document.addEventListener('input', e => { if (e.target.id !== 'tsearch') return; const q = e.target.value.trim().toLowerCase(); $$('#tgrid .more-row').forEach(b => { b.hidden = q && !b.dataset.name.includes(q); }); });
 
-/* ═════════ TRIGGER — the reminder that starts the loop ═════════ */
+/* ═════════ TRIGGER - the reminder that starts the loop ═════════ */
 function triggerSheet() {
   if (S.remindOn === false || checkedInToday() || $$('.layer').length) return;
   const last = S.history[S.history.length - 1];

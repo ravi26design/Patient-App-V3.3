@@ -1,4 +1,4 @@
-/* Rudra Health — sign-up flow (after the welcome cards)
+/* Rudra Health - sign-up flow (after the welcome cards)
    A little about you → code verification → 1/4 medications → 2/4 what brings on your urges → 3/4 what brings you relief → 4/4 care team.
    Also reused from Me to edit each part later (obEdit = 'me'). */
 'use strict';
@@ -26,13 +26,30 @@ function startProfile() { obEdit = null; pStep = 1; renderProfile(); }
 function leaveOnboarding(msg) {
   if (obEdit) { obEdit = null; save(); go('me'); if (msg) toast(msg); return; }
 }
-function finishOnboarding() {
+function finishOnboarding(isNew) {
   S.onboarded = true; if (!S.firstMonday) S.firstMonday = nextMonday(); save();
   // Home stays hidden until today's reflection and activity are done: lock it now and go straight to the reflection prompt
   if (typeof updGate === 'function') updGate();
   go('home');
+  if (isNew) return signupConfirm();
   if (typeof gateRoute === 'function' && gateRoute()) return;
   setTimeout(triggerSheet, 700);
+}
+/* Shown once, right after sign-up: confirmation + an encouraging note */
+function signupConfirm() {
+  const nm = esc((S.name || (S.profile && S.profile.first) || '').toString().trim() || 'friend');
+  const wait = typeof waitingForMonday === 'function' && waitingForMonday();
+  const when = wait ? `<div class="wlc-when"><span class="wlc-cal">${ic('calendar', 20, 1.9)}</span><div><small>Your first daily check-in</small><b>${MON_FMT(S.firstMonday)}</b></div></div>` : '';
+  pushLayer(`<div class="wlc-card" role="dialog" aria-modal="true" aria-label="Account created">
+    <div class="wlc-art"><svg viewBox="0 0 220 150" aria-hidden="true"><circle cx="110" cy="75" r="68" fill="#E4EEE6"/><circle cx="110" cy="75" r="50" fill="#D3E4D7"/><circle cx="110" cy="75" r="36" fill="#fff"/>
+      <g transform="translate(86 51) scale(2)" fill="none" stroke="#3F6B4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.500"/></g>
+      <g fill="#E0B454"><path d="M30 38l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" opacity=".9"/><path d="M188 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".8"/><circle cx="186" cy="112" r="4" opacity=".7"/><circle cx="36" cy="110" r="3" opacity=".6"/></g></svg></div>
+    <span class="wlc-chip">${ic('check', 14, 2.8)}Account created</span>
+    <h2>Welcome to Rudra, ${nm}</h2>
+    <p class="wlc-msg">Taking this step takes courage. One small step each day adds up, and we’ll be with you through all of it.</p>
+    ${when}
+    <button class="btn" data-act="wlc-go">Let’s get started</button></div>`, 'wlc-layer');
+  setTimeout(() => { try { confetti(); } catch (e) { } }, 350);
 }
 
 /* ═════════ A little about you ═════════ */
@@ -261,7 +278,7 @@ function pickItem(el) {
 function stepNext() {
   if (obStep === 2) { S.clinic = { name: $('#cn').value.trim(), code: $('#cc2').value.trim() }; save(); }
   if (obEdit) return leaveOnboarding('Saved');
-  if (obStep < 2) renderStep(obStep + 1); else finishOnboarding();
+  if (obStep < 2) renderStep(obStep + 1); else finishOnboarding(true);
 }
 function obBack() {
   if (pStep === 2 && $('#v-setup').querySelector('.pst')) { pStep = 1; return renderProfile(); }
@@ -287,7 +304,8 @@ Object.assign(ACT, {
   'add-sheet': el => addSheet(el.dataset.kind),
   'add-item': el => addItem(el.dataset.kind),
   'step-next': stepNext,
-  'care-skip': () => { S.clinic = { name: '', code: '' }; finishOnboarding(); },
+  'care-skip': () => { S.clinic = { name: '', code: '' }; finishOnboarding(true); },
+  'wlc-go': () => { popLayer(); setTimeout(() => { if (typeof gateRoute === 'function' && gateRoute()) return; setTimeout(triggerSheet, 300); }, 320); },
   'edit-step': el => { obEdit = 'me'; const s = el.dataset.s; if (s === 'profile') { pStep = 1; renderProfile(); } else renderStep({ meds: 1, care: 2 }[s]); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'add-in') { e.preventDefault(); addItem({ 1: 'meds' }[obStep]); } });

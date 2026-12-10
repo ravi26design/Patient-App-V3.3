@@ -407,6 +407,7 @@ PODS.forEach(p => p.tp = _relTag(p.tp)); BOOKS.forEach(b => b.tp = _relTag(b.tp)
     const FIND = [['https://facesandvoicesofrecovery.org/arco-members-on-the-map/', 'pin', 'lav', 'Recovery centers', 'Map by location'],
       ['https://findtreatment.gov/', 'search', 'blue', 'Treatment programs', 'FindTreatment.gov'],
       ['https://warmline.org/', 'phone', 'sage', 'Peer warmlines', 'Call a peer by state']];
+    const PEERS = [['blue', 'MT', 'Marcus T.', 'Peer recovery coach', 'Online'], ['sage', 'PS', 'Priya S.', 'Peer support specialist', 'Online'], ['purple', 'DR', 'Daniel R.', 'Peer recovery coach', 'Back at 2 pm'], ['amber', 'AK', 'Aisha K.', 'Peer support specialist', 'Online']];
     const TALK = [['tel:18006624357', 'phone', 'SAMHSA Helpline', '24/7 · free', 'Call'], ['tel:18009506264', 'chat', 'NAMI HelpLine', 'Weekdays', 'Call'], ['sms:62640?&body=helpline', 'sms', 'Text NAMI', '“helpline” to 62640', 'Text']];
     return `<section class="zp1-hero"><svg class="zp1-art" viewBox="0 0 160 120" aria-hidden="true"><circle cx="104" cy="58" r="50" fill="#F4D9D0"/><circle cx="104" cy="58" r="34" fill="#F9E7E0"/><path d="M10 106c32-14 58-14 84-4s44 8 58-4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10" opacity=".9"/>
         <circle cx="76" cy="46" r="12" fill="#fff"/><rect x="61" y="62" width="30" height="44" rx="15" fill="#fff"/>
@@ -424,6 +425,10 @@ PODS.forEach(p => p.tp = _relTag(p.tp)); BOOKS.forEach(b => b.tp = _relTag(b.tp)
 
       <h3 class="zp1-h">They can help with</h3>
       <div class="zp1-help">${HELP.map(([i, l, c]) => `<div class="zg-${c}"><span>${ic(i, 20, 1.9)}</span>${l}</div>`).join('')}</div>
+
+      <h3 class="zp1-h">Peer support</h3>
+      <div class="zp1-peers">${PEERS.map(([t, i, n, r, st]) => { const d = `data-n="${n}" data-i="${i}" data-r="${r} · ${st}" data-t="${t}"`; return `<div class="zpe"><div class="zpe-top"><span class="zpe-avw"><span class="pf-ic ${t} zpe-av">${i}</span><i class="zpe-dot ${st === 'Online' ? '' : 'off'}"></i></span><div class="zpe-tx"><b>${n}</b><small>${r}</small></div></div>
+        <div class="zpe-act"><button data-act="care-chat" ${d} aria-label="Chat with ${n}">${ic('chat', 18, 2)}<span>Chat</span></button><button data-act="care-call" ${d} aria-label="Call ${n}">${ic('phone', 18, 2)}<span>Call</span></button><button data-act="care-video" ${d} aria-label="Video call ${n}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.500 10.500l6-3.500v10l-6-3.500"/></svg><span>Video call</span></button></div></div>`; }).join('')}</div>
 
       <h3 class="zp1-h">Where to find one</h3>
       <div class="zp1-find">${FIND.map(([u, i, c, n, d]) => `<a class="zg-${c}" href="${u}" target="_blank" rel="noopener"><span class="zri">${ic(i, 22, 1.9)}</span><b>${n}</b><small>${d}</small><i>${ic('ext', 13, 2.4)}</i></a>`).join('')}</div>

@@ -585,3 +585,82 @@ html[data-device="tablet"] .oh-score .rr-num small,html[data-device="tablet"] .o
 /* reflection questions: tighter gap between the question and its card */
 .q-wrap .q-text{margin-bottom:12px!important}
 .q-wrap .scards{margin-top:4px!important}
+
+/* waiting screen: Help link top right */
+.wm-help{border:0;background:none;font:600 16px/1 Inter,-apple-system,sans-serif;color:#B8584C;padding:10px 2px;cursor:pointer}
+
+/* reflection questions: less space under the progress bar */
+.q-wrap{padding-top:8px!important}
+.q-wrap .q-ctx{margin-top:6px!important}
+
+/* reflection questions: consistent vertical rhythm on every screen */
+.q-wrap>.q-text:first-child{margin-top:5px!important}
+.q-wrap .q-text+*{margin-top:0!important}
+.q-wrap .q-text{margin-bottom:12px!important}
+.q-wrap .q-ctx+.q-text{margin-top:8px!important}
+
+/* ═════ Completion screen ("Well done") - on-brand: one white card, flat pastel, no glow ═════ */
+.fx-wrap.fx-done{background:none!important}
+.fx-done .fx-card2{margin-top:auto;margin-bottom:auto;background:#fff;border-radius:28px;padding:30px 22px 22px;text-align:center;box-shadow:0 0 0 1px rgba(31,42,55,.06),0 12px 32px rgba(63,110,153,.10)}
+.fx-wrap.fx-done .fx-card2 .fx-hero{margin-top:0!important}
+.fx-done .fx-hero svg{width:min(190px,56%)!important;margin:0 auto}
+.fx-wrap.fx-done .fx-title{font-size:30px!important;margin:12px 0 0!important}
+.fx-done .fx-sub{margin:10px auto 0!important;max-width:250px;font-size:15px;line-height:1.55;color:#6B7885}
+.fx-wrap.fx-done .fx-card2 .fx-tiles{margin:26px 0 0!important;padding-top:22px;border-top:1px solid rgba(31,42,55,.07)}
+.fx-done .fx-card2 .fx-tile{background:#FBF4E1!important;border:0!important;box-shadow:none!important;border-radius:20px;padding:16px 18px!important;column-gap:14px}
+.fx-done .fx-card2 .fx-tile b{font-size:30px!important}
+.fx-done .fx-card2 .fx-tile>span:not(.fx-tic){font-size:14px}
+.fx-wrap.fx-done .fx-bonus{margin-top:16px!important}
+
+/* ═════ Sign-up confirmation dialog ═════ */
+.layer.wlc-layer{background:rgba(24,34,46,.52);align-items:center;justify-content:center;padding:22px;overflow:hidden;transform:none}
+.wlc-card{width:100%;background:#fff;border-radius:30px;padding:26px 24px 24px;text-align:center;box-shadow:0 28px 70px rgba(24,34,46,.32);transform:scale(.94);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.wlc-layer.in .wlc-card{transform:none}
+.wlc-art{margin:-4px auto 0}
+.wlc-art svg{width:min(210px,70%);height:auto;display:block;margin:0 auto}
+.wlc-chip{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 14px;border-radius:999px;background:#E8F1EA;color:#3F6B4E;font-size:13px;font-weight:700;letter-spacing:.01em}
+.wlc-card h2{font-family:var(--f-disp,'Fraunces',serif)!important;font-weight:500!important;font-size:28px!important;line-height:1.18!important;color:#1F2A37;margin:14px 0 0!important}
+.wlc-msg{margin:12px auto 0!important;max-width:300px;font-size:15.5px;line-height:1.6;color:#6B7885}
+.wlc-when{margin:22px 0 0!important;padding:14px 16px;border-radius:20px;background:#F1F6FB;box-shadow:inset 0 0 0 1px rgba(63,110,153,.12);display:flex;align-items:center;gap:14px;text-align:left}
+.wlc-cal{flex:none;width:44px;height:44px;border-radius:14px;background:#fff;color:#3F6E99;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(31,42,55,.06)}
+.wlc-when small{display:block;font-size:13px;color:#7C8895;font-weight:500}
+.wlc-when b{display:block;margin-top:2px;font-size:17px;font-weight:700;color:#26323D}
+.wlc-card .btn{margin-top:24px;width:100%}
+
+/* ═════ Peer support list ═════ */
+.zp1-peers{display:flex;flex-direction:column;gap:12px}
+.zpe{padding:18px 22px 20px;position:relative;background:#fff;border-radius:24px;box-shadow:0 0 0 1px rgba(31,42,55,.06),0 8px 22px rgba(63,110,153,.08)}
+.zpe-top{display:flex;align-items:center;gap:14px}
+.zpe-avw{position:relative;flex:none}
+.zpe-av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 17px var(--f-ui,Inter,sans-serif)}
+.zpe-dot{position:absolute;right:0;bottom:1px;width:14px;height:14px;border-radius:50%;background:#5E9B72;box-shadow:0 0 0 3px #fff}
+.zpe-dot.off{background:#B9C2CC}
+.zpe-tx{min-width:0;flex:1}
+.zpe-tx b{display:block;font:600 17px/1.25 var(--f-ui,Inter,sans-serif);color:#1F2A37}
+.zpe-tx small{display:block;margin-top:2px;font-size:13.5px;color:#7C8895}
+.zpe-st{flex:none;padding:5px 10px;border-radius:999px;font:600 12px var(--f-ui,Inter,sans-serif)}
+.zpe-st.on{background:#E8F1EA;color:#3F6B4E}
+.zpe-st.off{background:#F1F3F5;color:#7C8895}
+.zpe-act{display:grid;grid-template-columns:1fr 1fr 1.55fr;gap:8px;margin-top:16px}
+.zpe-act button{height:44px;padding:0 6px;border:0;border-radius:22px;background:#F1F6FB;color:#3F6E99;display:flex;align-items:center;justify-content:center;gap:5px;font:600 12.5px var(--f-ui,Inter,sans-serif);cursor:pointer;white-space:nowrap}
+.zpe-act button:active{background:#E0EAF4}
+/* video call screen */
+.cv-call .cv-self{position:absolute;right:18px;top:calc(var(--sat,0px) + 54px);width:84px;height:116px;border-radius:18px;background:linear-gradient(160deg,#5B7FA6,#3C5B80);box-shadow:0 0 0 2px rgba(255,255,255,.4);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;color:#fff;font:600 12px Inter,sans-serif}
+.cv-call .cv-self.off{background:#1D2733}
+
+/* ═════ App-wide consistency: one card radius, flat tiles, one hero blue (light mode) ═════ */
+html:not([data-theme="dark"]) #phone .rd-card.rr-next,
+html:not([data-theme="dark"]) #phone .pg-card2,
+html:not([data-theme="dark"]) #phone .pf-card,
+html:not([data-theme="dark"]) #phone .rw-week,
+html:not([data-theme="dark"]) #phone .zrm-room2{background:#fff!important;background-image:none!important;border-radius:28px!important;box-shadow:0 0 0 1px rgba(31,42,55,.06),0 8px 22px rgba(63,110,153,.07)!important}
+html:not([data-theme="dark"]) #phone .zrm-t3,
+html:not([data-theme="dark"]) #phone .rw-t,
+html:not([data-theme="dark"]) #phone .more-row{border-radius:26px!important;background-image:none!important;box-shadow:none!important}
+html:not([data-theme="dark"]) #phone .zrm-t3.zg-blue{background:#DFE9F3!important}
+html:not([data-theme="dark"]) #phone .zrm-t3.zg-coral{background:#F3E1DE!important}
+html:not([data-theme="dark"]) #phone .zrm-t3.zg-sage{background:#E1ECE2!important}
+html:not([data-theme="dark"]) #phone .zrm-t3.zg-gold{background:#F2E8DA!important}
+html:not([data-theme="dark"]) #phone .pf-hero,
+html:not([data-theme="dark"]) #phone .rw-visa{border-radius:28px!important;background:linear-gradient(155deg,#5F8FBF 0%,#86AED3 100%)!important}
+html:not([data-theme="dark"]) #phone .promo{border-radius:28px!important}

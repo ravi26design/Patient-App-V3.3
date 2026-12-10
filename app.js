@@ -1,4 +1,4 @@
-/* Rudra Health — mobile app prototype
+/* Rudra Health - mobile app prototype
    Built from: "UI UX feedback 10.20.26" + "Rudra Health Design Exploration" (core loop, coach, wallet).
    Part 1: state, helpers, art, onboarding, home, reflection loop. Part 2 (tools.js-style code) follows below. */
 'use strict';
@@ -23,7 +23,7 @@ const KEY = 'rudra_mobile_v1';
 const DEFAULT = () => ({
   onboarded: false, name: '', last: '', remind: 'morning',
   profile: { cc: '+1', phone: '', email: '', dob: '', lang: 'en', terms: false, contact: false }, meds: [], urges: [], relief: [], clinic: { name: '', code: '' }, verified: '', loop: {}, lastActivity: null,
-  day: 1,                    // journey day (drives how the core loop evolves — deck slides 21-26)
+  day: 1,                    // journey day (drives how the core loop evolves - deck slides 21-26)
   bucks: 0, streak: 0, lastCheckin: null,
   history: [],               // [{date, overall, vals:{k:v}}]
   txns: [], activities: 0, doneTools: {}, saved: [], watched: []
@@ -40,7 +40,7 @@ const checkedInToday = () => S.lastCheckin === today();
 const F = () => ({
   memory: S.history.length > 0,   // Rudra remembers last answers + focus area (the "memory & personalization" gap)
   trends: S.day >= 30,            // score shown in context of trends / milestones
-  level: S.day >= 90 ? 3 : S.day >= 30 ? 2 : 1   // activity level — unlocked by doing earlier activities
+  level: S.day >= 90 ? 3 : S.day >= 30 ? 2 : 1   // activity level - unlocked by doing earlier activities
 });
 
 /* ═════════ icons ═════════ */
@@ -128,7 +128,7 @@ function coinStack(w = 170) {
     <ellipse cx="85" cy="168" rx="66" ry="14" fill="#1C1C1C" opacity=".2"/>${[132, 110, 88, 66, 44].map(coin).join('')}<text x="85" y="50" text-anchor="middle" font-family="Inter" font-weight="800" font-size="26" fill="#fff" opacity=".9">R</text></svg>`;
 }
 
-/* brand mark — round "R" badge */
+/* brand mark - round "R" badge */
 const brandMark = (size = 44) => `<svg class="bm" viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true"><path d="M24 4c11 0 20 8 20 19 0 9-6 17-15 19-9 2-19-3-22-12C3 20 9 4 24 4z" fill="#0E5A58"/><circle cx="24" cy="24" r="9.5" fill="#fff"/></svg>`;
 
 /* ═════════ toast / layers / confetti ═════════ */
@@ -208,7 +208,7 @@ function renderNav() {
 }
 const greeting = () => { const h = new Date().getHours(); return h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
 
-/* ═════════ ONBOARDING — "How to Play" style cards ═════════ */
+/* ═════════ ONBOARDING - "How to Play" style cards ═════════ */
 const ONB = [
   { i: 'pulse', t: 'Reflection,<br>in about 2 minutes', p: 'Earn money every time you complete a response, there are no wrong answers.' },
   { i: 'target', t: 'Your score, made simple', p: 'See your Recovery Health score and how it’s trending. Tap Listen or Read for what it means.' },
@@ -373,7 +373,7 @@ function homeNextCard(last) {
 function renderWaitHome() {
   $('#nav').hidden = true;   // no bottom bar while waiting for Monday
   $('#v-home').innerHTML = `
-  <div class="oh-top"><div class="oh-lead"><button class="oh-chip" data-act="tab" data-v="me" aria-label="Profile">${ic('user', 22, 1.6)}</button><img class="oh-logo" src="assets/logo.webp" alt="RudraHealth.ai"></div></div>
+  <div class="oh-top"><div class="oh-lead"><button class="oh-chip" data-act="tab" data-v="me" aria-label="Profile">${ic('user', 22, 1.6)}</button><img class="oh-logo" src="assets/logo.webp" alt="RudraHealth.ai"></div><button class="wm-help" data-act="help">Help</button></div>
   <h1 class="oh-hey"><span>Hey,</span> ${esc(S.name || 'friend')}</h1>
   <div class="wm-card"><svg class="wm-ill" viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="86" rx="82" ry="54" fill="#DCE8F6"/><ellipse cx="100" cy="86" rx="58" ry="38" fill="#DCE8F6" opacity=".7"/><g fill="#5B8FC0" opacity=".5"><circle cx="34" cy="40" r="3"/><circle cx="170" cy="34" r="2.5"/><circle cx="162" cy="118" r="3"/><circle cx="40" cy="112" r="2.2"/></g><rect x="46" y="34" width="108" height="92" rx="16" fill="#fff" stroke="#5B8FC0" stroke-width="3"/><path d="M46 62h108" stroke="#5B8FC0" stroke-width="3" fill="none"/><path d="M74 26v16M126 26v16" stroke="#5B8FC0" stroke-width="3" stroke-linecap="round"/><g fill="#5B8FC0" opacity=".4"><circle cx="72" cy="84" r="5"/><circle cx="100" cy="84" r="5"/><circle cx="128" cy="84" r="5"/><circle cx="72" cy="106" r="5"/></g><circle cx="100" cy="106" r="7" fill="#5B8FC0"/></svg>
     <h2>You’re all set</h2>
@@ -408,11 +408,11 @@ function weekRow() {
 }
 const DAY_TITLE = { 1: 'First experience', 14: 'Rudra remembers you', 30: 'Score in context', 60: 'Fresh activities', 90: 'Level III unlocked' };
 const DAY_NOTE = {
-  1: 'Day 1 — the full loop with helper text on each step. Nothing to remember yet.',
-  14: 'Day 14 — Rudra remembers: questions show your last answers and focus area.',
-  30: 'Day 30 — your score appears in context of trends and milestones.',
-  60: 'Day 60 — longer history and bigger milestones; activities rotate so they stay fresh.',
-  90: 'Day 90 — Level III activities unlocked by earlier ones; activity earnings scale with level.'
+  1: 'Day 1 - the full loop with helper text on each step. Nothing to remember yet.',
+  14: 'Day 14 - Rudra remembers: questions show your last answers and focus area.',
+  30: 'Day 30 - your score appears in context of trends and milestones.',
+  60: 'Day 60 - longer history and bigger milestones; activities rotate so they stay fresh.',
+  90: 'Day 90 - Level III activities unlocked by earlier ones; activity earnings scale with level.'
 };
 function nextMilestone() { const m = [7, 14, 30, 60, 90, 180].find(x => x > S.streak) || 365; return `${m}-day streak`; }
 function trendWord() { const h = S.history.slice(-14).map(x => x.overall); if (h.length < 3) return ''; const d = h[h.length - 1] - h[0]; return d > 3 ? '↗ Trending up' : d < -3 ? '↘ Dipping' : '→ Steady'; }
@@ -454,7 +454,7 @@ function nextStepHTML(rec) {
   return `<div class="nextstep" style="--ns:${rec.pc}">
     <div class="ns-top"><span class="eyebrow">Your next step</span>${lvl > 1 ? `<span class="lvl">LEVEL ${ROMAN[lvl]}${lvl === 3 ? ' · UNLOCKED' : ''}</span>` : ''}</div>
     <div class="ns-main"><span class="chip-i ${TCHIP[rec.id]}">${ic(rec.ic, 22)}</span><div><b>${rec.title}</b><small>Suggested for you</small></div></div>
-    ${CI.first ? `<div class="ns-earn"><span><b>+${usd(e.base)}</b>reflection</span><span><b>+${usd(e.act)}</b>activity</span><span><b>+${usd(e.st)}</b>streak</span></div>` : `<p class="ns-done">You’ve already earned today’s reward — extra activities are still good for you.</p>`}
+    ${CI.first ? `<div class="ns-earn"><span><b>+${usd(e.base)}</b>reflection</span><span><b>+${usd(e.act)}</b>activity</span><span><b>+${usd(e.st)}</b>streak</span></div>` : `<p class="ns-done">You’ve already earned today’s reward - extra activities are still good for you.</p>`}
     <button class="btn" data-act="ci-activity">Start ${rec.title}</button>
   </div><button class="btn ghost" data-act="ci-skip-act">Skip activity${CI.first ? ` · collect +${usd(e.base + e.st)}` : ''}</button>`;
 }
@@ -466,7 +466,7 @@ function startCheckin() {
   CI.layer._cleanup = () => { CI = null; };
   renderCI();
 }
-/* arc gauge — 270° open-bottom arc with dotted inner ring */
+/* arc gauge - 270° open-bottom arc with dotted inner ring */
 function gauge(score) {   // same half-circle gauge as the home card
   return `<div class="sg"><svg viewBox="0 0 300 175" width="100%" aria-hidden="true">${rhArcs()}
     <g class="rh-needle" id="g-needle" style="transform-origin:150px 150px;transform:rotate(-90deg)"><path d="M143.5 148L150 62 156.5 148z" fill="#2B3440" stroke="#2B3440" stroke-width="2" stroke-linejoin="round"/></g>
@@ -534,8 +534,8 @@ function finishCheckinReward(didActivity) {
   root.innerHTML = `<div class="layer-body reward-screen">
     ${coinStack(130)}
     <div class="eyebrow" style="margin-top:6px">Score ${score} · today’s earnings</div><div class="big-amt">+${usd(e.total)}</div><div class="eyebrow">Added to your wallet</div>
-    <div class="break"><div><span>Today’s score</span><span>${score}</span></div><div><span>Daily Reflection</span><span>+${usd(e.base)}</span></div><div><span>Activity${e.act ? ` · Level ${ROMAN[lvl]}` : ''}</span><span>${e.act ? '+' + usd(e.act) : '—'}</span></div><div><span>Streak bonus (${S.streak} day${S.streak === 1 ? '' : 's'})</span><span>+${usd(e.st)}</span></div><div><span>Wallet balance</span><span style="color:var(--purple)">${usd(S.bucks)}</span></div></div>
-    <div style="width:100%;text-align:left;margin-bottom:6px;font-size:12px" class="muted">${nr.at - S.bucks > 0 ? `${usd(nr.at - S.bucks)} to “${nr.t}” — ${nr.d}` : `Unlocked: ${nr.t}`}</div><div class="prog"><i style="width:0" data-w="${prog}"></i></div>
+    <div class="break"><div><span>Today’s score</span><span>${score}</span></div><div><span>Daily Reflection</span><span>+${usd(e.base)}</span></div><div><span>Activity${e.act ? ` · Level ${ROMAN[lvl]}` : ''}</span><span>${e.act ? '+' + usd(e.act) : '-'}</span></div><div><span>Streak bonus (${S.streak} day${S.streak === 1 ? '' : 's'})</span><span>+${usd(e.st)}</span></div><div><span>Wallet balance</span><span style="color:var(--purple)">${usd(S.bucks)}</span></div></div>
+    <div style="width:100%;text-align:left;margin-bottom:6px;font-size:12px" class="muted">${nr.at - S.bucks > 0 ? `${usd(nr.at - S.bucks)} to “${nr.t}” - ${nr.d}` : `Unlocked: ${nr.t}`}</div><div class="prog"><i style="width:0" data-w="${prog}"></i></div>
     <div class="next-trig">${ic('life', 18)}<div><b>Next reminder</b><small>${nextTrigger()}</small></div></div>
     <div style="flex:1;min-height:14px"></div><button class="btn" data-act="ci-wallet">View wallet</button><button class="btn ghost" data-act="ci-end">Back to today</button></div>`;
   setTimeout(() => { const p = $('.prog i', root); if (p) p.style.width = p.dataset.w + '%'; }, 150);

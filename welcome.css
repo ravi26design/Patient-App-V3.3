@@ -1,4 +1,4 @@
-/* Check-in welcome screen (full screen) — shown instead of the "Time for your check-in" sheet.
+/* Check-in welcome screen (full screen) - shown instead of the "Time for your check-in" sheet.
    Uses the app's own look: soft blue canvas, Inter type, flat pastel tiles, #6C9FCC action colour. Scoped to .rd-welcome. */
 .layer.rd-layer{background:linear-gradient(180deg,#F1F7FB 0%,#F6F7FB 45%,#F7F4FA 100%)!important;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .rd-welcome{--ink:#26323D;--muted:#7B8793;--cta:#6C9FCC;--cta-d:#4F82B0;--tint:#E3EDF7;color:var(--ink);min-height:100%}
@@ -9,12 +9,12 @@
 .rd-welcome .rd-eyebrow{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--cta-d)}
 .rd-welcome .rd-help{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:#F8E5E2;color:#B8584C;font-size:16px;font-weight:700}
 
-/* greeting — same voice as Home */
+/* greeting - same voice as Home */
 .rd-welcome .rd-h1{margin:18px 0 6px;font-family:'Inter',sans-serif;font-size:33px;line-height:1.1;font-weight:600;letter-spacing:-.04em;color:var(--ink)}
 .rd-welcome .rd-h1 .g{font-weight:400;color:#AEB8C3}
 .rd-welcome .rd-p{margin:0 0 18px;font-size:16px;line-height:1.5;color:var(--muted)}
 
-/* today's two steps — flat pastel tiles */
+/* today's two steps - flat pastel tiles */
 .rd-welcome .rd-steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .rd-welcome .rd-step{display:flex;align-items:center;gap:10px;padding:12px;border-radius:20px;background:#E3EDF7}
 .rd-welcome .rd-step.act{background:#E1ECE2}
@@ -231,7 +231,7 @@ html.gated [data-act="ci-exit"],html.gated [data-act="ci-close"],html.gated .rr-
 .rd-result .rr-reward>div span,.oh-score .rr-reward>div span{color:#5F7A67;font-size:12px;white-space:nowrap}
 .rd-result .rr-reward strong,.oh-score .rr-reward strong{font-family:'Inter',sans-serif;font-size:20px;font-weight:600;letter-spacing:-.02em;color:#3F6B4E}
 
-/* reward pill — same as the "Earn up to" chip */
+/* reward pill - same as the "Earn up to" chip */
 .rd-result .rr-reward,.oh-score .rr-reward{display:inline-flex!important;align-items:center;gap:8px;align-self:flex-start;height:36px;padding:0 16px!important;margin:0 0 16px!important;border-radius:18px!important;background:#E1ECE2!important;color:#3F6B4E;font-size:16px;font-weight:600}
 .rd-result .rr-reward svg,.oh-score .rr-reward svg{color:#3F6B4E}
 .rd-result .rr-reward span,.oh-score .rr-reward span{font-size:16px!important;font-weight:600;color:#3F6B4E!important;white-space:nowrap}
