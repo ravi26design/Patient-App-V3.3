@@ -8,6 +8,10 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const today = () => new Date().toISOString().slice(0, 10);
+/* Daily check-in + activity forms begin on a Monday: sign up on Mon -> today; Tue-Sun -> the following Monday */
+const nextMonday = () => { const d = new Date(); const add = d.getDay() === 1 ? 0 : (8 - d.getDay()) % 7; d.setDate(d.getDate() + add); return d.toISOString().slice(0, 10); };
+const waitingForMonday = () => !!S.onboarded && !!S.firstMonday && today() < S.firstMonday && !/nowait/.test(location.search);
+const MON_FMT = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
 const daysAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
 /* every date shown to the user: MM/DD/YY (accepts a Date or a YYYY-MM-DD string) */
 const fmtD = v => { const d = v instanceof Date ? v : new Date(String(v).slice(0, 10) + 'T12:00:00'); if (isNaN(d)) return ''; return String(d.getMonth() + 1).padStart(2, '0') + '/' + String(d.getDate()).padStart(2, '0') + '/' + String(d.getFullYear()).slice(-2); };
@@ -221,7 +225,7 @@ function renderIntro() {
   $('#v-onb').innerHTML = `<div class="intro">
     <video class="intro-vid" src="assets/intro.mp4?v=2" poster="assets/intro-poster.jpg?v=2" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="intro-shade" aria-hidden="true"></div>
-    <div class="intro-top"><span class="intro-word">Insights</span><button class="intro-skip" data-act="onb-skip">Skip</button></div>
+    <div class="intro-top"><span class="intro-word">Insights</span></div>
     <div class="intro-copy"><span class="intro-ic">${ic('heart', 24, 1.9)}</span><h1>Your recovery, personalized for you</h1>
       <p>I’m Rudra, your recovery companion. Here for the easy days and the hard ones.</p></div>
     <div class="intro-foot"><button class="btn intro-btn" data-act="intro-start">Get started ${ic('next', 16, 2.4)}</button></div></div>`;
@@ -235,11 +239,11 @@ const obHead = (n, back) => `<div class="step-head">${back ? `<button class="bac
 function renderOnb(i = 0) {
   onbI = i; showView('onb'); $('#nav').hidden = true;
   const s = ONB[i], last = i === ONB.length - 1;
-  $('#v-onb').innerHTML = `<div class="onb2"><div class="onb-top"><span class="intro-word">Insights</span><button class="skip-link" data-act="onb-skip">Skip</button></div>
+  $('#v-onb').innerHTML = `<div class="onb2"><div class="onb-top"><span class="intro-word">Insights</span>${last ? '' : '<button class="skip-link" data-act="onb-skip">Skip</button>'}</div>
     <div class="onb-img" key="${i}"><img src="assets/${ONB_IMG[i]}" alt="" draggable="false"></div>
     <div class="onb-copy" key="t${i}"><span class="intro-ic">${ic(s.i, 24, 1.9)}</span><h2>${s.t}</h2><p>${s.p}</p></div>
     <div class="onb-dots" role="tablist" aria-label="Intro pages">${ONB.map((_, k) => `<button class="${k === i ? 'on' : ''}" data-act="onb-go" data-i="${k}" aria-label="Page ${k + 1}"></button>`).join('')}</div>
-    <div class="foot-row onb-foot2"><button class="btn" data-act="onb-next">${last ? 'Get started' : 'Next'} ${ic('next', 16, 2.4)}</button></div></div>`;
+    <div class="foot-row onb-foot2${last ? ' auth2' : ''}">${last ? `<button class="btn ghost" data-act="onb-login">Log in</button><button class="btn" data-act="onb-signup">Sign up</button>` : `<button class="btn" data-act="onb-next">Next ${ic('next', 16, 2.4)}</button>`}</div></div>`;
   clearTimeout(onbTimer);
   /* no auto-advance: slides change only when the user swipes or taps Next */
 }
@@ -366,7 +370,20 @@ function homeNextCard(last) {
     <div class="rr-meta"><span>${ic('check', 14, 2.4)}${f.steps.length} short steps</span></div>
     <button class="btn" data-act="fpr-go" data-k="${k}">Restart Activity ${ic('next', 18, 2.4)}</button></div></div>`;
 }
+function renderWaitHome() {
+  $('#v-home').innerHTML = `
+  <div class="oh-top"><div class="oh-lead"><button class="oh-chip" data-act="tab" data-v="me" aria-label="Profile">${ic('user', 22, 1.6)}</button><img class="oh-logo" src="assets/logo.webp" alt="RudraHealth.ai"></div></div>
+  <h1 class="oh-hey"><span>Hey,</span> ${esc(S.name || 'friend')}</h1>
+  <div class="wm-card"><svg class="wm-ill" viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="86" rx="82" ry="54" fill="#DCE8F6"/><ellipse cx="100" cy="86" rx="58" ry="38" fill="#DCE8F6" opacity=".7"/><g fill="#5B8FC0" opacity=".5"><circle cx="34" cy="40" r="3"/><circle cx="170" cy="34" r="2.5"/><circle cx="162" cy="118" r="3"/><circle cx="40" cy="112" r="2.2"/></g><rect x="46" y="34" width="108" height="92" rx="16" fill="#fff" stroke="#5B8FC0" stroke-width="3"/><path d="M46 62h108" stroke="#5B8FC0" stroke-width="3" fill="none"/><path d="M74 26v16M126 26v16" stroke="#5B8FC0" stroke-width="3" stroke-linecap="round"/><g fill="#5B8FC0" opacity=".4"><circle cx="72" cy="84" r="5"/><circle cx="100" cy="84" r="5"/><circle cx="128" cy="84" r="5"/><circle cx="72" cy="106" r="5"/></g><circle cx="100" cy="106" r="7" fill="#5B8FC0"/></svg>
+    <h2>You’re all set</h2>
+    <p>Your daily check-in and activity begin on Monday. Nothing to do until then.</p>
+    <div class="wm-wk">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, k) => { const dt = new Date(S.firstMonday + 'T12:00:00'); dt.setDate(dt.getDate() + k); return `<span class="${k === 0 ? 'on' : ''}"><small>${l}</small><i>${dt.getDate()}</i></span>`; }).join('')}</div>
+    <div class="wm-cap">Starts ${MON_FMT(S.firstMonday)}</div>
+    <div class="wm-earn"><span>Reflection <b>+${usd(10)}</b></span><i></i><span>Activity <b>+${usd(20)}</b></span></div></div>
+  <button class="wm-demo" data-act="wm-start">Demo: start my first day now</button>`;
+}
 function renderHome() {
+  if (waitingForMonday()) return renderWaitHome();
   const v = $('#v-home'), done = checkedInToday(), last = S.history[S.history.length - 1];
   const rec = recommend(last ? last.vals : null);
   const week = Array.from({ length: 7 }, (_, k) => { const d = daysAgo(6 - k); return { done: S.history.some(h => h.date === d) || (k === 6 && done), now: k === 6 }; });

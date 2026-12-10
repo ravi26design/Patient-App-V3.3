@@ -406,7 +406,7 @@ function renderScore(root) {
   const side = d == null ? ['First', 'reflection'] : d > 0 ? ['▲ ' + d, 'from last time'] : d < 0 ? ['▼ ' + -d, 'from last time'] : ['Same', 'as last time'];
   const A = Math.PI * 70, off = A * (1 - clamp(overall / 100, 0, 1));
   root.innerHTML = `<div class="rd-welcome rd-result"><div class="rd-pad">
-    <div class="rd-top rd-hdr"><span class="rd-wk">Week ${Math.ceil(day / 7)} · Day ${dIn}</span><button class="rd-help" data-act="help">${ic('plus', 14, 2.8)}Help</button></div>
+    <div class="rd-top rd-hdr"><span class="rd-wk">Week ${Math.ceil(day / 7)} · Day ${dIn}</span><button class="rd-help" data-act="help">Help</button></div>
     <div class="rd-prog"><div class="seg"><i class="on"></i><i></i></div><div class="lbl"><span class="ok">Reflection <b>+${usd(10)}</b></span><span>Activity <b>+${usd(20)}</b></span></div></div>
     <h1 class="rd-h1 rr-h1">${first && !prev ? 'Your first reflection is done.' : 'Your reflection is done.'}</h1>
     <div class="rr-score"><h3 class="rr-ttl">Recovery Health</h3><div class="rr-arc"><svg viewBox="0 0 180 100" aria-hidden="true"><defs><linearGradient id="rrg" x1="0" x2="1"><stop offset="0" stop-color="#BBD0E6"/><stop offset="1" stop-color="#4F82B0"/></linearGradient></defs>
@@ -705,10 +705,10 @@ document.addEventListener('change', e => {
 
 /* ═════════ Reflection welcome — full screen, replaces the "Time for your reflection" sheet ═════════ */
 function triggerSheet() {
-  if (S.remindOn === false || checkedInToday() || $$('.layer').length) return;
+  if (waitingForMonday() || S.remindOn === false || checkedInToday() || $$('.layer').length) return;
   const first = !S.history.length, day = Math.max(1, S.day || 1), dIn = ((day - 1) % 7) + 1;
   pushLayer(`<div class="rd-welcome"><div class="rd-pad">
-    <div class="rd-top rd-hdr"><span class="rd-wk">Week ${Math.ceil(day / 7)} · Day ${dIn}</span><button class="rd-help" data-act="help">${ic('plus', 14, 2.8)}Help</button></div>
+    <div class="rd-top rd-hdr"><span class="rd-wk">Week ${Math.ceil(day / 7)} · Day ${dIn}</span><button class="rd-help" data-act="help">Help</button></div>
     <div class="rd-prog"><div class="seg"><i></i><i></i></div>
       <div class="lbl"><span>Reflection <b>+${usd(10)}</b></span><span>Activity <b>+${usd(20)}</b></span></div></div>
     <h1 class="rd-h1"><span class="g">${first ? 'Welcome,' : greeting() + ','}</span> ${esc(S.name || 'friend')}</h1>
@@ -747,7 +747,7 @@ function rrTrend(prevs, cur) {
 
 /* ═════════ GATE — Home stays hidden until today's reflection and activity are done ═════════ */
 const GATE_ON = !/notrigger|nogate/.test(location.search);
-const gateOn = () => GATE_ON && !!S.onboarded && (!checkedInToday() || S.focusDone !== today());
+const gateOn = () => GATE_ON && !!S.onboarded && !waitingForMonday() && (!checkedInToday() || S.focusDone !== today());
 const updGate = () => document.documentElement.classList.toggle('gated', gateOn());
 function gateRoute() {
   updGate(); if (!gateOn() || $$('.layer').length) return false;

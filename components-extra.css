@@ -474,3 +474,26 @@ html[data-theme="dark"] .ccx .b{color:#13233A}
 /* Help button: plus and label always white */
 .fab,.fab *,.apnav .ahelp,.apnav .ahelp *{color:#fff!important}
 .fab svg,.apnav .ahelp svg{stroke:#fff!important}
+
+/* every component screen is drawn at iPhone 16 size: 393 × 852 pt (shown scaled down so the grid stays readable) */
+.stage{width:393px!important;max-width:none!important;height:852px!important;border-radius:56px;zoom:.74;margin:0 auto}
+.stage::before{top:11px;width:126px;height:37px;margin-left:-63px;border-radius:20px}
+.stage .sb{top:17px;left:34px;right:34px;font-size:15px}
+.scr{padding:62px 20px 30px}
+.stagegrid{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+
+/* every bottom-sheet / dialog CTA: same size (54 pt tall pill, 16 pt label); text links 44 pt tall */
+.stage .dlg:not(.sys) .b,.stage .sheet .b,.stage .asheet .b{height:54px!important;min-height:54px!important;padding:0 22px!important;border-radius:999px!important;font-size:16px!important;font-weight:600!important;line-height:1!important;display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box}
+.stage .dlg:not(.sys) .b:not(.cfrow .b),.stage .sheet .b,.stage .asheet .b{width:100%}
+.stage .dlg .cfrow{display:flex;gap:10px}.stage .dlg .cfrow .b{flex:1;width:auto}
+.stage .dlg:not(.sys) .lk,.stage .sheet .lk{height:44px!important;min-height:44px!important;display:flex!important;align-items:center;justify-content:center;width:100%;font-size:16px!important;font-weight:600!important;margin-top:4px!important;padding:0!important}
+
+/* state matrices: compact buttons, the size used inside screens */
+table.mx .b{height:40px!important;min-height:40px!important;padding:0 18px!important;border-radius:20px!important;font-size:14px!important;gap:6px;white-space:nowrap}
+table.mx .b svg{width:16px;height:16px}
+table.mx .fab{width:52px!important;height:52px!important}
+table.mx .fab svg{width:14px;height:14px}
+table.mx .fab *{font-size:9px}
+table.mx .ib{width:36px!important;height:36px!important}
+table.mx td{min-width:92px}
+table.mx{min-width:820px;border-spacing:10px 10px}

@@ -423,7 +423,10 @@ const ACT = {
   'set-day': el => setDay(+el.dataset.d),
   /* onboarding / setup */
   'intro-start': () => renderOnb(0),
-  'onb-skip': () => startProfile(),
+  'onb-skip': () => renderOnb(ONB.length - 1),
+  'wm-start': () => { S.firstMonday = today(); save(); if (typeof updGate === 'function') updGate(); go('home'); if (typeof gateRoute === 'function') gateRoute(); },
+  'onb-login': () => renderLogin(),
+  'onb-signup': () => startProfile(),
   'onb-go': el => renderOnb(+el.dataset.i),
   'onb-next': () => { if (onbI >= ONB.length - 1) startProfile(); else renderOnb(onbI + 1); },
   'pick-remind': el => { S.remind = el.dataset.k; $$('[data-act=pick-remind]').forEach(b => b.classList.toggle('on', b === el)); },

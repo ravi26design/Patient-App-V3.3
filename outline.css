@@ -501,3 +501,87 @@ html[data-device="tablet"] .oh-score .rr-num small,html[data-device="tablet"] .o
 .oh-score .rr-cap,.rd-result .rr-cap,.oh-score .rr-num small{text-transform:none!important;letter-spacing:.02em!important;font-size:13px!important;font-weight:600!important}
 /* score number a little higher in the gauge */
 .oh-score .rr-num,.rd-result .rr-num{bottom:32px!important}
+
+/* waiting for Monday (signed up mid-week) */
+.wm-card{margin-top:22px;background:#fff;border-radius:28px;padding:24px 18px 18px;text-align:center;box-shadow:0 0 0 1px rgba(31,42,55,.06),0 12px 32px rgba(63,110,153,.10)}
+.wm-ill{width:176px;height:auto;display:block;margin:0 auto 10px}
+.wm-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:#E3EDF9;color:#3F6E99;font-weight:600;font-size:14px}
+.wm-pill svg{width:16px;height:16px}
+.wm-card h2{margin:14px 0 8px;font:600 26px/1.15 "Fraunces",Georgia,serif;color:#23282F}
+.wm-card p{margin:0 auto;max-width:270px;font-size:16px;line-height:1.5;color:#6B7580;text-wrap:balance}
+.wm-next{display:flex;gap:10px;margin-top:0}
+.wm-t{flex:1;display:flex;align-items:center;gap:10px;border-radius:18px;padding:12px;text-align:left}
+.wm-t>i{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;box-shadow:0 1px 3px rgba(31,42,55,.08)}
+.wm-t>i svg{width:18px;height:18px}
+.wm-t>span{min-width:0}
+.wm-g>i{color:#4D6B58}.wm-b>i{color:#4D6488}
+.wm-div{display:flex;align-items:center;gap:10px;margin:22px 0 12px;font-size:12px;font-weight:600;letter-spacing:.02em;color:#8A94A0}
+.wm-div:before,.wm-div:after{content:"";flex:1;height:1px;background:#E8ECF1}
+.wm-t small{display:block;font-size:12px;font-weight:600}
+.wm-t b{display:block;margin-top:1px;font:500 21px/1.2 "Fraunces",Georgia,serif;color:#23282F}
+.wm-g{background:#E3EEE6}.wm-g small{color:#4D6B58}
+.wm-b{background:#E6EDF6}.wm-b small{color:#4D6488}
+.wm-demo{display:block;margin:22px auto 0;background:none;border:0;color:#8A94A0;font:500 13px/1 inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
+.wm-sec{margin:24px 2px 10px;font:600 17px/1.2 "Inter",-apple-system,sans-serif;color:#23282F}
+.wm-list{display:flex;flex-direction:column;gap:10px}
+.wm-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 0 0 1px rgba(31,42,55,.06);font:inherit;cursor:pointer;color:#8A94A0}
+.wm-row>span{flex:1;min-width:0}
+.wm-row b{display:block;font-size:15px;font-weight:600;color:#23282F}
+.wm-row small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:#6B7580}
+.wm-row>svg{flex:none;width:16px;height:16px}
+.wm-ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-style:normal}
+.wm-ic svg{width:22px;height:22px}
+.wm-c1{background:#E6EDF6;color:#4D6488}.wm-c2{background:#F6EBDD;color:#9A6A2F}.wm-c3{background:#E3EEE6;color:#4D6B58}
+.wm-card h2{font-size:27px!important}
+.wm-wk{display:flex;justify-content:space-between;gap:4px;margin:20px 0 0}
+.wm-wk>span{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.wm-wk small{font-size:11px;font-weight:600;color:#8A94A0;letter-spacing:.04em}
+.wm-wk i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:600;color:#8A94A0;box-shadow:inset 0 0 0 1.5px #DCE2EA;background:#fff}
+.wm-wk .on small{color:#3F6E99}
+.wm-wk .on i{background:linear-gradient(160deg,#7BA3D1,#4F83BA);color:#fff;box-shadow:0 0 0 4px #E3EDF9,0 4px 10px rgba(63,110,153,.3)}
+.wm-start{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:8px 14px;border-radius:999px;background:#E3EDF9;color:#3F6E99;font-weight:600;font-size:14px}
+.wm-start svg{width:15px;height:15px}
+
+/* waiting-for-Monday card v2: tinted hero + body */
+.wm-card{padding:8px!important;text-align:center}
+.wm-hero{position:relative;border-radius:22px;background:linear-gradient(180deg,#E4EEFA 0,#F3F8FE 100%);padding:16px 0 34px}
+.wm-hero .wm-ill{width:180px;margin:0 auto}
+.wm-hero .wm-start{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);margin:0;white-space:nowrap;background:#fff;box-shadow:0 0 0 1px #D5E3F4,0 6px 14px rgba(63,110,153,.16);padding:9px 16px;font-size:14px}
+.wm-body{padding:34px 10px 10px}
+.wm-card h2{margin:0 0 8px!important;font-weight:500!important;font-size:26px!important}
+.wm-card p{max-width:280px}
+.wm-wk{margin:20px 0 0!important;background:#F6F8FB;border-radius:20px;padding:12px 8px 12px}
+.wm-wk i{width:34px;height:34px;font-size:13px}
+.wm-div{margin:18px 0 12px}
+
+/* waiting-for-Monday card v3: one plain white card, minimal */
+.wm-card{padding:26px 20px 22px!important;background:#fff!important;border-radius:28px;text-align:center;box-shadow:0 0 0 1px rgba(31,42,55,.06),0 10px 28px rgba(63,110,153,.08)!important}
+.wm-card .wm-ill{width:168px;margin:0 auto 4px}
+.wm-card h2{margin:10px 0 8px!important;font-weight:500!important;font-size:26px!important}
+.wm-wk{background:none!important;padding:0!important;margin:22px 0 0!important}
+.wm-wk i{width:36px;height:36px}
+.wm-cap{margin:14px 0 0;font-size:14px;font-weight:600;color:#3F6E99}
+.wm-earn{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid #EEF1F5;font-size:14px;color:#6B7580}
+.wm-earn b{margin-left:4px;font-weight:600;color:#23282F}
+.wm-earn i{width:4px;height:4px;border-radius:50%;background:#C9D1DB}
+/* waiting card: more breathing room */
+.wm-card{padding:38px 24px 32px!important}
+.wm-card .wm-ill{margin:0 auto 10px}
+.wm-card h2{margin:18px 0 12px!important}
+.wm-card p{line-height:1.6}
+.wm-wk{margin:32px 0 0!important;gap:6px}
+.wm-cap{margin:20px 0 0}
+.wm-earn{margin-top:30px;padding-top:24px}
+
+/* Home: tighter gap between the top bar and the greeting */
+#v-home .oh-hey{margin-top:6px!important}
+
+/* activity pages: tighter gap under the status bar */
+.fx-wrap{padding-top:calc(var(--sat,0px) + 12px)!important}
+
+/* Help text: one colour everywhere, no plus sign */
+.rd-welcome .rd-help,.rd-help,.fx-help,.fx-done .fx-help,.zcm-help{color:#B8584C!important;font-weight:600!important}
+
+/* reflection questions: tighter gap between the question and its card */
+.q-wrap .q-text{margin-bottom:12px!important}
+.q-wrap .scards{margin-top:4px!important}

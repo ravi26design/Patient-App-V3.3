@@ -27,7 +27,7 @@ function leaveOnboarding(msg) {
   if (obEdit) { obEdit = null; save(); go('me'); if (msg) toast(msg); return; }
 }
 function finishOnboarding() {
-  S.onboarded = true; save();
+  S.onboarded = true; if (!S.firstMonday) S.firstMonday = nextMonday(); save();
   // Home stays hidden until today's reflection and activity are done: lock it now and go straight to the reflection prompt
   if (typeof updGate === 'function') updGate();
   go('home');
@@ -42,10 +42,11 @@ const phoneFld = (p, label = 'Mobile number') => `<div class="fld"><label class=
       <input class="inp" id="ph" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(555) 123-4567" value="${esc(p.phone)}"></div></div>`;
 const emailFld = (p, label = 'Email') => `<div class="fld"><label class="lbl" for="em">${label}</label><div class="inp-i">${ic('mail', 20)}<input class="inp" id="em" type="email" inputmode="email" placeholder="you@example.com" value="${esc(p.email)}" autocomplete="email"></div></div>`;
 const isEmailish = v => /[a-z@]/i.test(v);
-const validContact = () => { const v = ($('#ct') || {}).value || ''; return isEmailish(v) ? /^\S+@\S+\.\S+$/.test(v.trim()) : v.replace(/\D/g, '').length >= 7; };
-const contactFld = p => { const via = profVia(), val = via === 'email' ? p.email : p.phone; return `<div class="fld"><label class="lbl" for="ct">Mobile number or email</label>
-      <div class="phone-row ${via === 'email' ? 'is-email' : ''}" id="ct-row"><label class="cc"><select id="cc" aria-label="Country code">${CODES.map(([c, f]) => `<option value="${c}" ${p.cc === c ? 'selected' : ''}>${f} ${c}</option>`).join('')}</select>${ic('down', 16)}</label>
-      <input class="inp" id="ct" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Mobile number or email" value="${esc(val)}"></div></div>`; };
+const validContact = () => { const v = ($('#ct') || {}).value || ''; return profVia() === 'email' ? /^\S+@\S+\.\S+$/.test(v.trim()) : v.replace(/\D/g, '').length >= 7; };
+const viaToggle = (act, via) => `<div class="lg-tabs" role="tablist"><button role="tab" class="${via === 'email' ? '' : 'on'}" aria-selected="${via !== 'email'}" data-act="${act}" data-v="phone">Mobile number</button><button role="tab" class="${via === 'email' ? 'on' : ''}" aria-selected="${via === 'email'}" data-act="${act}" data-v="email">Email</button></div>`;
+const contactFld = p => { const via = profVia(), em = via === 'email', val = em ? p.email : p.phone; return `${viaToggle('sup-via', via)}<div class="fld"><label class="lbl" for="ct">${em ? 'Email' : 'Mobile number'}</label>
+      <div class="phone-row ${em ? 'is-email' : ''}" id="ct-row">${em ? '' : `<label class="cc"><select id="cc" aria-label="Country code">${CODES.map(([c, f]) => `<option value="${c}" ${p.cc === c ? 'selected' : ''}>${f} ${c}</option>`).join('')}</select>${ic('down', 16)}</label>`}
+      <input class="inp" id="ct" type="${em ? 'email' : 'tel'}" inputmode="${em ? 'email' : 'tel'}" autocomplete="${em ? 'email' : 'tel-national'}" autocapitalize="none" spellcheck="false" placeholder="${em ? 'you@example.com' : '(555) 123-4567'}" value="${esc(val)}"></div></div>`; };
 function renderProfile() {
   showView('setup'); $('#nav').hidden = true;
   const p = S.profile, via = profVia();
@@ -74,7 +75,7 @@ function renderProfile() {
   if (ph) ph.addEventListener('input', () => fmt(ph));   // (555) 123-4567 formatting for +1
   const ct = $('#ct');
   if (ct) {   // one box for mobile or email: digits → phone (with country code), letters/@ → email
-    const mode = () => { const em = isEmailish(ct.value); $('#ct-row').classList.toggle('is-email', em); ct.inputMode = em ? 'email' : 'tel'; if (!em) fmt(ct); $('#prof-go').disabled = !validContact(); };
+    const mode = () => { if (profVia() !== 'email') fmt(ct); $('#prof-go').disabled = !validContact(); };
     ct.addEventListener('input', mode); mode();
   }
 }
@@ -132,7 +133,7 @@ function profileNext() {
   const via = profVia();
   if (pStep === 1) {
     if (!validContact()) return;
-    const v = $('#ct').value.trim(), em = isEmailish(v);
+    const v = $('#ct').value.trim(), em = profVia() === 'email';
     S.profile = { ...S.profile, via: em ? 'email' : 'phone', ...(em ? { email: v } : { cc: $('#cc').value, phone: v }) }; save();
     const contact = em ? v.toLowerCase() : fullPhone();
     if (S.verified === contact) { pStep = 2; return renderProfile(); }   // already verified this contact
@@ -148,12 +149,41 @@ function profileNext() {
   renderStep(1);
 }
 
+/* ═════════ Log in (separate flow: no progress bar, "welcome back" wording) ═════════ */
+let loginVia = 'phone';
+function renderLogin() {
+  showView('setup'); $('#nav').hidden = true;
+  const p = S.profile, em = loginVia === 'email';
+  $('#v-setup').innerHTML = `<div class="ob-page login-page">
+    <div class="step-head"><button class="back-c" data-act="login-back" aria-label="Back">${ic('back', 20)}</button></div>
+    <h1 class="step-h">Welcome <em>back</em></h1>
+    <p class="step-p">Log in to continue. We’ll send you a code to confirm it’s you.</p>
+    <div class="lg-tabs" role="tablist"><button role="tab" class="${em ? '' : 'on'}" aria-selected="${!em}" data-act="login-via" data-v="phone">Mobile number</button><button role="tab" class="${em ? 'on' : ''}" aria-selected="${em}" data-act="login-via" data-v="email">Email</button></div>
+    <div class="pst"><div class="fld"><label class="lbl" for="lg">${em ? 'Email' : 'Mobile number'}</label>
+      <div class="phone-row ${em ? 'is-email' : ''}">${em ? '' : `<label class="cc"><select id="cc" aria-label="Country code">${CODES.map(([c, f]) => `<option value="${c}" ${(p.cc || '+1') === c ? 'selected' : ''}>${f} ${c}</option>`).join('')}</select>${ic('down', 16)}</label>`}
+      <input class="inp" id="lg" type="${em ? 'email' : 'tel'}" inputmode="${em ? 'email' : 'tel'}" autocomplete="${em ? 'email' : 'tel-national'}" autocapitalize="none" spellcheck="false" placeholder="${em ? 'you@example.com' : '(555) 123-4567'}"></div></div></div>
+    <div class="step-foot"><button class="btn" id="prof-go" data-act="login-next" disabled>Log in ${ic('next', 16, 2.4)}</button>
+      <p class="login-alt">New to Rudra? <button class="link" data-act="login-signup">Sign up</button></p></div></div>`;
+  const inp = $('#lg');
+  const ok = () => em ? /^\S+@\S+\.\S+$/.test(inp.value.trim()) : inp.value.replace(/\D/g, '').length >= 7;
+  inp.addEventListener('input', () => {
+    if (!em && $('#cc').value === '+1') { const d = inp.value.replace(/\D/g, '').slice(0, 10); inp.value = d.length > 6 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0, 3)}) ${d.slice(3)}` : d.length ? `(${d}` : ''; }
+    $('#prof-go').disabled = !ok();
+  });
+}
+function loginNext() {
+  const em = loginVia === 'email', inp = $('#lg'), v = inp.value.trim();
+  if (em ? !/^\S+@\S+\.\S+$/.test(v) : v.replace(/\D/g, '').length < 7) return;
+  const contact = em ? v.toLowerCase() : $('#cc').value + v.replace(/\D/g, '');
+  otpSheet(contact, { title: 'Welcome back', msg: 'Enter the 6-digit code we sent to log you in:', onOk: () => { S.onboarded = true; S.name = S.name || 'Alex'; save(); finishOnboarding(); } });
+}
+
 /* ═════════ Enter the code ═════════ */
-function otpSheet(contact) {
+function otpSheet(contact, o = {}) {
   let code = String(Math.floor(100000 + Math.random() * 900000)), left = 30, timer;
   const l = pushLayer(`<div class="otp-x-wrap"><button class="otp-x" data-act="close-layer" aria-label="Close">${ic('x', 20)}</button></div>
-    <div class="sheet otp"><span class="grab"></span><span class="otp-ic">${ic('chat', 28)}</span><h2>Enter the code</h2>
-    <p class="muted" style="font-size:16px;line-height:1.5">We sent a 6-digit code to <b>${esc(contact)}</b>.</p>
+    <div class="sheet otp"><span class="grab"></span><span class="otp-ic">${ic('chat', 28)}</span><h2>${o.title || 'Enter the code'}</h2>
+    <p class="muted" style="font-size:16px;line-height:1.5">${o.msg ? o.msg : 'We sent a 6-digit code to'} <b>${esc(contact)}</b>${o.msg ? '' : '.'}</p>
     <div class="demo-code">Demo code <b id="dc">${code}</b></div>
     <div class="otp-boxes" id="otp">${[0, 1, 2, 3, 4, 5].map(i => `<input inputmode="numeric" maxlength="1" autocomplete="${i ? 'off' : 'one-time-code'}" aria-label="Digit ${i + 1}">`).join('')}</div>
     <p class="otp-err" id="oerr" role="alert"></p>
@@ -178,6 +208,7 @@ function otpSheet(contact) {
       return;
     }
     busy = true; S.verified = contact; save(); popLayer(l);
+    if (o.onOk) return setTimeout(o.onOk, 200);
     setTimeout(() => { pStep = 2; renderProfile(); }, 200);
   };
   verify.addEventListener('click', submit);
@@ -242,6 +273,11 @@ function obBack() {
 
 Object.assign(ACT, {
   'prof-next': profileNext,
+  'login-next': loginNext,
+  'sup-via': el => { S.profile.via = el.dataset.v; save(); renderProfile(); },
+  'login-via': el => { loginVia = el.dataset.v; renderLogin(); },
+  'login-back': () => renderOnb(ONB.length - 1),
+  'login-signup': startProfile,
   'ob-back': obBack,
   'pick-via': el => { const v = profVia(), ph = $('#ph'), em = $('#em'); if (ph) S.profile.phone = ph.value.trim(); if (em) S.profile.email = em.value.trim(); S.profile.via = el.dataset.k; save(); renderProfile(); },
   'dob-open': () => dobSheet(),
