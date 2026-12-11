@@ -988,3 +988,11 @@ html body #phone .pg-card2 .pg-grid .pg-item.on::after{right:12px!important;bord
 #phone .zv-empty.sv>b{font:600 22px/1.2 Fraunces,Georgia,serif!important;letter-spacing:-.01em}
 #phone .zv-empty.sv .zv-sub{max-width:24ch!important;font-size:14.5px!important}
 #phone .zv-empty.sv .zv-go{background:#6C9FCC!important;color:#fff!important;min-width:0!important;padding:0 28px!important;height:48px!important;border-radius:24px!important;margin-top:18px!important}
+
+/* OTP demo code: larger */
+#phone .demo-code{display:block!important;text-align:center;margin:18px auto 20px!important;padding:14px 20px!important;border-radius:20px!important;font-size:14px!important;font-weight:600!important}
+#phone .demo-code b{display:block;margin:6px 0 0!important;font:700 34px/1.1 Inter,system-ui,sans-serif!important;letter-spacing:.28em!important;padding-left:.28em}
+
+/* What Helps Me: no white card behind the tiles */
+#phone .pf-card:has(>.pf-help){background:transparent!important;box-shadow:none!important;border-color:transparent!important;padding:0!important}
+html:not([data-x]) body #phone #v-me .pf-card:has(>.pf-help),html:not([data-x]) body #phone .view .pf-card:has(>.pf-help){background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;padding:0!important}

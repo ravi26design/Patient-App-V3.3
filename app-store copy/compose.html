@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{overflow:hidden;font-family:'Inter',-apple-system,sans-serif}
+#bg{position:absolute;inset:0}
+h1,p{position:absolute;left:0;right:0;text-align:center}
+h1{font-family:Georgia,'Fraunces',serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;color:#1F2A37}
+p{font-weight:500;line-height:1.35;color:#5C6B7A}
+#ph{position:absolute;background:#0B0F14;box-shadow:0 60px 120px rgba(40,70,110,.28),0 0 0 4px #2A3138 inset}
+#in{overflow:hidden;position:relative;background:#fff}
+iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0}
+#di{position:absolute;left:50%;z-index:5;background:#000}
+</style></head><body>
+<div id="bg"></div><h1 id="h"></h1><p id="p"></p>
+<div id="ph"><div id="in"><div id="di"></div><iframe id="f"></iframe></div></div>
+<script>
+const P="S.onboarded=true;S.name='Alex';S.firstMonday='2026-12-01';save();setDay(14);";
+const POP="document.querySelectorAll('.layer').forEach(l=>popLayer(l));";
+const S=[
+ {bg:['#DCE9F7','#F6EAE4'],h:'One small step,<br>every day',p:'A calm daily check-in for your recovery.',js:POP+"go('home')"},
+ {bg:['#F6E6DC','#DCE9F7'],h:'Guided steps,<br>just 3 minutes',p:'Short activities that build confidence.',js:POP+"focusPage(focusKey(S.history[S.history.length-1]))"},
+ {bg:['#E3EEE6','#DCE9F7'],h:'See your<br>progress grow',p:'Spot trends and celebrate your wins.',js:POP+"go('progress')"},
+ {bg:['#F8EBD2','#F6E6DC'],h:'Earn rewards<br>for showing up',p:'Small rewards for every healthy habit.',js:POP+"go('wallet')"},
+ {bg:['#E4E0F4','#DCE9F7'],h:'You are<br>never alone',p:'Community and support, one tap away.',js:POP+"go('community')"},
+ {bg:['#F8EBD2','#E3EEE6'],h:'Celebrate your<br>weekly wins',p:'See what you earned, week by week.',js:"/*recap*/"},
+ {bg:['#DCE9F7','#F6EAE4'],h:'A daily check-in<br>that feels easy',p:'One question at a time, no right answers.',js:"/*q1*/"},
+ {bg:['#F6E6DC','#E4E0F4'],h:'Tell us how<br>you really feel',p:'Simple sliders for pain, mood and cravings.',js:"/*q2*/"},
+ {bg:['#E3EEE6','#F6EAE4'],h:'Your profile,<br>your pace',p:'Manage your details, reminders and privacy.',js:POP+"go('me')"},
+ {bg:['#E4E0F4','#F6E6DC'],h:'Help is always<br>one tap away',p:'Reach support quickly, any time of day.',js:"/*help*/"}
+];
+const q=new URLSearchParams(location.search),n=+(q.get('s')||0),t=q.get('d')==='t',c=S[n];
+const G=t?{W:2064,H:2752,hs:120,hp:480,ps:40,pt:640,fw:768,fh:1024,sc:1.86,pad:26,r:110,ir:80,dis:0}:{W:1290,H:2796,hs:118,hp:560,ps:52,pt:770,fw:393,fh:872,sc:2.1628,pad:26,r:135,ir:112,dis:1};
+document.documentElement.style.cssText=`width:${G.W}px;height:${G.H}px`;document.body.style.cssText=`width:${G.W}px;height:${G.H}px`;
+const iw=Math.round(G.fw*G.sc),ih=Math.round((t?1024:G.fh-(872-852))*G.sc);
+const phw=iw+G.pad*2;
+ph.style.cssText=`left:${(G.W-phw)/2}px;top:${G.pt}px;width:${phw}px;height:${(t?1024:852)*G.sc+G.pad*2+(t?0:0)}px;border-radius:${G.r}px;padding:${G.pad}px`;
+const innerH=(t?1024:872)*G.sc; if(!t){ph.style.height=(innerH+G.pad*2-0)+'px'}
+in_=document.getElementById('in');in_.style.cssText=`width:${iw}px;height:${innerH}px;border-radius:${G.ir}px`;
+f.style.cssText=`width:${G.fw}px;height:${t?1024:872}px;transform:scale(${G.sc})`;
+if(G.dis){di.style.cssText=`top:26px;width:260px;height:76px;margin-left:-130px;border-radius:38px`}else{di.style.display='none'}
+h.style.cssText=`top:${G.hs}px;font-size:${t?132:G.hs}px;padding:0 ${t?200:110}px`;
+p.style.cssText=`top:${G.hp}px;font-size:${t?64:52}px;padding:0 ${t?300:190}px`;
+bg.style.background=`linear-gradient(160deg,${c.bg[0]},${c.bg[1]})`;h.innerHTML=c.h;p.textContent=c.p;
+try{localStorage.setItem('rudra_device',t?'tablet':'mobile')}catch(e){}
+f.src="../index.html?nowait&nogate";
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+f.onload=async()=>{try{
+ const w=f.contentWindow;const inject=()=>{if(!t)return;if(t){const st=w.document.createElement('style');st.textContent='.layer{transform:none!important;opacity:1!important;animation:none!important;transition:none!important}.phone{animation:none!important;transition:none!important}#devsw{display:none!important}html::before,html::after,.phone::before,.phone::after,body::before,body::after{display:none!important}html body{padding:0!important;margin:0!important;display:block!important;overflow:hidden}html[data-device] body .phone,html[data-device=tablet] body div.phone{position:absolute!important;left:0!important;top:0!important;margin:0!important;border-width:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;zoom:1!important}';w.document.head.appendChild(st);const ph=w.document.querySelector('.phone');[['border-width','0'],['border-radius','0'],['box-shadow','none'],['transform','none'],['zoom','1'],['position','absolute'],['left','0'],['top','0'],['margin','0']].forEach(([k,v])=>ph.style.setProperty(k,v,'important'));w.document.body.style.setProperty('padding','0','important');}};for(let i=0;i<200;i++){try{if(w.eval("typeof S!=='undefined'&&typeof go==='function'&&document.readyState==='complete'"))break}catch(e){}await sleep(500)}await sleep(800);{const a=w.document.createElement('style');a.textContent='*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}';w.document.head.appendChild(a)}
+ w.document.documentElement.style.setProperty('--sat',t?'34px':'50px');
+ setInterval(inject,300);w.eval(P);await sleep(2500);inject();await sleep(500);
+ if(c.js==='/*recap*/'||c.js==='/*q1*/'||c.js==='/*q2*/'){
+   w.eval(POP+"go('home')");await sleep(1200);w.eval("startCheckin()");await sleep(2500);
+   if(c.js!=='/*recap*/'){const b=w.document.querySelector('[data-act=rc-go]'); if(b){b.click();await sleep(2000)}
+    if(c.js==='/*q2*/'){const idx=w.eval("SCREENS.findIndex(s=>/Worst pain/i.test(screenTitle(s)))");w.eval("CI.i="+idx+";renderCI()");await sleep(1500)}}
+ }
+ else if(c.js==='/*help*/'){w.eval(POP+"go('home')");await sleep(1200);(w.document.querySelector('.nav-help')||w.document.querySelector('[data-act=help]')).click()}
+ else{w.eval(c.js);await sleep(1500);w.eval(c.js)}
+ inject();await sleep(2500);document.title='ready'}catch(e){document.title='err '+e}};
+</script></body></html>

@@ -821,9 +821,9 @@ const LC_Q = [
   { key: 'place', type: 'single', icons: ['home', 'building', 'users', 'store', 'hotel', 'helpc'], q: 'Which of the following best describes this place?', options: [
     { t: 'My home' }, { t: 'A shelter, group home, or other temporary residence' }, { t: 'Someone else’s home' },
     { t: 'A restaurant, business, public place, or other non-residential place' }, { t: 'A hotel or vacation rental', end: true }, { t: 'I do not recognize this location or was just passing by', end: true }] },
-  { key: 'activities', type: 'multi', icons: ['briefcase', 'book', 'sparkle', 'heart', 'dumbbell', 'home', 'users', 'moon', 'utensils', 'cup', 'beer', 'bag', 'drop', 'pill', 'users', 'bulb', 'pulse', 'x'], q: 'Which of the following best describes what you typically do here?', hint: 'Check all that apply.', options: [
-    'Work', 'Take classes', 'Religious or spiritual activities', 'Volunteer or community service', 'Exercise or play sports', 'Visit family or friend(s) at their home', 'Socialize', 'Relax', 'Eat a meal',
-    'Drink a non-alcoholic beverage (e.g., coffee, tea, smoothie)', 'Drink alcohol', 'Shop for food, products (e.g., clothes, cars, appliances) or services (e.g., haircut)', 'Buy alcohol (for later use; e.g., liquor store)',
+  { key: 'activities', type: 'multi', icons: ['briefcase', 'book', 'sparkle', 'heart', 'dumbbell', 'home', 'users', 'moon', 'utensils', 'beer', 'pill', 'users', 'bulb', 'pulse', 'x'], q: 'Which of the following best describes what you typically do here?', hint: 'Check all that apply.', options: [
+    'Work', 'Take classes', 'Religious or spiritual activities', 'Volunteer or community service', 'Exercise or play sports', 'Visit family or friend(s) at their home', 'Socialize', 'Relax', 'Eat at restaurant/cafe',
+    'Drink alcohol',
     'Get treatment to manage my recovery (e.g. counseling, talk therapy, medications)', 'Attend an NA/AA or other peer-led group to manage my recovery', 'Get general (beyond recovery) mental health care', 'Get physical health care', 'None of the above'] },
   { key: 'pleasant', type: 'slider', q: 'Visits to this location are', labels: ['Usually unpleasant', 'Sometimes unpleasant', 'Neutral', 'Sometimes pleasant', 'Usually pleasant'] },
   { key: 'support', type: 'slider', q: 'Visits to this location provide', labels: ['Strong risk', 'Some risk', 'Neutral', 'Some support', 'Strong support'] }
