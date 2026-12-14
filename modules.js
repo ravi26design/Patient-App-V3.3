@@ -384,21 +384,69 @@ function pkList() {
   return S.appts;
 }
 const pkAt = a => { const [, h, m, ap] = a.time.match(/(\d+):(\d+) (AM|PM)/), d = pkDate(a.date); d.setHours(+h % 12 + (ap === 'PM' ? 12 : 0), +m); return d; };
+/* a request is pending until the peer accepts or declines; sessions run one hour */
+const pkState = a => a.status || 'accepted';
+const pkRange = t => { const [, h, m, ap] = t.match(/(\d+):(\d+) (AM|PM)/), end = +h % 12 + (ap === 'PM' ? 12 : 0) + 1, ap2 = end >= 12 ? 'PM' : 'AM'; return `${h}:${m}${ap === ap2 ? '' : ' ' + ap} – ${end % 12 || 12}:${m} ${ap2}`; };
+/* why a time can't be picked: the patient already holds it, or this peer declined it */
+function pkHold(b, t) {
+  const same = pkList().filter(a => a.date === b.date && a.time === t);
+  const mine = same.find(a => a.id !== b.id && pkState(a) !== 'declined');
+  if (mine) return pkState(mine) === 'accepted' ? 'Booked' : 'Requested';
+  return same.some(a => a.coach === b.coach && pkState(a) === 'declined') ? 'Unavailable' : '';
+}
+const PK_BELL = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9"/><path d="M10 20a2.3 2.3 0 0 0 4 0"/></svg>';
+const pkBell = () => { const n = (S.notes || []).filter(x => !x.read).length; return `<button class="pk-bell" data-act="pk-notes" aria-label="Notifications${n ? `, ${n} new` : ''}">${PK_BELL}${n ? `<em>${n}</em>` : ''}</button>`; };
+let pkBannerT;
+function pkBanner(note) {
+  $('#phone .pk-banner')?.remove();
+  const el = document.createElement('button'); el.className = 'pk-banner ' + note.kind; el.setAttribute('role', 'status');
+  el.innerHTML = `<span>${ic(note.kind === 'accepted' ? 'check' : 'x', 18, 3)}</span><div><b>${note.title}</b><small>${note.body}</small></div>`;
+  el.addEventListener('click', () => { el.remove(); note.read = true; save(); PK_TAB = 'up'; go('me'); ACT['pk-appts'](); });
+  $('#phone').appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
+  clearTimeout(pkBannerT); pkBannerT = setTimeout(() => { el.classList.remove('in'); setTimeout(() => el.remove(), 320); }, 6000);
+}
+/* the peer's reply. In this preview it is triggered from the pending card. */
+function pkRespond(id, ok) {
+  const a = pkList().find(x => x.id === id); if (!a || pkState(a) !== 'pending') return;
+  a.status = ok ? 'accepted' : 'declined';
+  const c = pkCoach(a.coach), first = c.n.split(' ')[0], when = `${pkDate(a.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}, ${pkRange(a.time)} PT`;
+  const note = { kind: a.status, read: false, title: ok ? `${first} accepted your request` : `${first} can’t make that time`, body: ok ? `${when} is now blocked for you and ${first}.` : `${when} was not booked. Pick another time.` };
+  S.notes = [note, ...(S.notes || [])].slice(0, 20); save(); renderMe(); pkBanner(note);
+}
+function pkNotes() {
+  const list = S.notes || [];
+  const l = pushLayer(`<div class="sheet pk-done pk-inbox" role="dialog" aria-label="Notifications"><span class="grab"></span><h2>Notifications</h2>
+    <div class="pk-feed">${list.map(n => `<button class="${n.kind}${n.read ? '' : ' new'}" data-k="note"><span>${ic(n.kind === 'accepted' ? 'check' : 'x', 18, 3)}</span><div><b>${n.title}</b><small>${n.body}</small></div></button>`).join('') || '<p>No notifications yet.</p>'}</div>
+    <button class="pk-ok" data-act="close-layer">Close</button></div>`, 'sheet-wrap');
+  list.forEach(n => n.read = true); save(); renderMe();
+  l.addEventListener('click', e => {
+    if (e.target.closest('[data-k="note"]')) { popLayer(l); PK_TAB = 'up'; ACT['pk-appts'](); }
+    else if (e.target === l) popLayer(l);
+  });
+}
 const pkUpcoming = () => pkList().filter(a => pkAt(a) > new Date()).sort((x, y) => pkAt(x) - pkAt(y));
 /* sample history for the preview, plus any booking whose time has gone by */
 function pkPast() {
   const ago = n => { const d = new Date(); d.setDate(d.getDate() - n); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() - 1); return pkKey(d); };
   const sample = [{ id: 's1', coach: 'daniel', date: ago(7), time: '10:30 AM', type: 'video' }, { id: 's2', coach: 'priya', date: ago(18), time: '2:30 PM', type: 'phone' }];
-  return [...pkList().filter(a => pkAt(a) <= new Date()), ...sample].sort((x, y) => pkAt(y) - pkAt(x));
+  return [...pkList().filter(a => pkAt(a) <= new Date() && pkState(a) === 'accepted'), ...sample].sort((x, y) => pkAt(y) - pkAt(x));
 }
 function pkItem(a, past) {
-  const c = pkCoach(a.coach), d = pkDate(a.date), type = (PK_TYPES.find(t => t[0] === a.type) || PK_TYPES[0])[1];
-  return `<div class="pk-card${past ? ' past' : ''}"><div class="pk-row"><span class="pk-tear"><small>${d.toLocaleDateString('en-US', { month: 'short' })}</small><b>${d.getDate()}</b></span><div><b>${c.n}</b><small>${d.toLocaleDateString('en-US', { weekday: 'long' })} · ${a.time} PT</small><small>${type} session</small></div>${past ? '<em class="pk-done-tag">Completed</em>' : ''}</div>
-    ${past ? '' : `<div class="pk-btns"><button data-act="pk-open" data-id="${a.id}">Reschedule</button><button class="del" data-act="pk-cancel" data-id="${a.id}">Cancel</button></div>`}</div>`;
+  const c = pkCoach(a.coach), d = pkDate(a.date), type = (PK_TYPES.find(t => t[0] === a.type) || PK_TYPES[0])[1], st = pkState(a), first = c.n.split(' ')[0];
+  const tag = past ? ['done', 'Completed'] : { pending: ['wait', 'Pending'], accepted: ['done', 'Confirmed'], declined: ['no', 'Declined'] }[st];
+  const btns = st === 'declined'
+    ? `<button data-act="pk-open" data-id="${a.id}">Pick another time</button><button class="del" data-act="pk-remove" data-id="${a.id}">Remove</button>`
+    : `<button data-act="pk-open" data-id="${a.id}">Reschedule</button><button class="del" data-act="pk-cancel" data-id="${a.id}">Cancel</button>`;
+  const icon = { pending: 'clock', accepted: 'check', declined: 'x' }[st];
+  return `<div class="pk-card pk-appt${past ? ' past' : ''} is-${st}">
+    <div class="pk-who">${pkAv(c)}<div><b>${c.n}</b><small>${type} · 1 hour</small></div><em class="pk-tag ${tag[0]}">${ic(past ? 'check' : icon, 12, 3)}${tag[1]}</em></div>
+    <div class="pk-when"><div><span>${ic('calendar', 16, 2)}</span><p><small>Date</small><b>${d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</b></p></div><div><span>${ic('clock', 16, 2)}</span><p><small>Time · PT</small><b>${pkRange(a.time)}</b></p></div></div>
+    ${!past && st === 'declined' ? `<p class="pk-why">${first} can’t make this time.</p>` : ''}${past ? '' : `<div class="pk-btns">${btns}</div>`}
+    ${!past && st === 'pending' ? `<div class="pk-demo"><span>Preview only · reply as ${first}</span><button data-act="pk-reply" data-id="${a.id}" data-ok="1">Accept</button><button data-act="pk-reply" data-id="${a.id}" data-ok="">Decline</button></div>` : ''}</div>`;
 }
 function pkCard() {
   const up = pkUpcoming();
-  const all = `<button class="pk-all" data-act="pk-appts"><span>My appointments</span>${up.length ? `<em>${up.length}</em>` : ''}${ic('chev', 16, 2.2)}</button>`;
+  const all = `<button class="pk-all" data-act="pk-appts"><span>My appointments</span>${up.some(a => pkState(a) !== 'declined') ? `<em>${up.filter(a => pkState(a) !== 'declined').length}</em>` : ''}${ic('chev', 16, 2.2)}</button>`;
   if (!up.length) return `<div class="pk-card"><div class="pk-row">${pkAv(PK_COACHES[0])}<div><b>Talk with a peer coach</b><small>Someone who’s been there, one-on-one</small></div></div>
     <button class="pk-main" data-act="pk-open">${ic('calendar', 18, 2)}Schedule an appointment</button></div>${all}`;
   return pkItem(up[0]) + all + `<button class="pk-main pk-more" data-act="pk-open">${ic('plus', 18, 2.4)}Book another appointment</button>`;
@@ -419,6 +467,7 @@ function pkScreen(top) {
     const d = new Date(y, m, n), k = pkKey(d), off = k < today || d.getDay() === 0 || d.getDay() === 6 || PK_TIMES.every(t => pkPassed(k, t));
     cells += `<button class="${b.date === k ? 'on' : ''}${k === today ? ' now' : ''}" data-act="pk-day" data-k="${k}"${off ? ' disabled' : ''} aria-label="${d.toDateString()}" aria-pressed="${b.date === k}">${n}</button>`;
   }
+  if (b.time && b.date && (pkPassed(b.date, b.time) || pkHold(b, b.time))) b.time = '';
   const peer = PK_COACHES.find(c => c.id === b.coach), ready = peer && b.date && b.time;
   const steps = k => `<div class="pk-head"><div class="step-head"><button class="back-c" data-act="me-back" aria-label="Back">${ic('back', 20)}</button><div class="step-bar" role="progressbar" aria-label="Step ${k} of 2" aria-valuenow="${k}" aria-valuemin="1" aria-valuemax="2"><i style="width:${k * 50}%"></i></div><span class="step-n"><b>${k}</b>/2</span></div></div>`;
   if (b.step !== 2 || !peer) {
@@ -445,19 +494,19 @@ function pkScreen(top) {
     <h3 class="hl-h">Pick a day</h3>
     <div class="pk-cal"><div class="pk-mon"><button data-act="pk-month" data-k="-1" aria-label="Previous month"${canPrev ? '' : ' disabled'}>${ic('back', 16, 2.4)}</button><b>${b.month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</b><button class="next" data-act="pk-month" data-k="1" aria-label="Next month"${canNext ? '' : ' disabled'}>${ic('back', 16, 2.4)}</button></div>
       <div class="pk-grid">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(x => `<em>${x}</em>`).join('')}${cells}</div></div>
-    <h3 class="hl-h">Pick a time <small>PT</small></h3>
-    <div class="pk-times">${PK_TIMES.map(t => `<button class="${b.time === t ? 'on' : ''}" aria-pressed="${b.time === t}" data-act="pk-set" data-f="time" data-k="${t}"${pkPassed(b.date, t) || pkList().some(a => a.id !== b.id && a.date === b.date && a.time === t) ? ' disabled' : ''}>${t}</button>`).join('')}</div>
+    <h3 class="hl-h">Pick a time <small>PT · 1 hour</small></h3>
+    <div class="pk-times">${PK_TIMES.map(t => `<button class="${b.time === t ? 'on' : ''}" aria-pressed="${b.time === t}" data-act="pk-set" data-f="time" data-k="${t}"${pkPassed(b.date, t) || pkHold(b, t) ? ' disabled' : ''}>${t}${pkHold(b, t) ? `<small>${pkHold(b, t)}</small>` : ''}</button>`).join('')}</div>
     <h3 class="hl-h">How to meet</h3>
     <div class="pk-meet">${PK_TYPES.map(([k, l]) => `<button class="${b.type === k ? 'on' : ''}" aria-pressed="${b.type === k}" data-act="pk-set" data-f="type" data-k="${k}"><span>${k === 'video' ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg>' : ic(k === 'phone' ? 'phone' : 'pin', 22, 1.9)}</span><b>${l}</b><em aria-hidden="true">${ic('check', 11, 3.4)}</em></button>`).join('')}</div>
-    <button class="pk-main pk-confirm" data-act="pk-confirm"${ready ? '' : ' disabled'}>${ready ? `Book ${pkDate(b.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${b.time}` : b.date ? 'Choose a time' : 'Choose a day and time'}</button>`;
+    <button class="pk-main pk-confirm" data-act="pk-confirm"${ready ? '' : ' disabled'}>${ready ? `Request ${pkDate(b.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${b.time}` : b.date ? 'Choose a time' : 'Choose a day and time'}</button>`;
 }
 function pkDone(a) {
   const c = pkCoach(a.coach), type = (PK_TYPES.find(t => t[0] === a.type) || PK_TYPES[0])[1];
   const row = (i, k, v) => `<div><span>${ic(i, 18, 1.9)}</span><small>${k}</small><b>${v}</b></div>`;
-  const l = pushLayer(`<div class="sheet pk-done" role="dialog" aria-label="Appointment confirmed"><span class="grab"></span>
+  const l = pushLayer(`<div class="sheet pk-done" role="dialog" aria-label="Request sent"><span class="grab"></span>
     <span class="pk-tick">${ic('check', 34, 3)}</span>
-    <h2>You’re booked!</h2><p>Your session with ${c.n} is confirmed.</p>
-    <div class="pk-sum">${row('calendar', 'Date', pkDate(a.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }))}${row('clock', 'Time', a.time + ' PT')}${row(a.type === 'person' ? 'pin' : a.type === 'phone' ? 'phone' : 'chat', 'Meeting', type)}</div>
+    <h2>Request sent!</h2><p>We’ll notify you when ${c.n} accepts or declines.</p>
+    <div class="pk-sum">${row('calendar', 'Date', pkDate(a.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }))}${row('clock', 'Time', pkRange(a.time) + ' PT')}${row(a.type === 'person' ? 'pin' : a.type === 'phone' ? 'phone' : 'chat', 'Meeting', type)}</div>
     <button class="pk-ok" data-act="close-layer">Done</button>
     <button class="pk-edit-b" data-k="edit">Change booking</button><button class="pk-edit-b" data-k="list">View my appointments</button></div>`, 'sheet-wrap');
   l.addEventListener('click', e => {
@@ -483,7 +532,7 @@ function pkAskCancel(id) {
 function pkRedraw() { const v = $('#v-me'), y = v.scrollTop; renderMe(); v.scrollTop = y; }
 function renderMe() {
   const lab = (title, extra = '') => `<div class="pf-lab"><span>${title}</span>${extra}</div>`;
-  const top = (title, attrs) => `<div class="pf-top"><button ${attrs} aria-label="Back">${ic('back', 22)}</button><h2>${title}</h2><span></span></div>`;
+  const top = (title, attrs) => `<div class="pf-top"><button ${attrs} aria-label="Back">${ic('back', 22)}</button><h2>${title}</h2>${title === 'My Profile' ? pkBell() : '<span></span>'}</div>`;
   if (PF_BOOK) { pkScreen(top); return; }
   if (PF_APPTS) { pkApptScreen(top); return; }
   if (PF_HELP) {
@@ -871,7 +920,7 @@ Object.assign(ACT, {
   'pk-open': el => {
     const a = pkList().find(x => x.id === (el && el.dataset.id)) || null, d = a ? pkDate(a.date) : pkFirstDay();
     PK_ASK = '';
-    PF_BOOK = { id: a ? a.id : '', step: a ? 2 : 1, coach: a ? a.coach : '', date: a ? a.date : pkKey(d), time: a ? a.time : '', type: a ? a.type : 'video', month: new Date(d.getFullYear(), d.getMonth(), 1) };
+    PF_BOOK = { id: a ? a.id : '', step: a ? 2 : 1, coach: a ? a.coach : '', date: a ? a.date : pkKey(d), time: a && pkState(a) !== 'declined' ? a.time : '', type: a ? a.type : 'video', month: new Date(d.getFullYear(), d.getMonth(), 1) };
     renderMe(); $('#v-me').scrollTop = 0;
   },
   'pk-peer': el => { PF_BOOK.coach = el.dataset.k; PF_BOOK.step = 2; renderMe(); $('#v-me').scrollTop = 0; },
@@ -881,10 +930,13 @@ Object.assign(ACT, {
   'pk-month': el => { PF_BOOK.month = new Date(PF_BOOK.month.getFullYear(), PF_BOOK.month.getMonth() + +el.dataset.k, 1); pkRedraw(); },
   'pk-confirm': () => {
     const { id, coach, date, time, type } = PF_BOOK; if (!date || !time) return;
-    const a = { id: id || 'a' + Date.now(), coach, date, time, type };
+    const a = { id: id || 'a' + Date.now(), coach, date, time, type, status: 'pending' };
     S.appts = [...pkList().filter(x => x.id !== a.id), a]; save(); PF_BOOK = null; PK_TAB = 'up'; renderMe(); $('#v-me').scrollTop = 0; pkDone(a);
   },
   'pk-cancel': el => pkAskCancel(el.dataset.id),
+  'pk-remove': el => { S.appts = pkList().filter(x => x.id !== el.dataset.id); save(); pkRedraw(); },
+  'pk-reply': el => pkRespond(el.dataset.id, !!el.dataset.ok),
+  'pk-notes': () => pkNotes(),
   'me-help': () => { PF_HELP = true; renderMe(); $('#v-me').scrollTop = 0; },
   'me-privacy': () => { PF_PRIVACY = true; renderMe(); $('#v-me').scrollTop = 0; },
   'pv-toggle': el => { const v = $('#v-me'), y = v.scrollTop, k = el.dataset.k; S.privacy = Object.assign({ people: true, name: true, improve: false }, S.privacy); S.privacy[k] = !S.privacy[k]; save(); renderMe(); v.scrollTop = y; },
