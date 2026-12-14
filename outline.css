@@ -996,3 +996,7 @@ html body #phone .pg-card2 .pg-grid .pg-item.on::after{right:12px!important;bord
 /* What Helps Me: no white card behind the tiles */
 #phone .pf-card:has(>.pf-help){background:transparent!important;box-shadow:none!important;border-color:transparent!important;padding:0!important}
 html:not([data-x]) body #phone #v-me .pf-card:has(>.pf-help),html:not([data-x]) body #phone .view .pf-card:has(>.pf-help){background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;padding:0!important}
+
+/* My Profile: My People | Care Team tabs */
+html body #phone #v-me .pf-seg{margin:26px 0 12px!important}
+html body #phone #v-me .pf-addrow{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:14px 0 10px;border:0;background:none;color:#4F7FB0;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}

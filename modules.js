@@ -357,7 +357,7 @@ function careChat(el) {
   });
   setTimeout(() => { const m = $('#cch-msg', l); m && m.focus({ preventScroll: true }); }, 350);
 }
-let PF_SETTINGS = false;
+let PF_SETTINGS = false, PF_TAB = 'people';
 function renderMe() {
   const lab = (title, extra = '') => `<div class="pf-lab"><span>${title}</span>${extra}</div>`;
   const top = (title, attrs) => `<div class="pf-top"><button ${attrs} aria-label="Back">${ic('back', 22)}</button><h2>${title}</h2><span></span></div>`;
@@ -383,9 +383,8 @@ function renderMe() {
     ${lab('Medication')}<div class="pf-card">${meds.map(m => `<div class="pf-row"><span class="pf-ic blue">${ic('pill', 20, 1.8)}</span><div><b>${esc(m)}</b><small>Daily · Sublingual · Prescribed by Dr. Rivera</small></div></div>`).join('')}</div>
     ${lab('What Helps Me', `<button class="pf-edit" data-act="pf-helps-edit" aria-label="Edit what helps me">${ic('pencil', 16, 1.8)}</button>`)}<div class="pf-card">
       <div class="pf-help">${helps.map(([i, c, t]) => `<div class="hp-${c}"><span>${ic(i, 24, 1.7)}</span><b>${t}</b></div>`).join('')}</div></div>
-    ${lab('My Support', `<button class="pf-add" data-act="pf-add">${ic('plus', 14, 2.4)}Add</button>`)}<div class="pf-card">
-      ${care.map(([t, i, n, r, c]) => `<div class="pf-row">${av(c, i === 'Sp' ? 'MR' : i)}<div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><button class="call" data-act="care-call" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Call ${n}">${ic('phone', 16, 2)}</button><button class="txt" data-act="care-chat" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Chat with ${n}">${ic('sms', 16, 2)}</button></span></div>`).join('')}
-      ${[...PF_PEOPLE, ...(S.people || []).map(x => [x.c, x.i, x.n, x.r, x.p])].map(([c, i, n, r, p]) => { const d = String(p || '').replace(/[^\d+]/g, ''); if (!d) return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${esc(n)}</b><small>${esc(r)}</small></div></div>`; return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><a class="call" href="tel:${d}" aria-label="Call ${n}">${ic('phone', 16, 2)}</a><a class="txt" href="sms:${d}" aria-label="Text ${n}">${ic('sms', 16, 2)}</a></span></div>`; }).join('')}</div>
+    <div class="st-lang pf-seg" role="tablist">${[['people', 'My People'], ['care', 'Care Team']].map(([k, l]) => `<button role="tab" aria-selected="${PF_TAB === k}" class="${PF_TAB === k ? 'on' : ''}" data-act="pf-tab" data-k="${k}">${l}</button>`).join('')}</div>
+    <div class="pf-card">${PF_TAB === 'care' ? care.map(([t, i, n, r, c]) => `<div class="pf-row">${av(c, i === 'Sp' ? 'MR' : i)}<div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><button class="call" data-act="care-call" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Call ${n}">${ic('phone', 16, 2)}</button><button class="txt" data-act="care-chat" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Chat with ${n}">${ic('sms', 16, 2)}</button></span></div>`).join('') : [...PF_PEOPLE, ...(S.people || []).map(x => [x.c, x.i, x.n, x.r, x.p])].map(([c, i, n, r, p]) => { const d = String(p || '').replace(/[^\d+]/g, ''); if (!d) return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${esc(n)}</b><small>${esc(r)}</small></div></div>`; return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><a class="call" href="tel:${d}" aria-label="Call ${n}">${ic('phone', 16, 2)}</a><a class="txt" href="sms:${d}" aria-label="Text ${n}">${ic('sms', 16, 2)}</a></span></div>`; }).join('') + `<button class="pf-addrow" data-act="pf-add">${ic('plus', 16, 2.4)}Add a person</button>`}</div>
     <div class="pf-card pf-list">${menu.map(([t, i, l, a, d]) => `<button class="pf-mrow t-${t}" data-act="${a}" data-t="${d}"><span class="pf-mic">${ic(i, 20, 1.8)}</span><b>${l}</b>${ic('chev', 16, 2.2)}</button>`).join('')}
       <button class="pf-mrow t-r" data-act="me-logout"><span class="pf-mic">${ic('out', 20, 1.8)}</span><b>Log out</b></button></div>`;
 }
@@ -395,7 +394,7 @@ function renderMe() {
 function openAddPerson() {
   const feats = [['home', 'home', 'Home Overview'], ['progress', 'bars', 'Progress'], ['rewards', 'coin', 'Rewards']];
   const l = pushLayer(`<div class="sheet ap-sheet"><span class="grab"></span>
-    <div class="ap-head"><span class="ap-ic">${ic('users', 24, 1.7)}</span><div><h2>Add to My Support</h2><p>They’ll appear in My Support.</p></div><button class="cmp-x" data-act="close-layer" aria-label="Close">${ic('x', 18, 2)}</button></div>
+    <div class="ap-head"><span class="ap-ic">${ic('users', 24, 1.7)}</span><div><h2>Add to My People</h2><p>They’ll appear in My People.</p></div><button class="cmp-x" data-act="close-layer" aria-label="Close">${ic('x', 18, 2)}</button></div>
     <div class="ap-body">
       <label class="ap-l" for="ap-name">Full name</label><input class="ap-in" id="ap-name" placeholder="e.g. Jordan Lee" autocomplete="off">
       <span class="ap-l">Relationship</span><div class="ap-seg" id="ap-rel"><button class="on" data-r="Friend">${ic('user', 18, 1.8)}Friend</button><button data-r="Family">${ic('users', 18, 1.8)}Family</button></div>
@@ -698,6 +697,7 @@ Object.assign(ACT, {
   'fp-why': el => { const p = el.nextElementSibling; p.hidden = !p.hidden; el.classList.toggle('open', !p.hidden); },
   'fp-speak': el => { const f = FOCUS[el.dataset.k]; if (!window.speechSynthesis) return toast('Read-aloud isn’t supported on this device'); if (speechSynthesis.speaking) return speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(f.page + '. ' + f.why + '. ' + f.steps.map(x => x[0] + '. ' + x[1]).join(' ')); u.rate = .95; speechSynthesis.speak(u); },
   'pf-add': () => openAddPerson(),
+  'pf-tab': el => { const v = $('#v-me'), y = v.scrollTop; PF_TAB = el.dataset.k; renderMe(); v.scrollTop = y; },
   'me-settings': () => { PF_SETTINGS = true; renderMe(); $('#v-me').scrollTop = 0; },
   'me-back': () => { PF_SETTINGS = false; renderMe(); $('#v-me').scrollTop = 0; },
   'ap-sw': el => { const on = !el.classList.contains('on'); el.classList.toggle('on', on); el.setAttribute('aria-checked', on); },
@@ -705,7 +705,7 @@ Object.assign(ACT, {
     const l = layerOf(el), n = $('#ap-name').value.trim(), rel = ($('#ap-rel .on') || {}).dataset.r || 'Friend', ph = $('#ap-phone').value.trim(), em = $('#ap-email').value.trim();
     const access = $$('.ap-feat .st-sw.on', l).map(b => b.dataset.k), cols = ['#4A90D9', '#6E9E80', '#C97B6F', '#8A6FB0', '#D8AD63', '#5E8560'];
     S.people = [...(S.people || []), { n, r: rel, p: ph, e: em, access, i: n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(), c: cols[(S.people || []).length % cols.length] }]; save();
-    popLayer(l); renderMe(); toast(n + ' added to My Support');
+    popLayer(l); renderMe(); toast(n + ' added to My People');
   },
   'pf-helps-edit': () => helpsEdit(),
   'care-call': el => careCall(el),
