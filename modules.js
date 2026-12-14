@@ -357,10 +357,43 @@ function careChat(el) {
   });
   setTimeout(() => { const m = $('#cch-msg', l); m && m.focus({ preventScroll: true }); }, 350);
 }
-let PF_SETTINGS = false, PF_TAB = 'people';
+let PF_SETTINGS = false, PF_PRIVACY = false, PF_HELP = false, PF_TAB = 'people';
 function renderMe() {
   const lab = (title, extra = '') => `<div class="pf-lab"><span>${title}</span>${extra}</div>`;
   const top = (title, attrs) => `<div class="pf-top"><button ${attrs} aria-label="Back">${ic('back', 22)}</button><h2>${title}</h2><span></span></div>`;
+  if (PF_HELP) {
+    const faq = [
+      ['How do I earn rewards?', 'Finish your daily reflection and your activity. The amount for each is shown at the top of Home.'],
+      ['Can I change my reminder time?', 'Yes. Open My Profile, then Settings, and pick a new reminder time.'],
+      ['How do I add someone I trust?', 'Open My Profile, choose My People, then tap “Add a person”.'],
+      ['Who can see my reflections?', 'Your care team. Open Privacy &amp; Data Sharing to see who can see what.'],
+      ['What if I miss a day?', 'That’s okay. Open the app and pick up from today.']];
+    $('#v-me').innerHTML = `${top('Help', 'data-act="me-back"')}
+    <div class="pf-card hl-crisis"><b>In crisis or need to talk now?</b><p>Call or text 988, the Suicide &amp; Crisis Lifeline. In an emergency, call 911.</p>
+      <div><a class="hl-btn" href="tel:988">${ic('phone', 16, 2)}Call 988</a><a class="hl-btn alt" href="sms:988">${ic('sms', 16, 2)}Text 988</a></div></div>
+    ${lab('Common questions')}<div class="pf-card">${faq.map(([q, a]) => `<details class="hl-q"><summary>${q}${ic('chev', 16, 2.2)}</summary><p>${a}</p></details>`).join('')}</div>
+    ${lab('Contact')}<div class="pf-card pf-list"><button class="pf-mrow t-b" data-act="care-chat" data-n="Dr. Chen" data-i="Th" data-r="Therapist · CBT" data-t="purple"><span class="pf-mic">${ic('sms', 20, 1.8)}</span><b>Message my care team</b>${ic('chev', 16, 2.2)}</button></div>`;
+    return;
+  }
+  if (PF_PRIVACY) {
+    const pv = Object.assign({ people: true, name: true, improve: false }, S.privacy);
+    const row = (t, i, b, sm) => `<div class="pf-row"><span class="pf-ic ${t}">${ic(i, 20, 1.8)}</span><div><b>${b}</b><small>${sm}</small></div></div>`;
+    const sw = (k, b, sm) => `<div class="st-row"><div><b>${b}</b><small>${sm}</small></div><button class="st-sw${pv[k] ? ' on' : ''}" role="switch" aria-checked="${pv[k]}" aria-label="${b}" data-act="pv-toggle" data-k="${k}"><i></i></button></div>`;
+    const go = (act, i, b) => `<button class="pf-mrow t-${act === 'pv-delete' ? 'r' : 'b'}" data-act="${act}"><span class="pf-mic">${ic(i, 20, 1.8)}</span><b>${b}</b>${ic('chev', 16, 2.2)}</button>`;
+    $('#v-me').innerHTML = `${top('Privacy & Data', 'data-act="me-back"')}
+    <div class="pf-card pv-intro"><span class="pf-ic blue">${ic('shield', 22, 1.8)}</span><div><b>Your information is protected</b><p>Your treatment records are protected under 42 CFR Part 2 and HIPAA. You control what is shared.</p></div></div>
+    ${lab('Who can see my information')}<div class="pf-card">
+      ${row('sage', 'user', 'Care team', 'Reflections, activities and medication, to support your treatment')}
+      ${row('amber', 'users', 'My People', 'Only what you allow when you add them')}
+      ${row('blue', 'chat', 'Community', 'Your first name and the posts you choose to share')}</div>
+    ${lab('Your choices')}<div class="pf-card pv-choices">
+      ${sw('people', 'Share my progress', 'People you added can see your progress')}
+      ${sw('name', 'Show my first name', 'Turn off to post as “Member”')}
+      ${sw('improve', 'Help improve the app', 'Share usage data without your name')}</div>
+    ${lab('Your data')}<div class="pf-card pf-list">${go('pv-download', 'book', 'Request a copy of my data')}${go('pv-delete', 'x', 'Ask to delete my account')}</div>
+    <p class="pv-note">Sample text for this preview. The final privacy policy will replace it.</p>`;
+    return;
+  }
   if (PF_SETTINGS) {
     $('#v-me').innerHTML = `${top('Settings', 'data-act="me-back"')}
     ${lab('Reminders')}<div class="pf-card">
@@ -376,7 +409,7 @@ function renderMe() {
   const helps = helpSel().map(o => [o.i, o.c, o.t]);
   const care = [['sage', 'Dr', 'Dr. Rivera', 'MOUD Prescriber', '#5E8560'], ['purple', 'Th', 'Dr. Chen', 'Therapist · CBT', '#8A6FB0'], ['rose', 'Sp', 'Mike R.', 'Sponsor · CPRS', '#C97B6F']];
   const av = (c, i) => `<span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span>`;
-  const menu = [['g', 'gear', 'Settings', 'me-settings', ''], ['b', 'shield', 'Privacy &amp; Data Sharing', 'pf-soon', 'Privacy'], ['b', 'sparkle', 'Help', 'me-replay', '']];
+  const menu = [['g', 'gear', 'Settings', 'me-settings', ''], ['b', 'shield', 'Privacy &amp; Data Sharing', 'me-privacy', ''], ['b', 'sparkle', 'Help', 'me-help', '']];
   $('#v-me').innerHTML = `${top('My Profile', 'data-act="tab" data-v="home"')}
     <div class="pf-hero"><span class="pf-hero-av">${avatar(full, 'blue', 104)}</span><h1>${name}</h1><p>Clean since ${since}</p>
       <div class="pf-tags"><span class="gold">Level 4 · Bloom</span></div></div>
@@ -699,7 +732,12 @@ Object.assign(ACT, {
   'pf-add': () => openAddPerson(),
   'pf-tab': el => { const v = $('#v-me'), y = v.scrollTop; PF_TAB = el.dataset.k; renderMe(); v.scrollTop = y; },
   'me-settings': () => { PF_SETTINGS = true; renderMe(); $('#v-me').scrollTop = 0; },
-  'me-back': () => { PF_SETTINGS = false; renderMe(); $('#v-me').scrollTop = 0; },
+  'me-help': () => { PF_HELP = true; renderMe(); $('#v-me').scrollTop = 0; },
+  'me-privacy': () => { PF_PRIVACY = true; renderMe(); $('#v-me').scrollTop = 0; },
+  'pv-toggle': el => { const v = $('#v-me'), y = v.scrollTop, k = el.dataset.k; S.privacy = Object.assign({ people: true, name: true, improve: false }, S.privacy); S.privacy[k] = !S.privacy[k]; save(); renderMe(); v.scrollTop = y; },
+  'pv-download': () => toast('Demo only: no request was sent'),
+  'pv-delete': () => toast('Demo only: nothing was deleted'),
+  'me-back': () => { PF_HELP = false; PF_PRIVACY = false; PF_SETTINGS = false; renderMe(); $('#v-me').scrollTop = 0; },
   'ap-sw': el => { const on = !el.classList.contains('on'); el.classList.toggle('on', on); el.setAttribute('aria-checked', on); },
   'ap-save': el => {
     const l = layerOf(el), n = $('#ap-name').value.trim(), rel = ($('#ap-rel .on') || {}).dataset.r || 'Friend', ph = $('#ap-phone').value.trim(), em = $('#ap-email').value.trim();
@@ -911,4 +949,4 @@ Object.assign(ACT, {
   }
 });
 
-document.addEventListener('click', e => { if (e.target.closest('[data-act="tab"]')) PF_SETTINGS = false; }, true);
+document.addEventListener('click', e => { if (e.target.closest('[data-act="tab"]')) PF_SETTINGS = PF_PRIVACY = PF_HELP = false; }, true);

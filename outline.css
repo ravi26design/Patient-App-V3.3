@@ -1000,3 +1000,28 @@ html:not([data-x]) body #phone #v-me .pf-card:has(>.pf-help),html:not([data-x]) 
 /* My Profile: My People | Care Team tabs */
 html body #phone #v-me .pf-seg{margin:26px 0 12px!important}
 html body #phone #v-me .pf-addrow{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:14px 0 10px;border:0;background:none;color:#4F7FB0;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+
+/* My Profile: Privacy & Data screen */
+html body #phone #v-me .pv-intro{display:flex;gap:14px;align-items:flex-start;padding:18px!important}
+html body #phone #v-me .pv-intro .pf-ic{flex:none}
+html body #phone #v-me .pv-intro b{display:block;margin-bottom:4px;font:600 16px Inter,system-ui,sans-serif}
+html body #phone #v-me .pv-intro p{margin:0;font-size:13.5px;line-height:1.45;color:#66727F}
+html body #phone #v-me .pv-choices .st-row>div{flex:1;min-width:0;padding-right:12px}
+html body #phone #v-me .pv-choices .st-row small{display:block;line-height:1.35}
+html body #phone #v-me .pv-choices .st-sw{flex:none}
+html body #phone #v-me .pv-note{margin:14px 8px 0;text-align:center;font-size:12px;color:#8A95A1}
+
+/* My Profile: Help screen */
+html body #phone #v-me .hl-crisis{padding:18px!important}
+html body #phone #v-me .hl-crisis b{display:block;margin-bottom:4px;font:600 16px Inter,system-ui,sans-serif}
+html body #phone #v-me .hl-crisis p{margin:0 0 14px;font-size:13.5px;line-height:1.45;color:#66727F}
+html body #phone #v-me .hl-crisis>div{display:flex;gap:10px}
+html body #phone #v-me .hl-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px;border-radius:14px;background:#C9675A;color:#fff;font:600 14px Inter,system-ui,sans-serif;text-decoration:none}
+html body #phone #v-me .hl-btn.alt{background:#F8ECEA;color:#A84E43}
+html body #phone #v-me .hl-q{padding:0 4px}
+html body #phone #v-me .hl-q+.hl-q{border-top:1px solid #EEF2F6}
+html body #phone #v-me .hl-q summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;list-style:none;cursor:pointer;font:500 14.5px Inter,system-ui,sans-serif}
+html body #phone #v-me .hl-q summary::-webkit-details-marker{display:none}
+html body #phone #v-me .hl-q summary svg{flex:none;transition:transform .2s}
+html body #phone #v-me .hl-q[open] summary svg{transform:rotate(90deg)}
+html body #phone #v-me .hl-q p{margin:0 0 15px;font-size:13.5px;line-height:1.5;color:#66727F}
