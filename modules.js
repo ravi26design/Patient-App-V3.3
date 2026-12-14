@@ -426,6 +426,20 @@ function pkScreen(top) {
     <div class="pk-meet">${PK_TYPES.map(([k, l]) => `<button class="${b.type === k ? 'on' : ''}" aria-pressed="${b.type === k}" data-act="pk-set" data-f="type" data-k="${k}"><span>${k === 'video' ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg>' : ic(k === 'phone' ? 'phone' : 'pin', 22, 1.9)}</span><b>${l}</b><em aria-hidden="true">${ic('check', 11, 3.4)}</em></button>`).join('')}</div>
     <button class="pk-main pk-confirm" data-act="pk-confirm"${ready ? '' : ' disabled'}>${ready ? `Book ${pkDate(b.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${b.time}` : b.date ? 'Choose a time' : 'Choose a day and time'}</button>`;
 }
+function pkDone() {
+  const a = S.appt, c = pkCoach(a.coach), type = (PK_TYPES.find(t => t[0] === a.type) || PK_TYPES[0])[1];
+  const row = (i, k, v) => `<div><span>${ic(i, 18, 1.9)}</span><small>${k}</small><b>${v}</b></div>`;
+  const l = pushLayer(`<div class="sheet pk-done" role="dialog" aria-label="Appointment confirmed"><span class="grab"></span>
+    <span class="pk-tick">${ic('check', 34, 3)}</span>
+    <h2>You’re booked!</h2><p>Your session with ${c.n} is confirmed.</p>
+    <div class="pk-sum">${row('calendar', 'Date', pkDate(a.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }))}${row('clock', 'Time', a.time + ' PT')}${row(a.type === 'person' ? 'pin' : a.type === 'phone' ? 'phone' : 'chat', 'Meeting', type)}</div>
+    <button class="pk-ok" data-act="close-layer">Done</button>
+    <button class="pk-edit-b" data-k="edit">Change booking</button></div>`, 'sheet-wrap');
+  l.addEventListener('click', e => {
+    if (e.target.closest('[data-k="edit"]')) { popLayer(l); ACT['pk-open'](); }
+    else if (e.target === l) popLayer(l);
+  });
+}
 function pkRedraw() { const v = $('#v-me'), y = v.scrollTop; renderMe(); v.scrollTop = y; }
 function renderMe() {
   const lab = (title, extra = '') => `<div class="pf-lab"><span>${title}</span>${extra}</div>`;
@@ -822,7 +836,7 @@ Object.assign(ACT, {
   'pk-set': el => { PF_BOOK[el.dataset.f] = el.dataset.k; pkRedraw(); },
   'pk-day': el => { PF_BOOK.date = el.dataset.k; if (PF_BOOK.time && pkPassed(PF_BOOK.date, PF_BOOK.time)) PF_BOOK.time = ''; pkRedraw(); },
   'pk-month': el => { PF_BOOK.month = new Date(PF_BOOK.month.getFullYear(), PF_BOOK.month.getMonth() + +el.dataset.k, 1); pkRedraw(); },
-  'pk-confirm': () => { const { coach, date, time, type } = PF_BOOK; if (!date || !time) return; S.appt = { coach, date, time, type }; save(); PF_BOOK = null; renderMe(); $('#v-me').scrollTop = 0; toast('Appointment booked with ' + pkCoach(coach).n); },
+  'pk-confirm': () => { const { coach, date, time, type } = PF_BOOK; if (!date || !time) return; S.appt = { coach, date, time, type }; save(); PF_BOOK = null; renderMe(); $('#v-me').scrollTop = 0; pkDone(); },
   'pk-cancel': () => { if (!PK_ASK) { PK_ASK = true; pkRedraw(); return; } PK_ASK = false; delete S.appt; save(); pkRedraw(); toast('Appointment cancelled'); },
   'me-help': () => { PF_HELP = true; renderMe(); $('#v-me').scrollTop = 0; },
   'me-privacy': () => { PF_PRIVACY = true; renderMe(); $('#v-me').scrollTop = 0; },

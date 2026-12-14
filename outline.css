@@ -1202,3 +1202,20 @@ html body #phone #v-me .pk-list small.pk-about{margin-top:4px;font-size:12px;col
 html body #phone #v-me .pk-empty{margin:30px 0;text-align:center;color:#8A95A1;font-size:14px}
 
 html[data-theme="dark"] body #phone #v-me .pk-head,html[data-theme="dark"] body #phone #v-me .pk-head::before{background:#F6F6F7}
+
+/* Peer booking: confirmation sheet */
+html body #phone .pk-done{width:100%;text-align:center;background:#fff!important}
+html body #phone .pk-done .grab{display:block;width:40px;height:5px;margin:-8px auto 18px;border-radius:3px;background:#C9D2DC}
+html body #phone .pk-done .pk-tick{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 16px;border-radius:50%;background:#4E7A5E;color:#fff;box-shadow:0 0 0 10px #E5EFE7;animation:pkpop .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pkpop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+html body #phone .pk-done h2{margin:0 0 6px;font-family:var(--f-disp,'Fraunces',serif)!important;font-size:26px!important;font-weight:500!important;color:#1F2A37}
+html body #phone .pk-done p{margin:0 0 18px;font-size:14.5px;color:#6B7783}
+html body #phone .pk-done .pk-sum{margin-bottom:18px;padding:4px 16px;border:1px solid #DCE7F3;border-radius:20px;text-align:left}
+html body #phone .pk-done .pk-sum>div{display:flex;align-items:center;gap:12px;padding:12px 0}
+html body #phone .pk-done .pk-sum>div+div{border-top:1px solid #EEF2F6}
+html body #phone .pk-done .pk-sum span{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#E4EDF7;color:#4B77A6}
+html body #phone .pk-done .pk-sum small{flex:1;font-size:13.5px;color:#7B8794}
+html body #phone .pk-done .pk-sum b{font:600 14.5px Inter,system-ui,sans-serif;color:#1F2A37}
+html body #phone .pk-done .pk-ok{display:block;width:100%;height:52px;border:0;border-radius:999px;background:#6C9FCC;color:#fff;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+html body #phone .pk-done .pk-edit-b{display:block;width:100%;margin-top:6px;padding:12px;border:0;background:none;color:#4B77A6;font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){html body #phone .pk-done .pk-tick{animation:none}}
