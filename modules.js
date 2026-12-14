@@ -357,7 +357,7 @@ function careChat(el) {
   });
   setTimeout(() => { const m = $('#cch-msg', l); m && m.focus({ preventScroll: true }); }, 350);
 }
-let PF_SETTINGS = false, PF_PRIVACY = false, PF_HELP = false, PF_TAB = 'people';
+let PF_SETTINGS = false, PF_PRIVACY = false, PF_HELP = false, PF_GROUP = '';
 /* Peer support booking (saved on this device only; sample availability) */
 const PK_COACHES = [
   { id: 'daniel', i: 'DR', c: '#4B77A6', n: 'Daniel Ruiz', r: 'Your recovery coach', yrs: 6, lang: 'English, Spanish', tags: ['Cravings', 'Medication support', 'Work'], about: 'In recovery since 2018. I help you build a routine that holds up on hard days.' },
@@ -403,7 +403,7 @@ function pkBanner(note) {
   $('#phone .pk-banner')?.remove();
   const el = document.createElement('button'); el.className = 'pk-banner ' + note.kind; el.setAttribute('role', 'status');
   el.innerHTML = `<span>${pkNoteIcon(note.kind)}</span><div><b>${note.title}</b><small>${note.body}</small></div>`;
-  el.addEventListener('click', () => { el.remove(); note.read = true; save(); PK_TAB = 'up'; go('me'); ACT['pk-appts'](); });
+  el.addEventListener('click', () => { el.remove(); note.read = true; save(); PK_TAB = 'up'; PF_GROUP = 'peer'; go('me'); ACT['pk-appts'](); });
   $('#phone').appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
   clearTimeout(pkBannerT); pkBannerT = setTimeout(() => { el.classList.remove('in'); setTimeout(() => el.remove(), 320); }, 6000);
 }
@@ -431,7 +431,7 @@ function pkNotes() {
     <button class="pk-ok" data-act="close-layer">Close</button></div>`, 'sheet-wrap');
   list.forEach(n => n.read = true); save(); renderMe();
   l.addEventListener('click', e => {
-    if (e.target.closest('[data-k="note"]')) { popLayer(l); PK_TAB = 'up'; ACT['pk-appts'](); }
+    if (e.target.closest('[data-k="note"]')) { popLayer(l); PK_TAB = 'up'; PF_GROUP = 'peer'; ACT['pk-appts'](); }
     else if (e.target === l) popLayer(l);
   });
 }
@@ -525,7 +525,7 @@ function pkDone(a) {
     <button class="pk-edit-b" data-k="edit">Change booking</button><button class="pk-edit-b" data-k="list">View my appointments</button></div>`, 'sheet-wrap');
   l.addEventListener('click', e => {
     if (e.target.closest('[data-k="edit"]')) { popLayer(l); ACT['pk-open']({ dataset: { id: a.id } }); }
-    else if (e.target.closest('[data-k="list"]')) { popLayer(l); PK_TAB = 'up'; ACT['pk-appts'](); }
+    else if (e.target.closest('[data-k="list"]')) { popLayer(l); PK_TAB = 'up'; PF_GROUP = 'peer'; ACT['pk-appts'](); }
     else if (e.target === l) popLayer(l);
   });
 }
@@ -605,6 +605,28 @@ function renderMe() {
   const helps = helpSel().map(o => [o.i, o.c, o.t]);
   const care = [['sage', 'Dr', 'Dr. Rivera', 'MOUD Prescriber', '#1F9D63'], ['purple', 'Th', 'Dr. Chen', 'Therapist · CBT', '#8A6FB0'], ['rose', 'Sp', 'Mike R.', 'Sponsor · CPRS', '#C97B6F']];
   const av = (c, i) => `<span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span>`;
+  const phones = [...PF_PEOPLE, ...(S.people || []).map(x => [x.c, x.i, x.n, x.r, x.p])];
+  const face = (c, i) => `<span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span>`;
+  const careRow = (t, i, n, r, c, mono) => `<div class="pf-row">${face(c, mono)}<div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><button class="call" data-act="care-call" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Call ${n}">${ic('phone', 16, 2)}</button><button class="txt" data-act="care-chat" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Chat with ${n}">${ic('sms', 16, 2)}</button></span></div>`;
+  if (PF_GROUP === 'people') {
+    $('#v-me').innerHTML = `${top('My People', 'data-act="me-back"')}<div class="pf-card pf-people">${phones.map(([c, i, n, r, p]) => {
+      const d = String(p || '').replace(/[^\d+]/g, '');
+      return `<div class="pf-row">${face(c, i)}<div><b>${esc(n)}</b><small>${esc(r)}</small></div>${d ? `<span class="pf-btns"><a class="call" href="tel:${d}" aria-label="Call ${esc(n)}">${ic('phone', 16, 2)}</a><a class="txt" href="sms:${d}" aria-label="Text ${esc(n)}">${ic('sms', 16, 2)}</a></span>` : ''}</div>`;
+    }).join('')}<button class="pf-addrow" data-act="pf-add">${ic('plus', 16, 2.4)}Add a person</button></div>`;
+    return;
+  }
+  if (PF_GROUP === 'care') {
+    $('#v-me').innerHTML = `${top('Care Team', 'data-act="me-back"')}<div class="pf-card pf-people">${care.map(([t, i, n, r, c]) => careRow(t, i, n, r, c, i === 'Sp' ? 'MR' : i)).join('')}</div>`;
+    return;
+  }
+  if (PF_GROUP === 'peer') {
+    $('#v-me').innerHTML = `${top('Peer Team', 'data-act="me-back"')}${pkCard()}
+    <h3 class="hl-h">Your peers</h3><div class="pf-card pf-people">${PK_COACHES.map(c => careRow('sage', c.i, c.n, c.r, c.c, c.i)).join('')}</div>`;
+    return;
+  }
+  const next = pkUpcoming().find(a => pkState(a) !== 'declined');
+  const groups = [['people', 'users', 'g', 'My People', `${phones.length} people`], ['care', 'shield', 'b', 'Care Team', `${care.length} members`],
+    ['peer', 'chat', 'g', 'Peer Team', next ? `Next: ${pkDate(next.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${next.time}` : 'Book a session with a peer']];
   const menu = [['g', 'gear', 'Settings', 'me-settings', ''], ['b', 'shield', 'Privacy &amp; Data Sharing', 'me-privacy', ''], ['b', 'sparkle', 'Help', 'me-help', '']];
   $('#v-me').innerHTML = `${top('My Profile', 'data-act="tab" data-v="home"')}
     <div class="pf-hero"><span class="pf-hero-av">${avatar(full, 'blue', 104)}</span><h1>${name}</h1><p>Clean since ${since}</p>
@@ -612,9 +634,7 @@ function renderMe() {
     ${lab('Medication')}<div class="pf-card">${meds.map(m => `<div class="pf-row"><span class="pf-ic blue">${ic('pill', 20, 1.8)}</span><div><b>${esc(m)}</b><small>Daily · Sublingual · Prescribed by Dr. Rivera</small></div></div>`).join('')}</div>
     ${lab('What Helps Me', `<button class="pf-edit" data-act="pf-helps-edit" aria-label="Edit what helps me">${ic('pencil', 16, 1.8)}</button>`)}<div class="pf-card">
       <div class="pf-help">${helps.map(([i, c, t]) => `<div class="hp-${c}"><span>${ic(i, 24, 1.7)}</span><b>${t}</b></div>`).join('')}</div></div>
-    ${lab('Peer Support')}${pkCard()}
-    <div class="st-lang pf-seg" role="tablist">${[['people', 'My People'], ['care', 'Care Team']].map(([k, l]) => `<button role="tab" aria-selected="${PF_TAB === k}" class="${PF_TAB === k ? 'on' : ''}" data-act="pf-tab" data-k="${k}">${l}</button>`).join('')}</div>
-    <div class="pf-card pf-people">${PF_TAB === 'care' ? care.map(([t, i, n, r, c]) => `<div class="pf-row">${av(c, i === 'Sp' ? 'MR' : i)}<div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><button class="call" data-act="care-call" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Call ${n}">${ic('phone', 16, 2)}</button><button class="txt" data-act="care-chat" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Chat with ${n}">${ic('sms', 16, 2)}</button></span></div>`).join('') : [...PF_PEOPLE, ...(S.people || []).map(x => [x.c, x.i, x.n, x.r, x.p])].map(([c, i, n, r, p]) => { const d = String(p || '').replace(/[^\d+]/g, ''); if (!d) return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${esc(n)}</b><small>${esc(r)}</small></div></div>`; return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><a class="call" href="tel:${d}" aria-label="Call ${n}">${ic('phone', 16, 2)}</a><a class="txt" href="sms:${d}" aria-label="Text ${n}">${ic('sms', 16, 2)}</a></span></div>`; }).join('') + `<button class="pf-addrow" data-act="pf-add">${ic('plus', 16, 2.4)}Add a person</button>`}</div>
+    ${lab('My Support')}<div class="pf-card pf-list pf-menu pf-groups">${groups.map(([k, i, t, title, sub]) => `<button class="pf-mrow t-${t}" data-act="pf-group" data-k="${k}"><span class="pf-mic">${ic(i, 20, 1.8)}</span><b>${title}<small>${sub}</small></b>${ic('chev', 16, 2.2)}</button>`).join('')}</div>
     <div class="pf-card pf-list pf-menu">${menu.map(([t, i, l, a, d]) => `<button class="pf-mrow t-${t}" data-act="${a}" data-t="${d}"><span class="pf-mic">${ic(i, 20, 1.8)}</span><b>${l}</b>${ic('chev', 16, 2.2)}</button>`).join('')}
       <button class="pf-mrow t-r" data-act="me-logout"><span class="pf-mic">${ic('out', 20, 1.8)}</span><b>Log out</b></button></div>`;
 }
@@ -927,7 +947,7 @@ Object.assign(ACT, {
   'fp-why': el => { const p = el.nextElementSibling; p.hidden = !p.hidden; el.classList.toggle('open', !p.hidden); },
   'fp-speak': el => { const f = FOCUS[el.dataset.k]; if (!window.speechSynthesis) return toast('Read-aloud isn’t supported on this device'); if (speechSynthesis.speaking) return speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(f.page + '. ' + f.why + '. ' + f.steps.map(x => x[0] + '. ' + x[1]).join(' ')); u.rate = .95; speechSynthesis.speak(u); },
   'pf-add': () => openAddPerson(),
-  'pf-tab': el => { const v = $('#v-me'), y = v.scrollTop; PF_TAB = el.dataset.k; renderMe(); v.scrollTop = y; },
+  'pf-group': el => { PF_GROUP = el.dataset.k; renderMe(); $('#v-me').scrollTop = 0; },
   'me-settings': () => { PF_SETTINGS = true; renderMe(); $('#v-me').scrollTop = 0; },
   'pk-appts': () => { PF_APPTS = true; PK_ASK = ''; renderMe(); $('#v-me').scrollTop = 0; },
   'pk-tab': el => { PK_TAB = el.dataset.k; PK_ASK = ''; pkRedraw(); },
@@ -956,7 +976,7 @@ Object.assign(ACT, {
   'pv-toggle': el => { const v = $('#v-me'), y = v.scrollTop, k = el.dataset.k; S.privacy = Object.assign({ people: true, name: true, improve: false }, S.privacy); S.privacy[k] = !S.privacy[k]; save(); renderMe(); v.scrollTop = y; },
   'pv-download': () => toast('Demo only: no request was sent'),
   'pv-delete': () => toast('Demo only: nothing was deleted'),
-  'me-back': () => { if (PF_BOOK && PF_BOOK.step === 2) { PF_BOOK.step = 1; renderMe(); $('#v-me').scrollTop = 0; return; } if (PF_BOOK) { PF_BOOK = null; renderMe(); $('#v-me').scrollTop = 0; return; } PF_APPTS = false; PF_HELP = false; PF_PRIVACY = false; PF_SETTINGS = false; renderMe(); $('#v-me').scrollTop = 0; },
+  'me-back': () => { if (PF_BOOK && PF_BOOK.step === 2) { PF_BOOK.step = 1; renderMe(); $('#v-me').scrollTop = 0; return; } if (PF_BOOK) { PF_BOOK = null; renderMe(); $('#v-me').scrollTop = 0; return; } if (PF_APPTS && PF_GROUP) { PF_APPTS = false; renderMe(); $('#v-me').scrollTop = 0; return; } PF_APPTS = false; PF_GROUP = ''; PF_HELP = false; PF_PRIVACY = false; PF_SETTINGS = false; renderMe(); $('#v-me').scrollTop = 0; },
   'ap-sw': el => { const on = !el.classList.contains('on'); el.classList.toggle('on', on); el.setAttribute('aria-checked', on); },
   'ap-save': el => {
     const l = layerOf(el), n = $('#ap-name').value.trim(), rel = ($('#ap-rel .on') || {}).dataset.r || 'Friend', ph = $('#ap-phone').value.trim(), em = $('#ap-email').value.trim();
@@ -1168,4 +1188,4 @@ Object.assign(ACT, {
   }
 });
 
-document.addEventListener('click', e => { if (e.target.closest('[data-act="tab"]')) { PF_SETTINGS = PF_PRIVACY = PF_HELP = PF_APPTS = false; PK_ASK = ''; PF_BOOK = null; } }, true);
+document.addEventListener('click', e => { if (e.target.closest('[data-act="tab"]')) { PF_SETTINGS = PF_PRIVACY = PF_HELP = PF_APPTS = false; PF_GROUP = ''; PK_ASK = ''; PF_BOOK = null; } }, true);
