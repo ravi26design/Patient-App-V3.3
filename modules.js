@@ -394,7 +394,7 @@ function pkPast() {
 function pkItem(a, past) {
   const c = pkCoach(a.coach), d = pkDate(a.date), type = (PK_TYPES.find(t => t[0] === a.type) || PK_TYPES[0])[1];
   return `<div class="pk-card${past ? ' past' : ''}"><div class="pk-row"><span class="pk-tear"><small>${d.toLocaleDateString('en-US', { month: 'short' })}</small><b>${d.getDate()}</b></span><div><b>${c.n}</b><small>${d.toLocaleDateString('en-US', { weekday: 'long' })} · ${a.time} PT</small><small>${type} session</small></div>${past ? '<em class="pk-done-tag">Completed</em>' : ''}</div>
-    ${past ? '' : `<div class="pk-btns"><button data-act="pk-open" data-id="${a.id}">Reschedule</button><button class="del" data-act="pk-cancel" data-id="${a.id}">${PK_ASK === a.id ? 'Tap again to cancel' : 'Cancel'}</button></div>`}</div>`;
+    ${past ? '' : `<div class="pk-btns"><button data-act="pk-open" data-id="${a.id}">Reschedule</button><button class="del" data-act="pk-cancel" data-id="${a.id}">Cancel</button></div>`}</div>`;
 }
 function pkCard() {
   const up = pkUpcoming();
@@ -463,6 +463,20 @@ function pkDone(a) {
   l.addEventListener('click', e => {
     if (e.target.closest('[data-k="edit"]')) { popLayer(l); ACT['pk-open']({ dataset: { id: a.id } }); }
     else if (e.target.closest('[data-k="list"]')) { popLayer(l); PK_TAB = 'up'; ACT['pk-appts'](); }
+    else if (e.target === l) popLayer(l);
+  });
+}
+function pkAskCancel(id) {
+  const a = pkList().find(x => x.id === id); if (!a) return;
+  const c = pkCoach(a.coach), when = pkDate(a.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  const l = pushLayer(`<div class="sheet pk-done pk-ask" role="alertdialog" aria-label="Cancel appointment"><span class="grab"></span>
+    <span class="pk-tick">${ic('calendar', 32, 1.9)}</span>
+    <h2>Cancel appointment?</h2><p>This removes your session with ${c.n}.</p>
+    <div class="pk-sum"><div><span>${ic('calendar', 18, 1.9)}</span><small>Date</small><b>${when}</b></div><div><span>${ic('clock', 18, 1.9)}</span><small>Time</small><b>${a.time} PT</b></div></div>
+    <button class="pk-ok" data-act="close-layer">Keep appointment</button>
+    <button class="pk-no" data-k="yes">Yes, cancel it</button></div>`, 'sheet-wrap');
+  l.addEventListener('click', e => {
+    if (e.target.closest('[data-k="yes"]')) { S.appts = pkList().filter(x => x.id !== id); save(); popLayer(l); pkRedraw(); toast('Appointment cancelled'); }
     else if (e.target === l) popLayer(l);
   });
 }
@@ -870,7 +884,7 @@ Object.assign(ACT, {
     const a = { id: id || 'a' + Date.now(), coach, date, time, type };
     S.appts = [...pkList().filter(x => x.id !== a.id), a]; save(); PF_BOOK = null; PK_TAB = 'up'; renderMe(); $('#v-me').scrollTop = 0; pkDone(a);
   },
-  'pk-cancel': el => { const id = el.dataset.id; if (PK_ASK !== id) { PK_ASK = id; pkRedraw(); return; } PK_ASK = ''; S.appts = pkList().filter(x => x.id !== id); save(); pkRedraw(); toast('Appointment cancelled'); },
+  'pk-cancel': el => pkAskCancel(el.dataset.id),
   'me-help': () => { PF_HELP = true; renderMe(); $('#v-me').scrollTop = 0; },
   'me-privacy': () => { PF_PRIVACY = true; renderMe(); $('#v-me').scrollTop = 0; },
   'pv-toggle': el => { const v = $('#v-me'), y = v.scrollTop, k = el.dataset.k; S.privacy = Object.assign({ people: true, name: true, improve: false }, S.privacy); S.privacy[k] = !S.privacy[k]; save(); renderMe(); v.scrollTop = y; },
