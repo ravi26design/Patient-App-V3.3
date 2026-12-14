@@ -403,7 +403,7 @@ function pkBanner(note) {
   $('#phone .pk-banner')?.remove();
   const el = document.createElement('button'); el.className = 'pk-banner ' + note.kind; el.setAttribute('role', 'status');
   el.innerHTML = `<span>${pkNoteIcon(note.kind)}</span><div><b>${note.title}</b><small>${note.body}</small></div>`;
-  el.addEventListener('click', () => { el.remove(); note.read = true; save(); PK_TAB = 'up'; PF_GROUP = 'peer'; go('me'); ACT['pk-appts'](); });
+  el.addEventListener('click', () => { el.remove(); note.read = true; save(); PK_TAB = 'up'; PF_GROUP = ''; go('me'); ACT['pk-appts'](); });
   $('#phone').appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
   clearTimeout(pkBannerT); pkBannerT = setTimeout(() => { el.classList.remove('in'); setTimeout(() => el.remove(), 320); }, 6000);
 }
@@ -431,7 +431,7 @@ function pkNotes() {
     <button class="pk-ok" data-act="close-layer">Close</button></div>`, 'sheet-wrap');
   list.forEach(n => n.read = true); save(); renderMe();
   l.addEventListener('click', e => {
-    if (e.target.closest('[data-k="note"]')) { popLayer(l); PK_TAB = 'up'; PF_GROUP = 'peer'; ACT['pk-appts'](); }
+    if (e.target.closest('[data-k="note"]')) { popLayer(l); PK_TAB = 'up'; PF_GROUP = ''; ACT['pk-appts'](); }
     else if (e.target === l) popLayer(l);
   });
 }
@@ -455,13 +455,6 @@ function pkItem(a, past) {
     ${!past && st !== 'declined' && a.remind !== '0' ? `<p class="pk-rem">${PK_BELL}Reminder ${pkRemind(a)}</p>` : ''}
     ${!past && st === 'declined' ? `<p class="pk-why">${first} can’t make this time.</p>` : ''}${past ? '' : `<div class="pk-btns">${btns}</div>`}
     ${!past && st === 'pending' ? `<div class="pk-demo"><span>Preview only · reply as ${first}</span><button data-act="pk-reply" data-id="${a.id}" data-ok="1">Accept</button><button data-act="pk-reply" data-id="${a.id}" data-ok="">Decline</button></div>` : ''}</div>`;
-}
-function pkCard() {
-  const up = pkUpcoming();
-  const all = `<button class="pk-all" data-act="pk-appts"><span>My appointments</span>${up.some(a => pkState(a) !== 'declined') ? `<em>${up.filter(a => pkState(a) !== 'declined').length}</em>` : ''}${ic('chev', 16, 2.2)}</button>`;
-  if (!up.length) return `<div class="pk-card"><div class="pk-row">${pkAv(PK_COACHES[0])}<div><b>Talk with a peer coach</b><small>Someone who’s been there, one-on-one</small></div></div>
-    <button class="pk-main" data-act="pk-open">${ic('calendar', 18, 2)}Schedule an appointment</button></div>${all}`;
-  return pkItem(up[0]) + all + `<button class="pk-main pk-more" data-act="pk-open">${ic('plus', 18, 2.4)}Book another appointment</button>`;
 }
 function pkApptScreen(top) {
   const list = PK_TAB === 'past' ? pkPast() : pkUpcoming();
@@ -525,7 +518,7 @@ function pkDone(a) {
     <button class="pk-edit-b" data-k="edit">Change booking</button><button class="pk-edit-b" data-k="list">View my appointments</button></div>`, 'sheet-wrap');
   l.addEventListener('click', e => {
     if (e.target.closest('[data-k="edit"]')) { popLayer(l); ACT['pk-open']({ dataset: { id: a.id } }); }
-    else if (e.target.closest('[data-k="list"]')) { popLayer(l); PK_TAB = 'up'; PF_GROUP = 'peer'; ACT['pk-appts'](); }
+    else if (e.target.closest('[data-k="list"]')) { popLayer(l); PK_TAB = 'up'; PF_GROUP = ''; ACT['pk-appts'](); }
     else if (e.target === l) popLayer(l);
   });
 }
@@ -620,13 +613,13 @@ function renderMe() {
     return;
   }
   if (PF_GROUP === 'peer') {
-    $('#v-me').innerHTML = `${top('Peer Team', 'data-act="me-back"')}${pkCard()}
-    <h3 class="hl-h">Your peers</h3><div class="pf-card pf-people">${PK_COACHES.map(c => careRow('sage', c.i, c.n, c.r, c.c, c.i)).join('')}</div>`;
+    $('#v-me').innerHTML = `${top('Peer Team', 'data-act="me-back"')}<div class="pf-card pf-people">${PK_COACHES.map(c => careRow('sage', c.i, c.n, c.r, c.c, c.i)).join('')}</div>`;
     return;
   }
   const next = pkUpcoming().find(a => pkState(a) !== 'declined');
   const groups = [['people', 'users', 'g', 'My People', `${phones.length} people`], ['care', 'shield', 'b', 'Care Team', `${care.length} members`],
-    ['peer', 'chat', 'g', 'Peer Team', next ? `Next: ${pkDate(next.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${next.time}` : 'Book a session with a peer']];
+    ['peer', 'chat', 'g', 'Peer Team', `${PK_COACHES.length} peers`]];
+  const appt = next ? `Next: ${pkDate(next.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${next.time}` : 'Book a session with a peer';
   const menu = [['g', 'gear', 'Settings', 'me-settings', ''], ['b', 'shield', 'Privacy &amp; Data Sharing', 'me-privacy', ''], ['b', 'sparkle', 'Help', 'me-help', '']];
   $('#v-me').innerHTML = `${top('My Profile', 'data-act="tab" data-v="home"')}
     <div class="pf-hero"><span class="pf-hero-av">${avatar(full, 'blue', 104)}</span><h1>${name}</h1><p>Clean since ${since}</p>
@@ -635,6 +628,7 @@ function renderMe() {
     ${lab('What Helps Me', `<button class="pf-edit" data-act="pf-helps-edit" aria-label="Edit what helps me">${ic('pencil', 16, 1.8)}</button>`)}<div class="pf-card">
       <div class="pf-help">${helps.map(([i, c, t]) => `<div class="hp-${c}"><span>${ic(i, 24, 1.7)}</span><b>${t}</b></div>`).join('')}</div></div>
     ${lab('My Support')}<div class="pf-card pf-list pf-menu pf-groups">${groups.map(([k, i, t, title, sub]) => `<button class="pf-mrow t-${t}" data-act="pf-group" data-k="${k}"><span class="pf-mic">${ic(i, 20, 1.8)}</span><b>${title}<small>${sub}</small></b>${ic('chev', 16, 2.2)}</button>`).join('')}</div>
+    ${lab('Appointments')}<div class="pf-card pf-list pf-menu pf-groups"><button class="pf-mrow t-b" data-act="pk-appts"><span class="pf-mic">${ic('calendar', 20, 1.8)}</span><b>My Appointments<small>${appt}</small></b>${ic('chev', 16, 2.2)}</button></div>
     <div class="pf-card pf-list pf-menu">${menu.map(([t, i, l, a, d]) => `<button class="pf-mrow t-${t}" data-act="${a}" data-t="${d}"><span class="pf-mic">${ic(i, 20, 1.8)}</span><b>${l}</b>${ic('chev', 16, 2.2)}</button>`).join('')}
       <button class="pf-mrow t-r" data-act="me-logout"><span class="pf-mic">${ic('out', 20, 1.8)}</span><b>Log out</b></button></div>`;
 }
