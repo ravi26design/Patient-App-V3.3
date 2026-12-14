@@ -456,12 +456,21 @@ function pkItem(a, past) {
     ${!past && st === 'declined' ? `<p class="pk-why">${first} can’t make this time.</p>` : ''}${past ? '' : `<div class="pk-btns">${btns}</div>`}
     ${!past && st === 'pending' ? `<div class="pk-demo"><span>Preview only · reply as ${first}</span><button data-act="pk-reply" data-id="${a.id}" data-ok="1">Accept</button><button data-act="pk-reply" data-id="${a.id}" data-ok="">Decline</button></div>` : ''}</div>`;
 }
+/* nothing booked: an invitation, then what happens after you ask */
+function pkEmpty() {
+  const art = '<svg class="pk-art" viewBox="0 0 200 120" aria-hidden="true"><circle cx="100" cy="62" r="56" fill="#DCE9F6"/><rect x="62" y="30" width="76" height="70" rx="14" fill="#fff"/><path d="M62 44a14 14 0 0 1 14-14h48a14 14 0 0 1 14 14v6H62z" fill="#6C9FCC"/><rect x="78" y="22" width="7" height="17" rx="3.5" fill="#3F6A93"/><rect x="115" y="22" width="7" height="17" rx="3.5" fill="#3F6A93"/><g fill="#E4EDF7"><rect x="73" y="60" width="13" height="11" rx="4"/><rect x="94" y="60" width="13" height="11" rx="4"/><rect x="115" y="60" width="13" height="11" rx="4"/><rect x="73" y="78" width="13" height="11" rx="4"/><rect x="115" y="78" width="13" height="11" rx="4"/></g><rect x="94" y="78" width="13" height="11" rx="4" fill="#C9973B"/><path d="M148 52c13 0 23 8 23 18s-10 18-23 18c-3 0-6-.4-8.500-1.200L130 92l3-10c-5-3-8-7.500-8-12 0-10 10-18 23-18z" fill="#F4D9D0"/><path d="M148 79c-7-4.500-10-8-10-11.500a5.200 5.200 0 0 1 10-2 5.200 5.200 0 0 1 10 2c0 3.500-3 7-10 11.500z" fill="#C9675A"/><circle cx="40" cy="44" r="5" fill="#F4E4BD"/><circle cx="48" cy="86" r="8" fill="#DDEBDF"/></svg>';
+  const how = [['users', 'blue', 'Choose a peer', 'Someone who’s been there.'], ['calendar', 'gold', 'Pick a day and time', 'Video, phone or in person.'], ['check', 'sage', 'Get a reply', 'We’ll notify you when they accept.']];
+  return `<section class="pk-hero">${art}<h3>Talk to someone who <em>gets it</em></h3><p>You have no upcoming sessions. Book one whenever you’re ready.</p>
+      <button class="pk-main" data-act="pk-open">${ic('calendar', 18, 2)}Schedule an appointment</button></section>
+    <h3 class="hl-h">How it works</h3>
+    <ol class="pk-how">${how.map(([i, t, title, sub]) => `<li><span class="hl-ic ${t}">${ic(i, 19, 1.9)}</span><div><b>${title}</b><small>${sub}</small></div></li>`).join('')}</ol>`;
+}
 function pkApptScreen(top) {
   const list = PK_TAB === 'past' ? pkPast() : pkUpcoming();
   $('#v-me').innerHTML = `${top('Appointments', 'data-act="me-back"')}
     <div class="st-lang pf-seg pk-tabs">${[['up', 'Upcoming'], ['past', 'Past']].map(([k, l]) => `<button class="${PK_TAB === k ? 'on' : ''}" aria-pressed="${PK_TAB === k}" data-act="pk-tab" data-k="${k}">${l}</button>`).join('')}</div>
-    <div class="pk-appts">${list.map(a => pkItem(a, PK_TAB === 'past')).join('') || `<div class="pk-none-yet"><span>${ic('calendar', 30, 1.7)}</span><b>No upcoming appointments</b><small>Book a session with a peer when you’re ready.</small></div>`}</div>
-    <button class="pk-main pk-new" data-act="pk-open">${ic('plus', 18, 2.4)}Schedule an appointment</button>`;
+    ${list.length ? `<div class="pk-appts">${list.map(a => pkItem(a, PK_TAB === 'past')).join('')}</div>
+    <button class="pk-main pk-new" data-act="pk-open">${ic('plus', 18, 2.4)}Schedule an appointment</button>` : pkEmpty()}`;
 }
 function pkScreen(top) {
   const b = PF_BOOK, now = new Date(), today = pkKey(now), y = b.month.getFullYear(), m = b.month.getMonth();
@@ -625,7 +634,8 @@ function renderMe() {
   const nextCard = next ? (() => {
     const c = pkCoach(next.coach), d = pkDate(next.date), st = pkState(next);
     return `<button class="ps-next" data-act="pk-appts"><span class="pk-tear"><small>${d.toLocaleDateString('en-US', { month: 'short' })}</small><b>${d.getDate()}</b></span><span class="ps-txt"><b>${c.n}</b><small>${d.toLocaleDateString('en-US', { weekday: 'long' })} at ${next.time}</small><em class="pk-tag ${st === 'accepted' ? 'done' : 'wait'}">${st === 'accepted' ? 'Confirmed' : 'Waiting for reply'}</em></span>${ic('chev', 16, 2.2)}</button>`;
-  })() : `<div class="ps-book"><b>Need someone to talk to?</b><small>Book a one-on-one session with a peer who’s been there.</small><button class="pk-main" data-act="pk-open">${ic('calendar', 18, 2)}Book a session</button><button class="ps-link" data-act="pk-appts">See past sessions</button></div>`;
+  })() : `<div class="ps-book"><div class="ps-people" aria-hidden="true">${PK_COACHES.slice(0, 4).map(c => face(c.c, c.i)).join('')}<span class="pf-av ps-more">+${PK_COACHES.length - 4}</span></div>
+    <b>Need someone to <em>talk to?</em></b><small>One-on-one with a peer who’s been there.</small><button class="pk-main" data-act="pk-open">${ic('calendar', 18, 2)}Book a session</button><button class="ps-link" data-act="pk-appts" data-tab="past">See past sessions${ic('chev', 13, 2.6)}</button></div>`;
   const menu = [['g', 'gear', 'Settings', 'me-settings', ''], ['b', 'shield', 'Privacy &amp; Data Sharing', 'me-privacy', ''], ['b', 'sparkle', 'Help', 'me-help', '']];
   $('#v-me').innerHTML = `${top('My Profile', 'data-act="tab" data-v="home"')}
     <div class="pf-hero"><span class="pf-hero-av">${avatar(full, 'blue', 104)}</span><h1>${name}</h1><p>Clean since ${since}</p>
@@ -949,7 +959,7 @@ Object.assign(ACT, {
   'pf-add': () => openAddPerson(),
   'pf-group': el => { PF_GROUP = el.dataset.k; renderMe(); $('#v-me').scrollTop = 0; },
   'me-settings': () => { PF_SETTINGS = true; renderMe(); $('#v-me').scrollTop = 0; },
-  'pk-appts': () => { PF_APPTS = true; PK_ASK = ''; renderMe(); $('#v-me').scrollTop = 0; },
+  'pk-appts': el => { PK_TAB = el && el.dataset.tab || 'up'; PF_APPTS = true; PK_ASK = ''; renderMe(); $('#v-me').scrollTop = 0; },
   'pk-tab': el => { PK_TAB = el.dataset.k; PK_ASK = ''; pkRedraw(); },
   'pk-open': el => {
     const a = pkList().find(x => x.id === (el && el.dataset.id)) || null, d = a ? pkDate(a.date) : pkFirstDay();
