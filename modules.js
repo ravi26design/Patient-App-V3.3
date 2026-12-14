@@ -249,8 +249,7 @@ function roomsSheet() {
 
 /* ═════════ PROFILE (Me) - content ported from Patient Dashboard Version 2.0 ═════════ */
 const PF_PEOPLE = [
-  ['#6E9E80', 'DR', 'Daniel Ruiz', 'Your recovery coach', '(310) 555-0142'], ['#4A90D9', 'TB', 'Tasha Brooks', 'Your recovery coach', '(310) 555-0188'],
-  ['#C97B6F', 'MR', 'Mike R.', 'Sponsor · CPRS', '(323) 555-0117'], ['#8A6FB0', 'DE', 'Dr. Elena Rivera', 'Therapist · LCSW', '(310) 555-0164'],
+  ['#4A90D9', 'DR', 'Daniel Ruiz', 'Your recovery coach', '(310) 555-0142'],
   ['#D8AD63', 'MS', 'Mom (Sarah M.)', 'Family', '(562) 555-0193'], ['#5E8560', 'JP', 'Jack P.', 'Supportive friend', '(213) 555-0175']
 ];
 /* "What helps me": the options a person can pick from, and which are chosen */
@@ -358,29 +357,35 @@ function careChat(el) {
   });
   setTimeout(() => { const m = $('#cch-msg', l); m && m.focus({ preventScroll: true }); }, 350);
 }
+let PF_SETTINGS = false;
 function renderMe() {
-  const full = [S.name, S.last].filter(Boolean).join(' ') || 'Friend', name = esc(full), ini = esc(full.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'R');
+  const lab = (title, extra = '') => `<div class="pf-lab"><span>${title}</span>${extra}</div>`;
+  const top = (title, attrs) => `<div class="pf-top"><button ${attrs} aria-label="Back">${ic('back', 22)}</button><h2>${title}</h2><span></span></div>`;
+  if (PF_SETTINGS) {
+    $('#v-me').innerHTML = `${top('Settings', 'data-act="me-back"')}
+    ${lab('Reminders')}<div class="pf-card">
+      <div class="st-row"><span class="pf-ic blue">${ic('clock', 22, 1.7)}</span><div><b>Daily reminder</b><small id="st-state">${S.remindOn === false ? 'Disabled' : 'Enabled'}</small></div><button class="st-sw${S.remindOn === false ? '' : ' on'}" id="st-sw" role="switch" aria-checked="${S.remindOn !== false}" aria-label="Daily Reflection reminders" data-act="pf-rem-toggle"><i></i></button></div>
+      <div class="st-row st-time${S.remindOn === false ? ' off' : ''}" id="st-time"><span class="pf-ic amber">${ic('sun', 22, 1.7)}</span><div><b>Reminder time</b><small>${remindTime()} PT</small><small class="st-by">${S.remindCustom ? 'Your preferred time' : 'Set by your care team. You can choose your own time.'}</small></div><select id="pf-time" aria-label="Daily Reflection time"${S.remindOn === false ? ' disabled' : ''}>${Array.from({ length: 17 }, (_, k) => k + 6).map(h => { const v = String(h).padStart(2, '0') + ':00', cur = (S.remindTime || '').slice(0, 5) || ({ morning: '08:00', afternoon: '13:00', evening: '20:00' })[S.remind]; return `<option value="${v}"${v === cur ? ' selected' : ''}>${h % 12 || 12}:00 ${h < 12 ? 'AM' : 'PM'}</option>`; }).join('')}</select></div></div>
+    ${lab('Appearance')}<div class="pf-card"><div class="st-lang">${[['light', 'Light', 'sun'], ['dark', 'Dark', 'moon']].map(([k, l, i]) => `<button class="${(S.theme || 'light') === k ? 'on' : ''}" data-act="pf-theme" data-k="${k}">${ic(i, 16, 2)}${l}</button>`).join('')}</div></div>
+    ${lab('Language')}<div class="pf-card"><div class="st-lang">${[['en', 'English'], ['es', 'Español']].map(([k, l]) => `<button class="${(S.profile.lang || 'en') === k ? 'on' : ''}" data-act="pf-lang" data-k="${k}">${(S.profile.lang || 'en') === k ? ic('check', 16, 2.6) : ''}${l}</button>`).join('')}</div></div>`;
+    return;
+  }
+  const full = [S.name, S.last].filter(Boolean).join(' ') || 'Friend', name = esc(full);
   const since = fmtD(new Date(Date.now() - (Math.max(1, S.day || 1) - 1) * 864e5));
   const meds = S.meds && S.meds.length ? S.meds : ['Suboxone 8mg / 2mg'];
   const helps = helpSel().map(o => [o.i, o.c, o.t]);
-  const care = [['sage', 'Dr', 'Dr. Rivera', 'MOUD Prescriber', '(310) 555-0123'], ['purple', 'Th', 'Dr. Chen', 'Therapist · CBT', '(310) 555-0145'], ['rose', 'Sp', 'Mike R.', 'Sponsor · CPRS', '(310) 555-0166']];
-  const menu = [['b', 'book', 'Guides', 'pf-soon', 'Guides'], ['a', 'cap', 'Tutorials', 'pf-soon', 'Tutorials'], ['g', 'gear', 'Settings &amp; Preferences', 'pf-soon', 'Settings'], ['b', 'shield', 'Privacy &amp; Data Sharing', 'pf-soon', 'Privacy'], ['b', 'sparkle', 'App Help Guide', 'me-replay', '']];
-  const rem = [['morning', 'Morning', '☕'], ['afternoon', 'Midday', '🥗'], ['evening', 'Evening', '🌙']];
-  const lab = (title, extra = '') => `<div class="pf-lab"><span>${title}</span>${extra}</div>`;
-  $('#v-me').innerHTML = `<div class="pf-top"><button data-act="tab" data-v="home" aria-label="Back">${ic('back', 22)}</button><h2>My Profile</h2><span></span></div>
+  const care = [['sage', 'Dr', 'Dr. Rivera', 'MOUD Prescriber', '#5E8560'], ['purple', 'Th', 'Dr. Chen', 'Therapist · CBT', '#8A6FB0'], ['rose', 'Sp', 'Mike R.', 'Sponsor · CPRS', '#C97B6F']];
+  const av = (c, i) => `<span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span>`;
+  const menu = [['g', 'gear', 'Settings', 'me-settings', ''], ['b', 'shield', 'Privacy &amp; Data Sharing', 'pf-soon', 'Privacy'], ['b', 'sparkle', 'Help', 'me-replay', '']];
+  $('#v-me').innerHTML = `${top('My Profile', 'data-act="tab" data-v="home"')}
     <div class="pf-hero"><span class="pf-hero-av">${avatar(full, 'blue', 104)}</span><h1>${name}</h1><p>Clean since ${since}</p>
       <div class="pf-tags"><span class="gold">Level 4 · Bloom</span></div></div>
     ${lab('Medication')}<div class="pf-card">${meds.map(m => `<div class="pf-row"><span class="pf-ic blue">${ic('pill', 20, 1.8)}</span><div><b>${esc(m)}</b><small>Daily · Sublingual · Prescribed by Dr. Rivera</small></div></div>`).join('')}</div>
     ${lab('What Helps Me', `<button class="pf-edit" data-act="pf-helps-edit" aria-label="Edit what helps me">${ic('pencil', 16, 1.8)}</button>`)}<div class="pf-card">
       <div class="pf-help">${helps.map(([i, c, t]) => `<div class="hp-${c}"><span>${ic(i, 24, 1.7)}</span><b>${t}</b></div>`).join('')}</div></div>
-    ${lab('My People', `<button class="pf-add" data-act="pf-add">${ic('plus', 14, 2.4)}Add</button>`)}<div class="pf-card"><p class="pf-sub">Call or text anyone in one tap.</p>
+    ${lab('My Support', `<button class="pf-add" data-act="pf-add">${ic('plus', 14, 2.4)}Add</button>`)}<div class="pf-card">
+      ${care.map(([t, i, n, r, c]) => `<div class="pf-row">${av(c, i === 'Sp' ? 'MR' : i)}<div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><button class="call" data-act="care-call" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Call ${n}">${ic('phone', 16, 2)}</button><button class="txt" data-act="care-chat" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Chat with ${n}">${ic('sms', 16, 2)}</button></span></div>`).join('')}
       ${[...PF_PEOPLE, ...(S.people || []).map(x => [x.c, x.i, x.n, x.r, x.p])].map(([c, i, n, r, p]) => { const d = String(p || '').replace(/[^\d+]/g, ''); if (!d) return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${esc(n)}</b><small>${esc(r)}</small></div></div>`; return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><a class="call" href="tel:${d}" aria-label="Call ${n}">${ic('phone', 16, 2)}</a><a class="txt" href="sms:${d}" aria-label="Text ${n}">${ic('sms', 16, 2)}</a></span></div>`; }).join('')}</div>
-    ${lab('Care Team')}<div class="pf-card">${care.map(([t, i, n, r]) => `<div class="pf-row"><span class="pf-ic ${t}">${i}</span><div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><button class="call" data-act="care-call" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Call ${n}">${ic('phone', 16, 2)}</button><button class="txt" data-act="care-chat" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Chat with ${n}">${ic('sms', 16, 2)}</button></span></div>`).join('')}</div>
-    ${lab('Setup reminders')}<div class="pf-card">
-      <div class="st-row"><span class="pf-ic blue">${ic('clock', 22, 1.7)}</span><div><b>Daily Reflection reminders</b><small id="st-state">${S.remindOn === false ? 'Disabled' : 'Enabled'}</small></div><button class="st-sw${S.remindOn === false ? '' : ' on'}" id="st-sw" role="switch" aria-checked="${S.remindOn !== false}" aria-label="Daily Reflection reminders" data-act="pf-rem-toggle"><i></i></button></div>
-      <div class="st-row st-time${S.remindOn === false ? ' off' : ''}" id="st-time"><span class="pf-ic amber">${ic('sun', 22, 1.7)}</span><div><b>Daily Reflection time</b><small>${remindTime()} PT</small><small class="st-by">${S.remindCustom ? 'Your preferred time' : 'Set by your care team. You can choose your own time.'}</small></div><select id="pf-time" aria-label="Daily Reflection time"${S.remindOn === false ? ' disabled' : ''}>${Array.from({ length: 17 }, (_, k) => k + 6).map(h => { const v = String(h).padStart(2, '0') + ':00', cur = (S.remindTime || '').slice(0, 5) || ({ morning: '08:00', afternoon: '13:00', evening: '20:00' })[S.remind]; return `<option value="${v}"${v === cur ? ' selected' : ''}>${h % 12 || 12}:00 ${h < 12 ? 'AM' : 'PM'}</option>`; }).join('')}</select></div></div>
-    ${lab('Appearance')}<div class="pf-card"><div class="st-lang">${[['light', 'Light', 'sun'], ['dark', 'Dark', 'moon']].map(([k, l, i]) => `<button class="${(S.theme || 'light') === k ? 'on' : ''}" data-act="pf-theme" data-k="${k}">${ic(i, 16, 2)}${l}</button>`).join('')}</div></div>
-    ${lab('Language settings')}<div class="pf-card"><div class="st-lang">${[['en', 'English'], ['es', 'Español']].map(([k, l]) => `<button class="${(S.profile.lang || 'en') === k ? 'on' : ''}" data-act="pf-lang" data-k="${k}">${(S.profile.lang || 'en') === k ? ic('check', 16, 2.6) : ''}${l}</button>`).join('')}</div></div>
     <div class="pf-card pf-list">${menu.map(([t, i, l, a, d]) => `<button class="pf-mrow t-${t}" data-act="${a}" data-t="${d}"><span class="pf-mic">${ic(i, 20, 1.8)}</span><b>${l}</b>${ic('chev', 16, 2.2)}</button>`).join('')}
       <button class="pf-mrow t-r" data-act="me-logout"><span class="pf-mic">${ic('out', 20, 1.8)}</span><b>Log out</b></button></div>`;
 }
@@ -390,7 +395,7 @@ function renderMe() {
 function openAddPerson() {
   const feats = [['home', 'home', 'Home Overview'], ['progress', 'bars', 'Progress'], ['rewards', 'coin', 'Rewards']];
   const l = pushLayer(`<div class="sheet ap-sheet"><span class="grab"></span>
-    <div class="ap-head"><span class="ap-ic">${ic('users', 24, 1.7)}</span><div><h2>Add to My People</h2><p>They’ll appear in your Call or Text list.</p></div><button class="cmp-x" data-act="close-layer" aria-label="Close">${ic('x', 18, 2)}</button></div>
+    <div class="ap-head"><span class="ap-ic">${ic('users', 24, 1.7)}</span><div><h2>Add to My Support</h2><p>They’ll appear in My Support.</p></div><button class="cmp-x" data-act="close-layer" aria-label="Close">${ic('x', 18, 2)}</button></div>
     <div class="ap-body">
       <label class="ap-l" for="ap-name">Full name</label><input class="ap-in" id="ap-name" placeholder="e.g. Jordan Lee" autocomplete="off">
       <span class="ap-l">Relationship</span><div class="ap-seg" id="ap-rel"><button class="on" data-r="Friend">${ic('user', 18, 1.8)}Friend</button><button data-r="Family">${ic('users', 18, 1.8)}Family</button></div>
@@ -693,12 +698,14 @@ Object.assign(ACT, {
   'fp-why': el => { const p = el.nextElementSibling; p.hidden = !p.hidden; el.classList.toggle('open', !p.hidden); },
   'fp-speak': el => { const f = FOCUS[el.dataset.k]; if (!window.speechSynthesis) return toast('Read-aloud isn’t supported on this device'); if (speechSynthesis.speaking) return speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(f.page + '. ' + f.why + '. ' + f.steps.map(x => x[0] + '. ' + x[1]).join(' ')); u.rate = .95; speechSynthesis.speak(u); },
   'pf-add': () => openAddPerson(),
+  'me-settings': () => { PF_SETTINGS = true; renderMe(); $('#v-me').scrollTop = 0; },
+  'me-back': () => { PF_SETTINGS = false; renderMe(); $('#v-me').scrollTop = 0; },
   'ap-sw': el => { const on = !el.classList.contains('on'); el.classList.toggle('on', on); el.setAttribute('aria-checked', on); },
   'ap-save': el => {
     const l = layerOf(el), n = $('#ap-name').value.trim(), rel = ($('#ap-rel .on') || {}).dataset.r || 'Friend', ph = $('#ap-phone').value.trim(), em = $('#ap-email').value.trim();
     const access = $$('.ap-feat .st-sw.on', l).map(b => b.dataset.k), cols = ['#4A90D9', '#6E9E80', '#C97B6F', '#8A6FB0', '#D8AD63', '#5E8560'];
     S.people = [...(S.people || []), { n, r: rel, p: ph, e: em, access, i: n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(), c: cols[(S.people || []).length % cols.length] }]; save();
-    popLayer(l); renderMe(); toast(n + ' added to My People');
+    popLayer(l); renderMe(); toast(n + ' added to My Support');
   },
   'pf-helps-edit': () => helpsEdit(),
   'care-call': el => careCall(el),
@@ -903,3 +910,5 @@ Object.assign(ACT, {
     l.addEventListener('click', e => { const b = e.target.closest('.pa-f'); if (!b) return; $$('.pa-f', l).forEach(x => x.classList.toggle('on', x === b)); $$('.pa-all .pg-row', l).forEach(r => r.hidden = b.dataset.f !== 'all' && r.dataset.st !== b.dataset.f); });
   }
 });
+
+document.addEventListener('click', e => { if (e.target.closest('[data-act="tab"]')) PF_SETTINGS = false; }, true);
