@@ -649,7 +649,7 @@
 .zrm-quick button{padding:0 10px!important;font-size:12px!important;height:32px!important}
 
 /* Moderated badge in sage green; quick chips without fill, with icons */
-.zrm-room2 .zrm-r2-k{background:#E3F0E6!important;color:#3F6B4E!important}
+.zrm-room2 .zrm-r2-k{background:#E3F0E6!important;color:#17784C!important}
 .zrm-room2 .zrm-r2-k svg{color:#4E8A60}
 .zrm-quick{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;overflow:visible!important}
 .zrm-quick button{display:flex;align-items:center;justify-content:center;gap:7px;height:40px!important;padding:0 10px!important;font-size:12px!important;background:#fff!important;border-width:1.5px!important}
@@ -691,10 +691,10 @@
 
 /* Events: light colour fills, in line with Meetings and 1:1 Support */
 .zrm-hero2.zev-hero{background:linear-gradient(155deg,#E1EEE4 0%,#F2F8F3 75%,#fff 140%)!important;border:1.5px solid rgba(110,154,114,.32)!important}
-.zev-hero .zev-pill{background:#fff!important;color:#3F6B4E!important}
+.zev-hero .zev-pill{background:#fff!important;color:#17784C!important}
 .zev-hero .zri,.zev-hero .go{background:#fff!important;color:#4E8A60!important}
 .zev-hero b{font-size:26px!important}
-.zev-step{background:#fff!important;border:1.5px solid rgba(110,154,114,.35)!important;color:#3F6B4E!important}
+.zev-step{background:#fff!important;border:1.5px solid rgba(110,154,114,.35)!important;color:#17784C!important}
 .zev-step.on{background:#E3F0E6!important}
 .zev-card.zg-blue{background:linear-gradient(170deg,#E6EFF9 0%,#fff 130%)!important;border-color:rgba(108,159,204,.32)!important}
 .zev-card.zg-coral{background:linear-gradient(170deg,#FBEBE7 0%,#fff 130%)!important;border-color:rgba(201,128,118,.32)!important}
@@ -712,7 +712,7 @@
 
 /* Events: neat, flat and colourful */
 .zrm-hero2.zev-hero{background:linear-gradient(150deg,#CDE5D5 0%,#E6F2E9 100%)!important;border:0!important;border-radius:24px!important}
-.zev-hero b{color:#1F3A2B!important}.zev-hero small{color:#3F6B4E!important}
+.zev-hero b{color:#1F3A2B!important}.zev-hero small{color:#17784C!important}
 .zev-step{border-radius:24px!important;height:48px!important;background:#fff!important;border:1.5px solid #B9D8C2!important}
 .zev-grid{gap:12px!important}
 .zev-card{border-radius:22px!important;padding:16px!important;gap:6px!important}

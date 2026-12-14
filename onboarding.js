@@ -42,7 +42,7 @@ function signupConfirm() {
   const when = wait ? `<div class="wlc-when"><span class="wlc-cal">${ic('calendar', 20, 1.9)}</span><div><small>Your first daily check-in</small><b>${MON_FMT(S.firstMonday)}</b></div></div>` : '';
   pushLayer(`<div class="wlc-card" role="dialog" aria-modal="true" aria-label="Account created">
     <div class="wlc-art"><svg viewBox="0 0 220 150" aria-hidden="true"><circle cx="110" cy="75" r="68" fill="#E4EEE6"/><circle cx="110" cy="75" r="50" fill="#D3E4D7"/><circle cx="110" cy="75" r="36" fill="#fff"/>
-      <g transform="translate(86 51) scale(2)" fill="none" stroke="#3F6B4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.500"/></g>
+      <g transform="translate(86 51) scale(2)" fill="none" stroke="#17784C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.500"/></g>
       <g fill="#E0B454"><path d="M30 38l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" opacity=".9"/><path d="M188 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".8"/><circle cx="186" cy="112" r="4" opacity=".7"/><circle cx="36" cy="110" r="3" opacity=".6"/></g></svg></div>
     <span class="wlc-chip">${ic('check', 14, 2.8)}Account created</span>
     <h2>Welcome to Rudra, ${nm}</h2>

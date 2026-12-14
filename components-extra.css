@@ -458,7 +458,7 @@ html[data-theme="dark"] .rrmeta span{background:var(--fill);color:var(--sub)}
 .rwt small{display:block;font:600 14px var(--f-ui)}
 .rwt b{display:block;margin:12px 0 8px;font:500 30px var(--f-disp);letter-spacing:-.3px;color:#26323D}
 .rwt span{display:block;font-size:13px;line-height:18.2px}
-.rwt.g{background:#E1ECE2;border:1px solid #D3E6D8;color:#3F6B4E}
+.rwt.g{background:#E1ECE2;border:1px solid #D3E6D8;color:#17784C}
 .rwt.bl{background:#DFE9F3;border:1px solid #D3E2F2;color:#3F6488}
 html[data-theme="dark"] .rwt.g{background:#1D3427;border-color:#2A4A38;color:#9ED3AF}
 html[data-theme="dark"] .rwt.bl{background:#1C2B3D;border-color:#2A3F57;color:#9DC3E8}

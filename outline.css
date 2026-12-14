@@ -618,7 +618,7 @@ html[data-device="tablet"] .oh-score .rr-num small,html[data-device="tablet"] .o
 .wlc-layer.in .wlc-card{transform:none}
 .wlc-art{margin:-4px auto 0}
 .wlc-art svg{width:min(210px,70%);height:auto;display:block;margin:0 auto}
-.wlc-chip{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 14px;border-radius:999px;background:#E8F1EA;color:#3F6B4E;font-size:13px;font-weight:700;letter-spacing:.01em}
+.wlc-chip{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 14px;border-radius:999px;background:#E8F1EA;color:#17784C;font-size:13px;font-weight:700;letter-spacing:.01em}
 .wlc-card h2{font-family:var(--f-disp,'Fraunces',serif)!important;font-weight:500!important;font-size:28px!important;line-height:1.18!important;color:#1F2A37;margin:14px 0 0!important}
 .wlc-msg{margin:12px auto 0!important;max-width:300px;font-size:15.5px;line-height:1.6;color:#6B7885}
 .wlc-when{margin:22px 0 0!important;padding:14px 16px;border-radius:20px;background:#F1F6FB;box-shadow:inset 0 0 0 1px rgba(63,110,153,.12);display:flex;align-items:center;gap:14px;text-align:left}
@@ -639,7 +639,7 @@ html[data-device="tablet"] .oh-score .rr-num small,html[data-device="tablet"] .o
 .zpe-tx b{display:block;font:600 17px/1.25 Inter,system-ui,sans-serif;color:#1F2A37}
 .zpe-tx small{display:block;margin-top:2px;font-size:13.5px;color:#7C8895}
 .zpe-st{flex:none;padding:5px 10px;border-radius:999px;font:600 12px Inter,system-ui,sans-serif}
-.zpe-st.on{background:#E8F1EA;color:#3F6B4E}
+.zpe-st.on{background:#E8F1EA;color:#17784C}
 .zpe-st.off{background:#F1F3F5;color:#7C8895}
 .zpe-act{display:grid;grid-template-columns:1fr 1fr 1.55fr;gap:8px;margin-top:16px}
 .zpe-act button{height:44px;padding:0 6px;border:0;border-radius:22px;background:#F1F6FB;color:#3F6E99;display:flex;align-items:center;justify-content:center;gap:5px;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
@@ -769,8 +769,8 @@ html:not([data-theme="dark"]) #phone .promo{border-radius:28px!important}
 
 /* They can help with: colourful tiles */
 #phone .zp1-help>div.zg-sage{background:#E5EFE7!important;border-color:#D0E2D5!important}
-#phone .zp1-help>div.zg-sage span{background:#fff!important;color:#4E7A5E!important}
-#phone .zp1-help>div.zg-sage span svg{stroke:#4E7A5E!important}
+#phone .zp1-help>div.zg-sage span{background:#fff!important;color:#1F9D63!important}
+#phone .zp1-help>div.zg-sage span svg{stroke:#1F9D63!important}
 #phone .zp1-help>div.zg-blue{background:#E4EDF7!important;border-color:#CFDDEC!important}
 #phone .zp1-help>div.zg-blue span{background:#fff!important;color:#4B77A6!important}
 #phone .zp1-help>div.zg-blue span svg{stroke:#4B77A6!important}
@@ -844,7 +844,7 @@ html:not([data-theme="dark"]) #phone .promo{border-radius:28px!important}
 #phone .zrx-item.tn-coral{background:#FBE6E1!important;border:1px solid #F1C7BF!important}
 #phone .zrx-item.tn-coral .lead:not(.bk) svg{stroke:#B8584C!important;color:#B8584C!important}
 #phone .zrx-item.tn-sage{background:#E4F0E7!important;border:1px solid #BCD9C3!important}
-#phone .zrx-item.tn-sage .lead:not(.bk) svg{stroke:#4E7A5E!important;color:#4E7A5E!important}
+#phone .zrx-item.tn-sage .lead:not(.bk) svg{stroke:#1F9D63!important;color:#1F9D63!important}
 #phone .zrx-item.tn-gold{background:#F8EDCF!important;border:1px solid #EBD698!important}
 #phone .zrx-item.tn-gold .lead:not(.bk) svg{stroke:#9A7A2E!important;color:#9A7A2E!important}
 #phone .zrx-item.tn-blush{background:#FBE8EE!important;border:1px solid #F0C8D5!important}
@@ -915,7 +915,7 @@ html:not([data-theme="dark"]) #phone .promo{border-radius:28px!important}
 #phone .zev-day{flex:none;width:176px!important;padding:16px!important;scroll-snap-align:start;display:flex!important;flex-direction:column;align-items:flex-start;gap:0}
 #phone .zev-day .dt{display:inline-block;padding:5px 12px;border-radius:999px;background:#E4EDF7;color:#3F6E99;font:700 12.5px Inter,system-ui,sans-serif!important;margin:0 0 12px!important}
 #phone .zev-day:nth-child(2) .dt{background:#FBE9E5;color:#B8584C}
-#phone .zev-day:nth-child(3) .dt{background:#E5EFE7;color:#4E7A5E}
+#phone .zev-day:nth-child(3) .dt{background:#E5EFE7;color:#1F9D63}
 #phone .zev-day b{font:700 16px/1.25 Inter,system-ui,sans-serif!important;color:#1F2A37!important}
 #phone .zev-day small{margin-top:6px;font-size:13px;line-height:1.4;color:#6B7785!important}
 #phone .zev-tip{display:grid!important;grid-template-columns:auto 1fr;column-gap:14px;row-gap:16px;align-items:center;padding:18px 16px 16px!important;background:#F8EDCF!important;border:1px solid #EBD698!important}
@@ -926,7 +926,7 @@ html:not([data-theme="dark"]) #phone .promo{border-radius:28px!important}
 #phone .zev-days{margin-left:-16px!important;margin-right:-16px!important;padding-left:16px!important;padding-right:16px!important;box-sizing:content-box}
 #phone .zev-days .zev-day .dt{background:#E4EDF7!important;color:#3F6E99!important;padding:5px 12px!important;border-radius:999px!important;display:inline-block!important;width:auto!important;box-shadow:none!important}
 #phone .zev-days .zev-day:nth-child(2) .dt{background:#FBE9E5!important;color:#B8584C!important}
-#phone .zev-days .zev-day:nth-child(3) .dt{background:#E5EFE7!important;color:#4E7A5E!important}
+#phone .zev-days .zev-day:nth-child(3) .dt{background:#E5EFE7!important;color:#1F9D63!important}
 #phone .zev-days{scroll-padding-left:16px;scroll-snap-type:none!important}
 #phone .zev-hero .zev-pill{background:transparent!important;padding:0!important;box-shadow:none!important;border:0!important}
 
@@ -1029,7 +1029,7 @@ html body #phone #v-me .hl-q[open] summary>svg{transform:rotate(90deg)}
 html body #phone #v-me .hl-q p{margin:0;padding:0 16px 16px 62px;font-size:13.5px;line-height:1.5;color:#66727F}
 html body #phone #v-me .hl-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%}
 html body #phone #v-me .hl-ic.gold{background:#F7F0DD;color:#9A7A2E}
-html body #phone #v-me .hl-ic.sage{background:#E5EFE7;color:#4E7A5E}
+html body #phone #v-me .hl-ic.sage{background:#E5EFE7;color:#1F9D63}
 html body #phone #v-me .hl-ic.blue{background:#E4EDF7;color:#4B77A6}
 html body #phone #v-me .hl-ic.lav{background:#EEEAF7;color:#6B5BA8}
 html body #phone #v-me .hl-ic.coral{background:#F6E4E0;color:#B8584C}
@@ -1088,7 +1088,7 @@ html body #phone #v-me .se-theme em{position:absolute;top:4px;right:4px;display:
 html body #phone #v-me .hl-h+.pf-seg{margin-top:0!important}
 
 /* My Profile: call and message buttons filled with their icon colour */
-html body #phone #v-me .pf-people .pf-btns>.call{background:#4E7A5E!important;color:#fff!important}
+html body #phone #v-me .pf-people .pf-btns>.call{background:#1F9D63!important;color:#fff!important}
 html body #phone #v-me .pf-people .pf-btns>.txt{background:#4B77A6!important;color:#fff!important}
 html body #phone #v-me .pf-people .pf-btns>* svg{stroke:#fff!important}
 
@@ -1206,7 +1206,7 @@ html[data-theme="dark"] body #phone #v-me .pk-head,html[data-theme="dark"] body 
 /* Peer booking: confirmation sheet */
 html body #phone .pk-done{width:100%;text-align:center;background:#fff!important}
 html body #phone .pk-done .grab{display:block;width:40px;height:5px;margin:-8px auto 18px;border-radius:3px;background:#C9D2DC}
-html body #phone .pk-done .pk-tick{display:grid;place-items:center;width:76px;height:76px;margin:18px auto 26px;border-radius:50%;background:#2FAE72;color:#fff;box-shadow:0 0 0 10px #DCF5E8,0 0 0 20px #F1FBF6;animation:pkpop .45s cubic-bezier(.2,1.4,.4,1) both}
+html body #phone .pk-done .pk-tick{display:grid;place-items:center;width:76px;height:76px;margin:18px auto 26px;border-radius:50%;background:#1F9D63;color:#fff;box-shadow:0 0 0 10px #DCF5E8,0 0 0 20px #F1FBF6;animation:pkpop .45s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes pkpop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 html body #phone .pk-done h2{margin:0 0 6px;font-family:var(--f-disp,'Fraunces',serif)!important;font-size:26px!important;font-weight:500!important;color:#1F2A37}
 html body #phone .pk-done p{margin:0 0 18px;font-size:14.5px;color:#6B7783}
@@ -1228,7 +1228,7 @@ html body #phone #v-me .pk-tabs{margin:14px 0 14px!important}
 html body #phone #v-me .pk-appts{display:flex;flex-direction:column;gap:10px}
 html body #phone #v-me .pk-card.past .pk-tear{background:#EEF0F3}
 html body #phone #v-me .pk-card.past .pk-tear small,html body #phone #v-me .pk-card.past .pk-tear b{color:#6B7783}
-html body #phone #v-me .pk-done-tag{align-self:flex-start;padding:5px 10px;border-radius:999px;background:#E5EFE7;color:#4E7A5E;font:600 12px Inter,system-ui,sans-serif;font-style:normal}
+html body #phone #v-me .pk-done-tag{align-self:flex-start;padding:5px 10px;border-radius:999px;background:#E5EFE7;color:#1F9D63;font:600 12px Inter,system-ui,sans-serif;font-style:normal}
 html body #phone #v-me .pk-new{margin-top:18px}
 html body #phone #v-me .pk-none-yet{padding:36px 20px;text-align:center}
 html body #phone #v-me .pk-none-yet span{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:#E4EDF7;color:#4B77A6}

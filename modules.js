@@ -153,7 +153,7 @@ function renderProgress() {
 /* ═════════ COMMUNITY ═════════ */
 const ROOMS = { community: ['💬', 'Community Room', '#4E7FA8'] };
 const TINT = { blue: '#DEEAF4', sage: '#E1ECE2', gold: '#FAEFD6', coral: '#F8E5E2' };
-const REACT = [['heart', 'heart', 'Been there', 'hearts', '#C56A5E'], ['support', 'sparkle', 'Proud of you', 'supports', '#C9973B'], ['strong', 'dumbbell', 'Stay strong', 'strong', '#4B77A6'], ['pray', 'shield', 'Holding you', 'pray', '#4E7A5E']];
+const REACT = [['heart', 'heart', 'Been there', 'hearts', '#C56A5E'], ['support', 'sparkle', 'Proud of you', 'supports', '#C9973B'], ['strong', 'dumbbell', 'Stay strong', 'strong', '#4B77A6'], ['pray', 'shield', 'Holding you', 'pray', '#1F9D63']];
 const mk = (id, user, tint, channel, time, text, hearts, supports, replies = [], extra = {}) => ({ id, user, tint, channel, time, text, hearts, supports, strong: 0, pray: 0, replies, ...extra });
 const POSTS = [
   mk(9, 'northstar', 'gold', 'community', '12m ago', 'If today’s your first day back after a hard stretch - that’s not a demotion. Recovery isn’t linear for anyone in here. Proud of you for showing up.', 41, 19),
@@ -250,7 +250,7 @@ function roomsSheet() {
 /* ═════════ PROFILE (Me) - content ported from Patient Dashboard Version 2.0 ═════════ */
 const PF_PEOPLE = [
   ['#4A90D9', 'DR', 'Daniel Ruiz', 'Recovery coach', '(310) 555-0142'],
-  ['#D8AD63', 'MS', 'Mom (Sarah M.)', 'Family', '(562) 555-0193'], ['#5E8560', 'JP', 'Jack P.', 'Supportive friend', '(213) 555-0175']
+  ['#D8AD63', 'MS', 'Mom (Sarah M.)', 'Family', '(562) 555-0193'], ['#1F9D63', 'JP', 'Jack P.', 'Supportive friend', '(213) 555-0175']
 ];
 /* "What helps me": the options a person can pick from, and which are chosen */
 const HELP_OPTS = [
@@ -361,7 +361,7 @@ let PF_SETTINGS = false, PF_PRIVACY = false, PF_HELP = false, PF_TAB = 'people';
 /* Peer support booking (saved on this device only; sample availability) */
 const PK_COACHES = [
   { id: 'daniel', i: 'DR', c: '#4B77A6', n: 'Daniel Ruiz', r: 'Your recovery coach', yrs: 6, lang: 'English, Spanish', tags: ['Cravings', 'Medication support', 'Work'], about: 'In recovery since 2018. I help you build a routine that holds up on hard days.' },
-  { id: 'marcus', i: 'MT', c: '#4E7A5E', n: 'Marcus T.', r: 'Peer recovery coach', yrs: 4, lang: 'English', tags: ['Housing', 'Meetings', 'Fatherhood'], about: 'I’ve rebuilt work and family life in recovery, and I’m glad to walk through it with you.' },
+  { id: 'marcus', i: 'MT', c: '#1F9D63', n: 'Marcus T.', r: 'Peer recovery coach', yrs: 4, lang: 'English', tags: ['Housing', 'Meetings', 'Fatherhood'], about: 'I’ve rebuilt work and family life in recovery, and I’m glad to walk through it with you.' },
   { id: 'priya', i: 'PS', c: '#6B5BA8', n: 'Priya S.', r: 'Peer support specialist', yrs: 5, lang: 'English, Hindi', tags: ['Anxiety', 'Family', 'Mindfulness'], about: 'Calm, practical support for stress, family conversations and building new habits.' },
   { id: 'aisha', i: 'AK', c: '#9A7A2E', n: 'Aisha K.', r: 'Peer support specialist', yrs: 3, lang: 'English, Arabic', tags: ['Women’s support', 'Parenting', 'Cravings'], about: 'I support parents and women who are balancing recovery with everything else.' },
   { id: 'luis', i: 'LG', c: '#B8584C', n: 'Luis G.', r: 'Peer recovery coach', yrs: 8, lang: 'Spanish, English', tags: ['Relapse recovery', 'Legal matters', 'Housing'], about: 'A slip is not the end. I help people get back on track without shame.' },
@@ -526,7 +526,7 @@ function renderMe() {
   const since = fmtD(new Date(Date.now() - (Math.max(1, S.day || 1) - 1) * 864e5));
   const meds = S.meds && S.meds.length ? S.meds : ['Suboxone 8mg / 2mg'];
   const helps = helpSel().map(o => [o.i, o.c, o.t]);
-  const care = [['sage', 'Dr', 'Dr. Rivera', 'MOUD Prescriber', '#5E8560'], ['purple', 'Th', 'Dr. Chen', 'Therapist · CBT', '#8A6FB0'], ['rose', 'Sp', 'Mike R.', 'Sponsor · CPRS', '#C97B6F']];
+  const care = [['sage', 'Dr', 'Dr. Rivera', 'MOUD Prescriber', '#1F9D63'], ['purple', 'Th', 'Dr. Chen', 'Therapist · CBT', '#8A6FB0'], ['rose', 'Sp', 'Mike R.', 'Sponsor · CPRS', '#C97B6F']];
   const av = (c, i) => `<span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span>`;
   const menu = [['g', 'gear', 'Settings', 'me-settings', ''], ['b', 'shield', 'Privacy &amp; Data Sharing', 'me-privacy', ''], ['b', 'sparkle', 'Help', 'me-help', '']];
   $('#v-me').innerHTML = `${top('My Profile', 'data-act="tab" data-v="home"')}
@@ -786,7 +786,7 @@ function claimPopup() {
   pushLayer(`<div class="fx-wrap fx-done"><div class="fx-top"><span class="fx-wk">Week ${Math.ceil(day / 7)} · Day ${dIn} · Complete</span><button class="fx-help" data-act="help">Help</button></div>
     <div class="fx-steps2"><div><i></i><span>${ic('check', 14, 2.8)}Reflection done</span></div><div><i></i><span>${ic('check', 14, 2.8)}Activity done</span></div></div>
     <div class="fx-card2"><div class="fx-hero"><svg viewBox="0 0 220 150" aria-hidden="true"><circle cx="110" cy="75" r="72" fill="#E4EEE6"/><circle cx="110" cy="75" r="54" fill="#D3E4D7"/><circle class="fx-halo2" cx="110" cy="75" r="40" fill="#fff" opacity=".85"/><circle cx="110" cy="75" r="34" fill="#fff"/>
-      <g transform="translate(84 49) scale(2.17)" fill="none" stroke="#3F6B4E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${P.checkc}</g>
+      <g transform="translate(84 49) scale(2.17)" fill="none" stroke="#17784C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${P.checkc}</g>
       <g fill="#E0B454"><path d="M26 34l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" opacity=".9"/><path d="M190 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".8"/><circle cx="184" cy="112" r="4" opacity=".7"/><circle cx="34" cy="108" r="3" opacity=".6"/></g></svg>
       <h1 class="fx-title">${k === 'cravings' ? 'You rode it out.' : 'Well done.'}</h1><p class="fx-sub">Today’s reflection and activity are complete.</p></div>
     <div class="fx-tiles"><div class="fx-tile"><span class="fx-tic">${ic('bolt', 18, 2)}</span><b>+${usd(20)}</b><span>Activity earnings</span></div></div></div>
@@ -880,7 +880,7 @@ Object.assign(ACT, {
   'ap-sw': el => { const on = !el.classList.contains('on'); el.classList.toggle('on', on); el.setAttribute('aria-checked', on); },
   'ap-save': el => {
     const l = layerOf(el), n = $('#ap-name').value.trim(), rel = ($('#ap-rel .on') || {}).dataset.r || 'Friend', ph = $('#ap-phone').value.trim(), em = $('#ap-email').value.trim();
-    const access = $$('.ap-feat .st-sw.on', l).map(b => b.dataset.k), cols = ['#4A90D9', '#6E9E80', '#C97B6F', '#8A6FB0', '#D8AD63', '#5E8560'];
+    const access = $$('.ap-feat .st-sw.on', l).map(b => b.dataset.k), cols = ['#4A90D9', '#6E9E80', '#C97B6F', '#8A6FB0', '#D8AD63', '#1F9D63'];
     S.people = [...(S.people || []), { n, r: rel, p: ph, e: em, access, i: n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(), c: cols[(S.people || []).length % cols.length] }]; save();
     popLayer(l); renderMe(); toast(n + ' added to My People');
   },

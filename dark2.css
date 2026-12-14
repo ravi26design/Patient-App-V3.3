@@ -500,7 +500,7 @@ html[data-theme="dark"] .zrm-quick .zq-question{background:rgba(120,170,220,.16)
 html[data-theme="dark"] .zrm-quick .zq-grat{background:rgba(216,177,94,.16)!important;color:#F2D88F!important;border:1px solid rgba(216,177,94,.4)!important}html[data-theme="dark"] .zrm-quick .zq-grat svg{stroke:#F2D88F!important}
 
 /* Moderated pill: same look as light mode */
-html[data-theme="dark"] .zrm-room2 .zrm-r2-k{filter:hue-rotate(180deg) invert(1) contrast(1.19);background:#E3F0E6!important;color:#3F6B4E!important}
+html[data-theme="dark"] .zrm-room2 .zrm-r2-k{filter:hue-rotate(180deg) invert(1) contrast(1.19);background:#E3F0E6!important;color:#17784C!important}
 /* Rewards (dark only) */
 html[data-theme="dark"] .rw-visa,html[data-theme="dark"] .rw-t{filter:invert(1) hue-rotate(180deg);box-shadow:0 10px 28px rgba(0,0,0,.3)!important}
 html[data-theme="dark"] .rw-visa{background:radial-gradient(110% 90% at 100% 0%,rgba(130,180,235,.34) 0,transparent 55%),linear-gradient(155deg,#2F5379 0%,#172B45 100%)!important;border:1px solid rgba(150,190,230,.34)!important}

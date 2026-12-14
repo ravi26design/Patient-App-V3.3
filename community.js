@@ -591,7 +591,7 @@ PODS.forEach(p => p.tp = _relTag(p.tp)); BOOKS.forEach(b => b.tp = _relTag(b.tp)
   const TONE = { moud: 'blue', safety: 'coral', health: 'sage', recovery: 'gold', rel: 'blush', family: 'blush', friends: 'blush', faith: 'lav', work: 'sky', housing: 'sand', legal: 'slate', mind: 'lav' };
   const toneOf = tp => { const a = Array.isArray(tp) ? tp : [tp]; return TONE[a.find(x => x !== 'recovery') || a[0]] || 'blue'; };
   const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, m = c => Math.max(0, Math.min(255, Math.round(c + (f > 0 ? (255 - c) * f : c * f)))); return '#' + [m(r), m(g), m(b)].map(v => v.toString(16).padStart(2, '0')).join(''); };
-  const TONE_C = { blue: '#4B77A6', coral: '#B8584C', sage: '#4E7A5E', gold: '#9A7A2E', blush: '#B04F6E', lav: '#6B5BA8', sky: '#2F7C88', sand: '#8A6E3E', slate: '#5A6676' };
+  const TONE_C = { blue: '#4B77A6', coral: '#B8584C', sage: '#1F9D63', gold: '#9A7A2E', blush: '#B04F6E', lav: '#6B5BA8', sky: '#2F7C88', sand: '#8A6E3E', slate: '#5A6676' };
   const cover = (b, i) => {
     const c = TONE_C[toneOf(b.tp)] || b.c, hi = shade(c, .28), lo = shade(c, -.28), id = 'bc' + i, v = i % 5;
     const motif = [
