@@ -394,16 +394,18 @@ function pkScreen(top) {
   $('#v-me').innerHTML = `${top('Schedule', 'data-act="me-back"')}
     <h3 class="hl-h">Select peer</h3>
     <button class="pk-select${peer ? ' on' : ''}" data-act="pk-peers" aria-haspopup="dialog">${peer ? `${pkAv(peer)}<span><b>${peer.n}</b><small>${peer.r}</small></span><em>Change</em>` : `<span class="pk-av pk-none">${ic('search', 18, 2)}</span><span><b>Select a peer</b><small>Search by name or topic</small></span>${ic('chev', 16, 2.2)}`}</button>
-    ${peer ? `<div class="pk-info"><p>${peer.about}</p>
-      <dl><div><dt>Experience</dt><dd>${peer.yrs} years</dd></div><div><dt>Speaks</dt><dd>${peer.lang}</dd></div></dl>
-      <div class="pk-tags">${peer.tags.map(t => `<span>${t}</span>`).join('')}</div></div>
+    ${peer ? `<div class="pk-info" style="--pc:${peer.c}">
+      <blockquote><i aria-hidden="true">“</i><p>${peer.about}</p></blockquote>
+      <div class="pk-facts"><div><span>${ic('sparkle', 18, 1.9)}</span><b>${peer.yrs} years</b><small>Experience</small></div><div><span>${ic('chat', 18, 1.9)}</span><b>${peer.lang}</b><small>Speaks</small></div></div>
+      <h4>Can help with</h4>
+      <div class="pk-tags">${peer.tags.map(t => `<span>${ic('check', 12, 3)}${t}</span>`).join('')}</div></div>
     <h3 class="hl-h">Pick a day</h3>
     <div class="pk-cal"><div class="pk-mon"><button data-act="pk-month" data-k="-1" aria-label="Previous month"${canPrev ? '' : ' disabled'}>${ic('back', 16, 2.4)}</button><b>${b.month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</b><button class="next" data-act="pk-month" data-k="1" aria-label="Next month"${canNext ? '' : ' disabled'}>${ic('back', 16, 2.4)}</button></div>
       <div class="pk-grid">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(x => `<em>${x}</em>`).join('')}${cells}</div></div>
     <h3 class="hl-h">Pick a time <small>PT</small></h3>
     <div class="pk-times">${PK_TIMES.map(t => `<button class="${b.time === t ? 'on' : ''}" aria-pressed="${b.time === t}" data-act="pk-set" data-f="time" data-k="${t}">${t}</button>`).join('')}</div>
     <h3 class="hl-h">How to meet</h3>
-    <div class="st-lang pf-seg">${PK_TYPES.map(([k, l]) => `<button class="${b.type === k ? 'on' : ''}" aria-pressed="${b.type === k}" data-act="pk-set" data-f="type" data-k="${k}">${l}</button>`).join('')}</div>
+    <div class="pk-meet">${PK_TYPES.map(([k, l]) => `<button class="${b.type === k ? 'on' : ''}" aria-pressed="${b.type === k}" data-act="pk-set" data-f="type" data-k="${k}"><span>${k === 'video' ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg>' : ic(k === 'phone' ? 'phone' : 'pin', 22, 1.9)}</span><b>${l}</b><em aria-hidden="true">${ic('check', 11, 3.4)}</em></button>`).join('')}</div>
     <button class="pk-main pk-confirm" data-act="pk-confirm"${ready ? '' : ' disabled'}>${ready ? `Book ${pkDate(b.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${b.time}` : 'Choose a day and time'}</button>` : ''}`;
 }
 function pkPeerSheet() {
