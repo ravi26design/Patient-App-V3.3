@@ -358,9 +358,53 @@ function careChat(el) {
   setTimeout(() => { const m = $('#cch-msg', l); m && m.focus({ preventScroll: true }); }, 350);
 }
 let PF_SETTINGS = false, PF_PRIVACY = false, PF_HELP = false, PF_TAB = 'people';
+/* Peer support booking (saved on this device only; sample availability) */
+const PK_COACHES = [
+  { id: 'daniel', i: 'DR', c: '#4B77A6', n: 'Daniel Ruiz', r: 'Your recovery coach' },
+  { id: 'marcus', i: 'MT', c: '#4E7A5E', n: 'Marcus T.', r: 'Peer recovery coach' },
+  { id: 'priya', i: 'PS', c: '#6B5BA8', n: 'Priya S.', r: 'Peer support specialist' }];
+const PK_TIMES = ['9:00 AM', '10:30 AM', '1:00 PM', '2:30 PM', '4:00 PM'];
+const PK_TYPES = [['video', 'Video'], ['phone', 'Phone'], ['person', 'In person']];
+let PF_BOOK = null, PK_ASK = false;
+const pkKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const pkDate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const pkCoach = id => PK_COACHES.find(c => c.id === id) || PK_COACHES[0];
+const pkAv = c => `<span class="pk-av" style="background:color-mix(in srgb,${c.c} 16%,#fff);color:${c.c}">${c.i}</span>`;
+function pkCard() {
+  const a = S.appt;
+  if (!a || a.date < pkKey(new Date())) return `<div class="pk-card"><div class="pk-row">${pkAv(PK_COACHES[0])}<div><b>Talk with a peer coach</b><small>Someone who’s been there, one-on-one</small></div></div>
+    <button class="pk-main" data-act="pk-open">${ic('calendar', 18, 2)}Schedule an appointment</button></div>`;
+  const c = pkCoach(a.coach), d = pkDate(a.date), type = (PK_TYPES.find(t => t[0] === a.type) || PK_TYPES[0])[1];
+  return `<div class="pk-card"><div class="pk-row"><span class="pk-tear"><small>${d.toLocaleDateString('en-US', { month: 'short' })}</small><b>${d.getDate()}</b></span><div><b>${c.n}</b><small>${d.toLocaleDateString('en-US', { weekday: 'long' })} · ${a.time} PT</small><small>${type} session</small></div></div>
+    <div class="pk-btns"><button data-act="pk-open">Reschedule</button><button class="del" data-act="pk-cancel">${PK_ASK ? 'Tap again to cancel' : 'Cancel'}</button></div></div>`;
+}
+function pkScreen(top) {
+  const b = PF_BOOK, now = new Date(), today = pkKey(now), y = b.month.getFullYear(), m = b.month.getMonth();
+  const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+  const canPrev = y > now.getFullYear() || m > now.getMonth(), canNext = (y - now.getFullYear()) * 12 + m - now.getMonth() < 2;
+  let cells = '<span></span>'.repeat(first);
+  for (let n = 1; n <= days; n++) {
+    const d = new Date(y, m, n), k = pkKey(d), off = k <= today || d.getDay() === 0 || d.getDay() === 6;
+    cells += `<button class="${b.date === k ? 'on' : ''}${k === today ? ' now' : ''}" data-act="pk-day" data-k="${k}"${off ? ' disabled' : ''} aria-label="${d.toDateString()}" aria-pressed="${b.date === k}">${n}</button>`;
+  }
+  const ready = b.date && b.time;
+  $('#v-me').innerHTML = `${top('Schedule', 'data-act="me-back"')}
+    <h3 class="hl-h">Choose a coach</h3>
+    <div class="pk-coaches">${PK_COACHES.map(c => `<button class="${b.coach === c.id ? 'on' : ''}" aria-pressed="${b.coach === c.id}" data-act="pk-set" data-f="coach" data-k="${c.id}">${pkAv(c)}<span><b>${c.n}</b><small>${c.r}</small></span><i>${ic('check', 13, 3)}</i></button>`).join('')}</div>
+    <h3 class="hl-h">Pick a day</h3>
+    <div class="pk-cal"><div class="pk-mon"><button data-act="pk-month" data-k="-1" aria-label="Previous month"${canPrev ? '' : ' disabled'}>${ic('back', 16, 2.4)}</button><b>${b.month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</b><button class="next" data-act="pk-month" data-k="1" aria-label="Next month"${canNext ? '' : ' disabled'}>${ic('back', 16, 2.4)}</button></div>
+      <div class="pk-grid">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(x => `<em>${x}</em>`).join('')}${cells}</div></div>
+    <h3 class="hl-h">Pick a time <small>PT</small></h3>
+    <div class="pk-times">${PK_TIMES.map(t => `<button class="${b.time === t ? 'on' : ''}" aria-pressed="${b.time === t}" data-act="pk-set" data-f="time" data-k="${t}">${t}</button>`).join('')}</div>
+    <h3 class="hl-h">How to meet</h3>
+    <div class="st-lang pf-seg">${PK_TYPES.map(([k, l]) => `<button class="${b.type === k ? 'on' : ''}" aria-pressed="${b.type === k}" data-act="pk-set" data-f="type" data-k="${k}">${l}</button>`).join('')}</div>
+    <button class="pk-main pk-confirm" data-act="pk-confirm"${ready ? '' : ' disabled'}>${ready ? `Book ${pkDate(b.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${b.time}` : 'Choose a day and time'}</button>`;
+}
+function pkRedraw() { const v = $('#v-me'), y = v.scrollTop; renderMe(); v.scrollTop = y; }
 function renderMe() {
   const lab = (title, extra = '') => `<div class="pf-lab"><span>${title}</span>${extra}</div>`;
   const top = (title, attrs) => `<div class="pf-top"><button ${attrs} aria-label="Back">${ic('back', 22)}</button><h2>${title}</h2><span></span></div>`;
+  if (PF_BOOK) { pkScreen(top); return; }
   if (PF_HELP) {
     const faq = [
       ['How do I earn rewards?', 'Finish your daily reflection and your activity. The amount for each is shown at the top of Home.'],
@@ -424,6 +468,7 @@ function renderMe() {
     ${lab('Medication')}<div class="pf-card">${meds.map(m => `<div class="pf-row"><span class="pf-ic blue">${ic('pill', 20, 1.8)}</span><div><b>${esc(m)}</b><small>Daily · Sublingual · Prescribed by Dr. Rivera</small></div></div>`).join('')}</div>
     ${lab('What Helps Me', `<button class="pf-edit" data-act="pf-helps-edit" aria-label="Edit what helps me">${ic('pencil', 16, 1.8)}</button>`)}<div class="pf-card">
       <div class="pf-help">${helps.map(([i, c, t]) => `<div class="hp-${c}"><span>${ic(i, 24, 1.7)}</span><b>${t}</b></div>`).join('')}</div></div>
+    ${lab('Peer Support')}${pkCard()}
     <div class="st-lang pf-seg" role="tablist">${[['people', 'My People'], ['care', 'Care Team']].map(([k, l]) => `<button role="tab" aria-selected="${PF_TAB === k}" class="${PF_TAB === k ? 'on' : ''}" data-act="pf-tab" data-k="${k}">${l}</button>`).join('')}</div>
     <div class="pf-card pf-people">${PF_TAB === 'care' ? care.map(([t, i, n, r, c]) => `<div class="pf-row">${av(c, i === 'Sp' ? 'MR' : i)}<div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><button class="call" data-act="care-call" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Call ${n}">${ic('phone', 16, 2)}</button><button class="txt" data-act="care-chat" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Chat with ${n}">${ic('sms', 16, 2)}</button></span></div>`).join('') : [...PF_PEOPLE, ...(S.people || []).map(x => [x.c, x.i, x.n, x.r, x.p])].map(([c, i, n, r, p]) => { const d = String(p || '').replace(/[^\d+]/g, ''); if (!d) return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${esc(n)}</b><small>${esc(r)}</small></div></div>`; return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><a class="call" href="tel:${d}" aria-label="Call ${n}">${ic('phone', 16, 2)}</a><a class="txt" href="sms:${d}" aria-label="Text ${n}">${ic('sms', 16, 2)}</a></span></div>`; }).join('') + `<button class="pf-addrow" data-act="pf-add">${ic('plus', 16, 2.4)}Add a person</button>`}</div>
     <div class="pf-card pf-list pf-menu">${menu.map(([t, i, l, a, d]) => `<button class="pf-mrow t-${t}" data-act="${a}" data-t="${d}"><span class="pf-mic">${ic(i, 20, 1.8)}</span><b>${l}</b>${ic('chev', 16, 2.2)}</button>`).join('')}
@@ -740,12 +785,23 @@ Object.assign(ACT, {
   'pf-add': () => openAddPerson(),
   'pf-tab': el => { const v = $('#v-me'), y = v.scrollTop; PF_TAB = el.dataset.k; renderMe(); v.scrollTop = y; },
   'me-settings': () => { PF_SETTINGS = true; renderMe(); $('#v-me').scrollTop = 0; },
+  'pk-open': () => {
+    const a = S.appt && S.appt.date >= pkKey(new Date()) ? S.appt : null, d = a ? pkDate(a.date) : new Date();
+    PK_ASK = false;
+    PF_BOOK = { coach: a ? a.coach : 'daniel', date: a ? a.date : '', time: a ? a.time : '', type: a ? a.type : 'video', month: new Date(d.getFullYear(), d.getMonth(), 1) };
+    renderMe(); $('#v-me').scrollTop = 0;
+  },
+  'pk-set': el => { PF_BOOK[el.dataset.f] = el.dataset.k; pkRedraw(); },
+  'pk-day': el => { PF_BOOK.date = el.dataset.k; pkRedraw(); },
+  'pk-month': el => { PF_BOOK.month = new Date(PF_BOOK.month.getFullYear(), PF_BOOK.month.getMonth() + +el.dataset.k, 1); pkRedraw(); },
+  'pk-confirm': () => { const { coach, date, time, type } = PF_BOOK; if (!date || !time) return; S.appt = { coach, date, time, type }; save(); PF_BOOK = null; renderMe(); $('#v-me').scrollTop = 0; toast('Appointment booked with ' + pkCoach(coach).n); },
+  'pk-cancel': () => { if (!PK_ASK) { PK_ASK = true; pkRedraw(); return; } PK_ASK = false; delete S.appt; save(); pkRedraw(); toast('Appointment cancelled'); },
   'me-help': () => { PF_HELP = true; renderMe(); $('#v-me').scrollTop = 0; },
   'me-privacy': () => { PF_PRIVACY = true; renderMe(); $('#v-me').scrollTop = 0; },
   'pv-toggle': el => { const v = $('#v-me'), y = v.scrollTop, k = el.dataset.k; S.privacy = Object.assign({ people: true, name: true, improve: false }, S.privacy); S.privacy[k] = !S.privacy[k]; save(); renderMe(); v.scrollTop = y; },
   'pv-download': () => toast('Demo only: no request was sent'),
   'pv-delete': () => toast('Demo only: nothing was deleted'),
-  'me-back': () => { PF_HELP = false; PF_PRIVACY = false; PF_SETTINGS = false; renderMe(); $('#v-me').scrollTop = 0; },
+  'me-back': () => { PF_BOOK = null; PF_HELP = false; PF_PRIVACY = false; PF_SETTINGS = false; renderMe(); $('#v-me').scrollTop = 0; },
   'ap-sw': el => { const on = !el.classList.contains('on'); el.classList.toggle('on', on); el.setAttribute('aria-checked', on); },
   'ap-save': el => {
     const l = layerOf(el), n = $('#ap-name').value.trim(), rel = ($('#ap-rel .on') || {}).dataset.r || 'Friend', ph = $('#ap-phone').value.trim(), em = $('#ap-email').value.trim();
@@ -957,4 +1013,4 @@ Object.assign(ACT, {
   }
 });
 
-document.addEventListener('click', e => { if (e.target.closest('[data-act="tab"]')) PF_SETTINGS = PF_PRIVACY = PF_HELP = false; }, true);
+document.addEventListener('click', e => { if (e.target.closest('[data-act="tab"]')) { PF_SETTINGS = PF_PRIVACY = PF_HELP = PK_ASK = false; PF_BOOK = null; } }, true);
