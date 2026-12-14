@@ -1086,3 +1086,8 @@ html body #phone #v-me .se-theme.dark .se-prev i:first-child{background:#7FA9CF}
 html body #phone #v-me .se-name{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;font:600 14.5px Inter,system-ui,sans-serif;color:#1F2A37}
 html body #phone #v-me .se-theme em{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:24px;height:24px;border:2px solid #fff;border-radius:50%;background:#6C9FCC;color:#fff}
 html body #phone #v-me .hl-h+.pf-seg{margin-top:0!important}
+
+/* My Profile: call and message buttons filled with their icon colour */
+html body #phone #v-me .pf-people .pf-btns>.call{background:#4E7A5E!important;color:#fff!important}
+html body #phone #v-me .pf-people .pf-btns>.txt{background:#4B77A6!important;color:#fff!important}
+html body #phone #v-me .pf-people .pf-btns>* svg{stroke:#fff!important}
