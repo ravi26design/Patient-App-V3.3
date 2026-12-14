@@ -398,12 +398,17 @@ function renderMe() {
     return;
   }
   if (PF_SETTINGS) {
+    const on = S.remindOn !== false, th = S.theme || 'light', lang = S.profile.lang || 'en';
+    const cur = (S.remindTime || '').slice(0, 5) || ({ morning: '08:00', afternoon: '13:00', evening: '20:00' })[S.remind];
+    const times = Array.from({ length: 17 }, (_, k) => k + 6).map(h => { const v = String(h).padStart(2, '0') + ':00'; return `<option value="${v}"${v === cur ? ' selected' : ''}>${h % 12 || 12}:00 ${h < 12 ? 'AM' : 'PM'}</option>`; }).join('');
     $('#v-me').innerHTML = `${top('Settings', 'data-act="me-back"')}
-    ${lab('Reminders')}<div class="pf-card">
-      <div class="st-row"><span class="pf-ic blue">${ic('clock', 22, 1.7)}</span><div><b>Daily reminder</b><small id="st-state">${S.remindOn === false ? 'Disabled' : 'Enabled'}</small></div><button class="st-sw${S.remindOn === false ? '' : ' on'}" id="st-sw" role="switch" aria-checked="${S.remindOn !== false}" aria-label="Daily Reflection reminders" data-act="pf-rem-toggle"><i></i></button></div>
-      <div class="st-row st-time${S.remindOn === false ? ' off' : ''}" id="st-time"><span class="pf-ic amber">${ic('sun', 22, 1.7)}</span><div><b>Reminder time</b><small>${remindTime()} PT</small><small class="st-by">${S.remindCustom ? 'Your preferred time' : 'Set by your care team. You can choose your own time.'}</small></div><select id="pf-time" aria-label="Daily Reflection time"${S.remindOn === false ? ' disabled' : ''}>${Array.from({ length: 17 }, (_, k) => k + 6).map(h => { const v = String(h).padStart(2, '0') + ':00', cur = (S.remindTime || '').slice(0, 5) || ({ morning: '08:00', afternoon: '13:00', evening: '20:00' })[S.remind]; return `<option value="${v}"${v === cur ? ' selected' : ''}>${h % 12 || 12}:00 ${h < 12 ? 'AM' : 'PM'}</option>`; }).join('')}</select></div></div>
-    ${lab('Appearance')}<div class="pf-card"><div class="st-lang">${[['light', 'Light', 'sun'], ['dark', 'Dark', 'moon']].map(([k, l, i]) => `<button class="${(S.theme || 'light') === k ? 'on' : ''}" data-act="pf-theme" data-k="${k}">${ic(i, 16, 2)}${l}</button>`).join('')}</div></div>
-    ${lab('Language')}<div class="pf-card"><div class="st-lang">${[['en', 'English'], ['es', 'Español']].map(([k, l]) => `<button class="${(S.profile.lang || 'en') === k ? 'on' : ''}" data-act="pf-lang" data-k="${k}">${(S.profile.lang || 'en') === k ? ic('check', 16, 2.6) : ''}${l}</button>`).join('')}</div></div>`;
+    <h3 class="hl-h">Reminders</h3>
+    <div class="se-card"><span class="hl-ic blue">${ic('clock', 19, 1.9)}</span><div><b>Daily reminder</b><small>${on ? 'For your daily reflection' : 'Reminders are off'}</small></div><button class="st-sw${on ? ' on' : ''}" id="st-sw" role="switch" aria-checked="${on}" aria-label="Daily Reflection reminders" data-act="pf-rem-toggle"><i></i></button></div>
+    <div class="se-card st-time${on ? '' : ' off'}" id="st-time"><span class="hl-ic gold">${ic('sun', 19, 1.9)}</span><div><b>Reminder time</b><small>${S.remindCustom ? 'Your time · PT' : 'Care team time · PT'}</small></div><select id="pf-time" aria-label="Daily Reflection time"${on ? '' : ' disabled'}>${times}</select></div>
+    <h3 class="hl-h">Appearance</h3>
+    <div class="se-themes">${[['light', 'Light', 'sun'], ['dark', 'Dark', 'moon']].map(([k, l, i]) => `<button class="se-theme ${k}${th === k ? ' on' : ''}" aria-pressed="${th === k}" data-act="pf-theme" data-k="${k}"><span class="se-prev"><i></i><i></i><i></i></span><span class="se-name">${ic(i, 16, 2)}${l}</span>${th === k ? `<em>${ic('check', 13, 3)}</em>` : ''}</button>`).join('')}</div>
+    <h3 class="hl-h">Language</h3>
+    <div class="st-lang pf-seg">${[['en', 'English'], ['es', 'Español']].map(([k, l]) => `<button class="${lang === k ? 'on' : ''}" aria-pressed="${lang === k}" data-act="pf-lang" data-k="${k}">${l}</button>`).join('')}</div>`;
     return;
   }
   const full = [S.name, S.last].filter(Boolean).join(' ') || 'Friend', name = esc(full);
