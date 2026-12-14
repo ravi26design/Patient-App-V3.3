@@ -1206,7 +1206,7 @@ html[data-theme="dark"] body #phone #v-me .pk-head,html[data-theme="dark"] body 
 /* Peer booking: confirmation sheet */
 html body #phone .pk-done{width:100%;text-align:center;background:#fff!important}
 html body #phone .pk-done .grab{display:block;width:40px;height:5px;margin:-8px auto 18px;border-radius:3px;background:#C9D2DC}
-html body #phone .pk-done .pk-tick{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 16px;border-radius:50%;background:#4E7A5E;color:#fff;box-shadow:0 0 0 10px #E5EFE7;animation:pkpop .45s cubic-bezier(.2,1.4,.4,1) both}
+html body #phone .pk-done .pk-tick{display:grid;place-items:center;width:76px;height:76px;margin:18px auto 26px;border-radius:50%;background:#2FAE72;color:#fff;box-shadow:0 0 0 10px #DCF5E8,0 0 0 20px #F1FBF6;animation:pkpop .45s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes pkpop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 html body #phone .pk-done h2{margin:0 0 6px;font-family:var(--f-disp,'Fraunces',serif)!important;font-size:26px!important;font-weight:500!important;color:#1F2A37}
 html body #phone .pk-done p{margin:0 0 18px;font-size:14.5px;color:#6B7783}
