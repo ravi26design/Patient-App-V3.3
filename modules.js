@@ -632,8 +632,14 @@ function renderMe() {
     ['care', 'Care Team', 'Your doctor and therapist', care.map(([, i, , , c], k) => [c || tints[k], i === 'Sp' ? 'MR' : i])],
     ['peer', 'Peer Team', 'People who’ve been there', PK_COACHES.map(c => [c.c, c.i])]];
   const nextCard = next ? (() => {
-    const c = pkCoach(next.coach), d = pkDate(next.date), st = pkState(next);
-    return `<button class="ps-next" data-act="pk-appts"><span class="pk-tear"><small>${d.toLocaleDateString('en-US', { month: 'short' })}</small><b>${d.getDate()}</b></span><span class="ps-txt"><b>${c.n}</b><small>${d.toLocaleDateString('en-US', { weekday: 'long' })} at ${next.time}</small><em class="pk-tag ${st === 'accepted' ? 'done' : 'wait'}">${st === 'accepted' ? 'Confirmed' : 'Waiting for reply'}</em></span>${ic('chev', 16, 2.2)}</button>`;
+    const c = pkCoach(next.coach), d = pkDate(next.date), ok = pkState(next) === 'accepted', first = c.n.split(' ')[0];
+    const type = (PK_TYPES.find(t => t[0] === next.type) || PK_TYPES[0])[1];
+    const days = Math.round((d - pkDate(pkKey(new Date()))) / 864e5);
+    const day = days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'short' });
+    return `<button class="ps-next ${ok ? 'ok' : 'wait'}" data-act="pk-appts">
+      <span class="ps-top">${pkAv(c)}<span class="ps-txt"><b>${c.n}</b><small>${type} session · 1 hour</small></span><span class="ps-go">${ic('chev', 14, 2.6)}</span></span>
+      <span class="ps-when"><span><i>${ic('calendar', 16, 2)}</i><span><small>${day}</small><b>${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</b></span></span><span><i>${ic('clock', 16, 2)}</i><span><small>Time · PT</small><b>${pkRange(next.time)}</b></span></span></span>
+      <span class="ps-status">${ic(ok ? 'check' : 'clock', 14, 2.8)}${ok ? 'Confirmed. See you there.' : `Waiting for ${first} to reply`}</span></button>`;
   })() : `<div class="ps-book"><div class="ps-people" aria-hidden="true">${PK_COACHES.slice(0, 4).map(c => face(c.c, c.i)).join('')}<span class="pf-av ps-more">+${PK_COACHES.length - 4}</span></div>
     <b>Need someone to <em>talk to?</em></b><small>One-on-one with a peer who’s been there.</small><button class="pk-main" data-act="pk-open">${ic('calendar', 18, 2)}Book a session</button><button class="ps-link" data-act="pk-appts" data-tab="past">See past sessions${ic('chev', 13, 2.6)}</button></div>`;
   const menu = [['g', 'gear', 'Settings', 'me-settings', ''], ['b', 'shield', 'Privacy &amp; Data Sharing', 'me-privacy', ''], ['b', 'sparkle', 'Help', 'me-help', '']];

@@ -1346,3 +1346,19 @@ html body #phone #v-me .ps-book>small{margin:6px 0 16px;text-wrap:balance}
 html body #phone #v-me .ps-link{display:flex;align-items:center;justify-content:center;gap:4px}
 html body #phone #v-me .pk-hero h3{text-wrap:balance}
 html body #phone #v-me .pk-hero h3 em{white-space:nowrap}
+
+/* profile: next session card */
+html body #phone #v-me .ps-next{display:block;padding:0;border:1px solid #DCE7F3;border-radius:24px;background:#fff;overflow:hidden;box-shadow:0 8px 22px rgba(60,84,110,.07)}
+html body #phone #v-me .ps-next span{display:block}
+html body #phone #v-me .ps-next .ps-top{display:flex;align-items:center;gap:12px;padding:16px 14px 0 16px}
+html body #phone #v-me .ps-next .ps-top .pk-av{display:grid;place-items:center;flex:none;width:46px;height:46px}
+html body #phone #v-me .ps-next .ps-top .ps-go{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#E4EDF7;color:#4B77A6}
+html body #phone #v-me .ps-next .ps-when{display:grid;grid-template-columns:1fr 1.25fr;margin:14px 14px 14px;padding:11px 4px;border-radius:16px;background:#F3F7FC}
+html body #phone #v-me .ps-next .ps-when>span{display:flex;align-items:center;gap:8px;min-width:0;padding:0 8px}
+html body #phone #v-me .ps-next .ps-when>span+span{border-left:1px solid #DCE7F3}
+html body #phone #v-me .ps-next .ps-when i{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:#4B77A6}
+html body #phone #v-me .ps-next .ps-when small{font:400 11px Inter,system-ui,sans-serif;color:#8A94A0}
+html body #phone #v-me .ps-next .ps-when b{display:block;margin-top:2px;font:600 13px Inter,system-ui,sans-serif;color:#1F2A37;white-space:nowrap}
+html body #phone #v-me .ps-next .ps-status{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 12px;font:600 13px Inter,system-ui,sans-serif}
+html body #phone #v-me .ps-next.wait .ps-status{background:#FBF0D6;color:#8A6516}
+html body #phone #v-me .ps-next.ok .ps-status{background:#E5EFE7;color:#17784C}
