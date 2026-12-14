@@ -368,6 +368,8 @@ const PK_COACHES = [
   { id: 'tasha', i: 'TB', c: '#2F7C78', n: 'Tasha Brooks', r: 'Recovery coach', yrs: 7, lang: 'English', tags: ['Appointments', 'Benefits', 'Sleep'], about: 'I help with the practical side: appointments, benefits and daily structure.' }];
 const PK_TIMES = ['9:00 AM', '10:30 AM', '1:00 PM', '2:30 PM', '4:00 PM'];
 const PK_TYPES = [['video', 'Video'], ['phone', 'Phone'], ['person', 'In person']];
+const PK_REMIND = [['15', '15 min before'], ['60', '1 hour before'], ['1440', '1 day before'], ['0', 'No reminder']];
+const pkRemind = a => (PK_REMIND.find(r => r[0] === a.remind) || PK_REMIND[1])[1];
 let PF_BOOK = null, PK_ASK = '', PF_APPTS = false, PK_TAB = 'up';
 const pkKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const pkDate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -400,7 +402,7 @@ let pkBannerT;
 function pkBanner(note) {
   $('#phone .pk-banner')?.remove();
   const el = document.createElement('button'); el.className = 'pk-banner ' + note.kind; el.setAttribute('role', 'status');
-  el.innerHTML = `<span>${ic(note.kind === 'accepted' ? 'check' : 'x', 18, 3)}</span><div><b>${note.title}</b><small>${note.body}</small></div>`;
+  el.innerHTML = `<span>${pkNoteIcon(note.kind)}</span><div><b>${note.title}</b><small>${note.body}</small></div>`;
   el.addEventListener('click', () => { el.remove(); note.read = true; save(); PK_TAB = 'up'; go('me'); ACT['pk-appts'](); });
   $('#phone').appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
   clearTimeout(pkBannerT); pkBannerT = setTimeout(() => { el.classList.remove('in'); setTimeout(() => el.remove(), 320); }, 6000);
@@ -413,10 +415,19 @@ function pkRespond(id, ok) {
   const note = { kind: a.status, read: false, title: ok ? `${first} accepted your request` : `${first} can’t make that time`, body: ok ? `${when} is now blocked for you and ${first}.` : `${when} was not booked. Pick another time.` };
   S.notes = [note, ...(S.notes || [])].slice(0, 20); save(); renderMe(); pkBanner(note);
 }
+const pkNoteIcon = k => ic(k === 'accepted' ? 'check' : k === 'reminder' ? 'clock' : 'x', 18, 3);
+function pkDue() {
+  const now = Date.now(), a = pkUpcoming().find(x => pkState(x) === 'accepted' && !x.reminded && x.remind && x.remind !== '0' && now >= pkAt(x) - x.remind * 60000);
+  if (!a) return;
+  a.reminded = true;
+  const note = { kind: 'reminder', read: false, title: `Reminder: session with ${pkCoach(a.coach).n.split(' ')[0]}`, body: `${pkDate(a.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}, ${pkRange(a.time)} PT` };
+  S.notes = [note, ...(S.notes || [])].slice(0, 20); save(); if (!$('#v-me').hidden && !PF_BOOK) renderMe(); pkBanner(note);
+}
+setInterval(pkDue, 30000);
 function pkNotes() {
   const list = S.notes || [];
   const l = pushLayer(`<div class="sheet pk-done pk-inbox" role="dialog" aria-label="Notifications"><span class="grab"></span><h2>Notifications</h2>
-    <div class="pk-feed">${list.map(n => `<button class="${n.kind}${n.read ? '' : ' new'}" data-k="note"><span>${ic(n.kind === 'accepted' ? 'check' : 'x', 18, 3)}</span><div><b>${n.title}</b><small>${n.body}</small></div></button>`).join('') || '<p>No notifications yet.</p>'}</div>
+    <div class="pk-feed">${list.map(n => `<button class="${n.kind}${n.read ? '' : ' new'}" data-k="note"><span>${pkNoteIcon(n.kind)}</span><div><b>${n.title}</b><small>${n.body}</small></div></button>`).join('') || '<p>No notifications yet.</p>'}</div>
     <button class="pk-ok" data-act="close-layer">Close</button></div>`, 'sheet-wrap');
   list.forEach(n => n.read = true); save(); renderMe();
   l.addEventListener('click', e => {
@@ -441,6 +452,7 @@ function pkItem(a, past) {
   return `<div class="pk-card pk-appt${past ? ' past' : ''} is-${st}">
     <div class="pk-who">${pkAv(c)}<div><b>${c.n}</b><small>${type} · 1 hour</small></div><em class="pk-tag ${tag[0]}">${ic(past ? 'check' : icon, 12, 3)}${tag[1]}</em></div>
     <div class="pk-when"><div><span>${ic('calendar', 16, 2)}</span><p><small>Date</small><b>${d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</b></p></div><div><span>${ic('clock', 16, 2)}</span><p><small>Time · PT</small><b>${pkRange(a.time)}</b></p></div></div>
+    ${!past && st !== 'declined' && a.remind !== '0' ? `<p class="pk-rem">${PK_BELL}Reminder ${pkRemind(a)}</p>` : ''}
     ${!past && st === 'declined' ? `<p class="pk-why">${first} can’t make this time.</p>` : ''}${past ? '' : `<div class="pk-btns">${btns}</div>`}
     ${!past && st === 'pending' ? `<div class="pk-demo"><span>Preview only · reply as ${first}</span><button data-act="pk-reply" data-id="${a.id}" data-ok="1">Accept</button><button data-act="pk-reply" data-id="${a.id}" data-ok="">Decline</button></div>` : ''}</div>`;
 }
@@ -498,6 +510,8 @@ function pkScreen(top) {
     <div class="pk-times">${PK_TIMES.map(t => `<button class="${b.time === t ? 'on' : ''}" aria-pressed="${b.time === t}" data-act="pk-set" data-f="time" data-k="${t}"${pkPassed(b.date, t) || pkHold(b, t) ? ' disabled' : ''}>${t}${pkHold(b, t) ? `<small>${pkHold(b, t)}</small>` : ''}</button>`).join('')}</div>
     <h3 class="hl-h">How to meet</h3>
     <div class="pk-meet">${PK_TYPES.map(([k, l]) => `<button class="${b.type === k ? 'on' : ''}" aria-pressed="${b.type === k}" data-act="pk-set" data-f="type" data-k="${k}"><span>${k === 'video' ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg>' : ic(k === 'phone' ? 'phone' : 'pin', 22, 1.9)}</span><b>${l}</b><em aria-hidden="true">${ic('check', 11, 3.4)}</em></button>`).join('')}</div>
+    <h3 class="hl-h">Remind me</h3>
+    <div class="pk-times pk-remind">${PK_REMIND.map(([k, l]) => `<button class="${b.remind === k ? 'on' : ''}" aria-pressed="${b.remind === k}" data-act="pk-set" data-f="remind" data-k="${k}">${l}</button>`).join('')}</div>
     <button class="pk-main pk-confirm" data-act="pk-confirm"${ready ? '' : ' disabled'}>${ready ? `Request ${pkDate(b.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${b.time}` : b.date ? 'Choose a time' : 'Choose a day and time'}</button>`;
 }
 function pkDone(a) {
@@ -506,7 +520,7 @@ function pkDone(a) {
   const l = pushLayer(`<div class="sheet pk-done" role="dialog" aria-label="Request sent"><span class="grab"></span>
     <span class="pk-tick">${ic('check', 34, 3)}</span>
     <h2>Request sent!</h2><p>We’ll notify you when ${c.n} accepts or declines.</p>
-    <div class="pk-sum">${row('calendar', 'Date', pkDate(a.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }))}${row('clock', 'Time', pkRange(a.time) + ' PT')}${row(a.type === 'person' ? 'pin' : a.type === 'phone' ? 'phone' : 'chat', 'Meeting', type)}</div>
+    <div class="pk-sum">${row('calendar', 'Date', pkDate(a.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }))}${row('clock', 'Time', pkRange(a.time) + ' PT')}${row(a.type === 'person' ? 'pin' : a.type === 'phone' ? 'phone' : 'chat', 'Meeting', type)}${row('clock', 'Reminder', pkRemind(a))}</div>
     <button class="pk-ok" data-act="close-layer">Done</button>
     <button class="pk-edit-b" data-k="edit">Change booking</button><button class="pk-edit-b" data-k="list">View my appointments</button></div>`, 'sheet-wrap');
   l.addEventListener('click', e => {
@@ -920,7 +934,7 @@ Object.assign(ACT, {
   'pk-open': el => {
     const a = pkList().find(x => x.id === (el && el.dataset.id)) || null, d = a ? pkDate(a.date) : pkFirstDay();
     PK_ASK = '';
-    PF_BOOK = { id: a ? a.id : '', step: a ? 2 : 1, coach: a ? a.coach : '', date: a ? a.date : pkKey(d), time: a && pkState(a) !== 'declined' ? a.time : '', type: a ? a.type : 'video', month: new Date(d.getFullYear(), d.getMonth(), 1) };
+    PF_BOOK = { id: a ? a.id : '', step: a ? 2 : 1, coach: a ? a.coach : '', date: a ? a.date : pkKey(d), time: a && pkState(a) !== 'declined' ? a.time : '', type: a ? a.type : 'video', remind: a && a.remind || '60', month: new Date(d.getFullYear(), d.getMonth(), 1) };
     renderMe(); $('#v-me').scrollTop = 0;
   },
   'pk-peer': el => { PF_BOOK.coach = el.dataset.k; PF_BOOK.step = 2; renderMe(); $('#v-me').scrollTop = 0; },
@@ -929,8 +943,8 @@ Object.assign(ACT, {
   'pk-day': el => { PF_BOOK.date = el.dataset.k; if (PF_BOOK.time && pkPassed(PF_BOOK.date, PF_BOOK.time)) PF_BOOK.time = ''; pkRedraw(); },
   'pk-month': el => { PF_BOOK.month = new Date(PF_BOOK.month.getFullYear(), PF_BOOK.month.getMonth() + +el.dataset.k, 1); pkRedraw(); },
   'pk-confirm': () => {
-    const { id, coach, date, time, type } = PF_BOOK; if (!date || !time) return;
-    const a = { id: id || 'a' + Date.now(), coach, date, time, type, status: 'pending' };
+    const { id, coach, date, time, type, remind } = PF_BOOK; if (!date || !time) return;
+    const a = { id: id || 'a' + Date.now(), coach, date, time, type, remind, status: 'pending' };
     S.appts = [...pkList().filter(x => x.id !== a.id), a]; save(); PF_BOOK = null; PK_TAB = 'up'; renderMe(); $('#v-me').scrollTop = 0; pkDone(a);
   },
   'pk-cancel': el => pkAskCancel(el.dataset.id),
