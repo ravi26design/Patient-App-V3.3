@@ -360,9 +360,12 @@ function careChat(el) {
 let PF_SETTINGS = false, PF_PRIVACY = false, PF_HELP = false, PF_TAB = 'people';
 /* Peer support booking (saved on this device only; sample availability) */
 const PK_COACHES = [
-  { id: 'daniel', i: 'DR', c: '#4B77A6', n: 'Daniel Ruiz', r: 'Your recovery coach' },
-  { id: 'marcus', i: 'MT', c: '#4E7A5E', n: 'Marcus T.', r: 'Peer recovery coach' },
-  { id: 'priya', i: 'PS', c: '#6B5BA8', n: 'Priya S.', r: 'Peer support specialist' }];
+  { id: 'daniel', i: 'DR', c: '#4B77A6', n: 'Daniel Ruiz', r: 'Your recovery coach', yrs: 6, lang: 'English, Spanish', tags: ['Cravings', 'Medication support', 'Work'], about: 'In recovery since 2018. I help you build a routine that holds up on hard days.' },
+  { id: 'marcus', i: 'MT', c: '#4E7A5E', n: 'Marcus T.', r: 'Peer recovery coach', yrs: 4, lang: 'English', tags: ['Housing', 'Meetings', 'Fatherhood'], about: 'I’ve rebuilt work and family life in recovery, and I’m glad to walk through it with you.' },
+  { id: 'priya', i: 'PS', c: '#6B5BA8', n: 'Priya S.', r: 'Peer support specialist', yrs: 5, lang: 'English, Hindi', tags: ['Anxiety', 'Family', 'Mindfulness'], about: 'Calm, practical support for stress, family conversations and building new habits.' },
+  { id: 'aisha', i: 'AK', c: '#9A7A2E', n: 'Aisha K.', r: 'Peer support specialist', yrs: 3, lang: 'English, Arabic', tags: ['Women’s support', 'Parenting', 'Cravings'], about: 'I support parents and women who are balancing recovery with everything else.' },
+  { id: 'luis', i: 'LG', c: '#B8584C', n: 'Luis G.', r: 'Peer recovery coach', yrs: 8, lang: 'Spanish, English', tags: ['Relapse recovery', 'Legal matters', 'Housing'], about: 'A slip is not the end. I help people get back on track without shame.' },
+  { id: 'tasha', i: 'TB', c: '#2F7C78', n: 'Tasha Brooks', r: 'Recovery coach', yrs: 7, lang: 'English', tags: ['Appointments', 'Benefits', 'Sleep'], about: 'I help with the practical side: appointments, benefits and daily structure.' }];
 const PK_TIMES = ['9:00 AM', '10:30 AM', '1:00 PM', '2:30 PM', '4:00 PM'];
 const PK_TYPES = [['video', 'Video'], ['phone', 'Phone'], ['person', 'In person']];
 let PF_BOOK = null, PK_ASK = false;
@@ -387,10 +390,13 @@ function pkScreen(top) {
     const d = new Date(y, m, n), k = pkKey(d), off = k <= today || d.getDay() === 0 || d.getDay() === 6;
     cells += `<button class="${b.date === k ? 'on' : ''}${k === today ? ' now' : ''}" data-act="pk-day" data-k="${k}"${off ? ' disabled' : ''} aria-label="${d.toDateString()}" aria-pressed="${b.date === k}">${n}</button>`;
   }
-  const ready = b.date && b.time;
+  const peer = PK_COACHES.find(c => c.id === b.coach), ready = peer && b.date && b.time;
   $('#v-me').innerHTML = `${top('Schedule', 'data-act="me-back"')}
-    <h3 class="hl-h">Choose a coach</h3>
-    <div class="pk-coaches">${PK_COACHES.map(c => `<button class="${b.coach === c.id ? 'on' : ''}" aria-pressed="${b.coach === c.id}" data-act="pk-set" data-f="coach" data-k="${c.id}">${pkAv(c)}<span><b>${c.n}</b><small>${c.r}</small></span><i>${ic('check', 13, 3)}</i></button>`).join('')}</div>
+    <h3 class="hl-h">Select peer</h3>
+    <button class="pk-select${peer ? ' on' : ''}" data-act="pk-peers" aria-haspopup="dialog">${peer ? `${pkAv(peer)}<span><b>${peer.n}</b><small>${peer.r}</small></span><em>Change</em>` : `<span class="pk-av pk-none">${ic('search', 18, 2)}</span><span><b>Select a peer</b><small>Search by name or topic</small></span>${ic('chev', 16, 2.2)}`}</button>
+    ${peer ? `<div class="pk-info"><p>${peer.about}</p>
+      <dl><div><dt>Experience</dt><dd>${peer.yrs} years</dd></div><div><dt>Speaks</dt><dd>${peer.lang}</dd></div></dl>
+      <div class="pk-tags">${peer.tags.map(t => `<span>${t}</span>`).join('')}</div></div>
     <h3 class="hl-h">Pick a day</h3>
     <div class="pk-cal"><div class="pk-mon"><button data-act="pk-month" data-k="-1" aria-label="Previous month"${canPrev ? '' : ' disabled'}>${ic('back', 16, 2.4)}</button><b>${b.month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</b><button class="next" data-act="pk-month" data-k="1" aria-label="Next month"${canNext ? '' : ' disabled'}>${ic('back', 16, 2.4)}</button></div>
       <div class="pk-grid">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(x => `<em>${x}</em>`).join('')}${cells}</div></div>
@@ -398,7 +404,23 @@ function pkScreen(top) {
     <div class="pk-times">${PK_TIMES.map(t => `<button class="${b.time === t ? 'on' : ''}" aria-pressed="${b.time === t}" data-act="pk-set" data-f="time" data-k="${t}">${t}</button>`).join('')}</div>
     <h3 class="hl-h">How to meet</h3>
     <div class="st-lang pf-seg">${PK_TYPES.map(([k, l]) => `<button class="${b.type === k ? 'on' : ''}" aria-pressed="${b.type === k}" data-act="pk-set" data-f="type" data-k="${k}">${l}</button>`).join('')}</div>
-    <button class="pk-main pk-confirm" data-act="pk-confirm"${ready ? '' : ' disabled'}>${ready ? `Book ${pkDate(b.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${b.time}` : 'Choose a day and time'}</button>`;
+    <button class="pk-main pk-confirm" data-act="pk-confirm"${ready ? '' : ' disabled'}>${ready ? `Book ${pkDate(b.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${b.time}` : 'Choose a day and time'}</button>` : ''}`;
+}
+function pkPeerSheet() {
+  const l = pushLayer(`<div class="sheet pk-sheet" role="dialog" aria-label="Select peer"><span class="grab"></span>
+    <div class="pk-sh-head"><h2>Select peer</h2><button class="cmp-x" data-act="close-layer" aria-label="Close">${ic('x', 18, 2)}</button></div>
+    <label class="pk-search">${ic('search', 18, 2)}<input type="search" placeholder="Search by name or topic" aria-label="Search peers" autocomplete="off"></label>
+    <div class="pk-list"></div></div>`, 'sheet-wrap');
+  const draw = q => {
+    const hits = PK_COACHES.filter(c => [c.n, c.r, c.lang, ...c.tags].join(' ').toLowerCase().includes(q.trim().toLowerCase()));
+    $('.pk-list', l).innerHTML = hits.map(c => `<button data-peer="${c.id}" class="${PF_BOOK && PF_BOOK.coach === c.id ? 'on' : ''}">${pkAv(c)}<span><b>${c.n}</b><small>${c.r} · ${c.tags[0]}</small></span>${PF_BOOK && PF_BOOK.coach === c.id ? ic('check', 18, 3) : ''}</button>`).join('') || '<p class="pk-empty">No peers match your search.</p>';
+  };
+  draw('');
+  $('input', l).addEventListener('input', e => draw(e.target.value));
+  l.addEventListener('click', e => {
+    const b = e.target.closest('[data-peer]');
+    if (b && PF_BOOK) { PF_BOOK.coach = b.dataset.peer; popLayer(l); pkRedraw(); } else if (e.target === l) popLayer(l);
+  });
 }
 function pkRedraw() { const v = $('#v-me'), y = v.scrollTop; renderMe(); v.scrollTop = y; }
 function renderMe() {
@@ -788,9 +810,10 @@ Object.assign(ACT, {
   'pk-open': () => {
     const a = S.appt && S.appt.date >= pkKey(new Date()) ? S.appt : null, d = a ? pkDate(a.date) : new Date();
     PK_ASK = false;
-    PF_BOOK = { coach: a ? a.coach : 'daniel', date: a ? a.date : '', time: a ? a.time : '', type: a ? a.type : 'video', month: new Date(d.getFullYear(), d.getMonth(), 1) };
+    PF_BOOK = { coach: a ? a.coach : '', date: a ? a.date : '', time: a ? a.time : '', type: a ? a.type : 'video', month: new Date(d.getFullYear(), d.getMonth(), 1) };
     renderMe(); $('#v-me').scrollTop = 0;
   },
+  'pk-peers': () => pkPeerSheet(),
   'pk-set': el => { PF_BOOK[el.dataset.f] = el.dataset.k; pkRedraw(); },
   'pk-day': el => { PF_BOOK.date = el.dataset.k; pkRedraw(); },
   'pk-month': el => { PF_BOOK.month = new Date(PF_BOOK.month.getFullYear(), PF_BOOK.month.getMonth() + +el.dataset.k, 1); pkRedraw(); },
