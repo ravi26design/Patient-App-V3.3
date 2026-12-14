@@ -1300,3 +1300,27 @@ html body #phone #v-me .pf-card.pf-menu.pf-groups{margin-top:0}
 html body #phone #v-me .pf-groups .pf-mrow b{display:block;flex:1;text-align:left}
 html body #phone #v-me .pf-groups .pf-mrow b small{display:block;margin-top:2px;font:400 12.5px/1.35 Inter,system-ui,sans-serif;color:#7B8794}
 html body #phone #v-me .pf-top+.pk-card{margin-top:0}
+
+/* profile: next session, support group and compact "More" list */
+html body #phone #v-me .ps-next{display:flex;align-items:center;gap:14px;width:100%;padding:14px 14px 14px 12px;border:1px solid #CFE0F1;border-radius:24px;background:#EDF4FB;text-align:left;cursor:pointer}
+html body #phone #v-me .ps-next .pk-tear{flex:none;background:#fff}
+html body #phone #v-me .ps-txt{flex:1;min-width:0;display:block;text-align:left}
+html body #phone #v-me .ps-txt>b{display:block;font:600 15.5px Inter,system-ui,sans-serif;color:#1F2A37}
+html body #phone #v-me .ps-txt>small{display:block;margin-top:2px;font:400 13px/1.35 Inter,system-ui,sans-serif;color:#6B7783}
+html body #phone #v-me .ps-next .pk-tag{display:inline-block;margin-top:7px}
+html body #phone #v-me .ps-book{padding:18px 16px 8px;border:1px solid #CFE0F1;border-radius:24px;background:#EDF4FB;text-align:center}
+html body #phone #v-me .ps-book>b{display:block;font:500 20px var(--f-disp,'Fraunces',serif);color:#1F2A37}
+html body #phone #v-me .ps-book>small{display:block;margin:6px 8px 14px;font-size:13.5px;line-height:1.45;color:#6B7783}
+html body #phone #v-me .ps-link{display:block;width:100%;padding:11px;border:0;background:none;color:#4B77A6;font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer}
+html body #phone #v-me .ps-group{border:1px solid #DCE7F3;border-radius:24px;background:#fff;overflow:hidden}
+html body #phone #v-me .ps-group>button{display:flex;align-items:center;gap:10px;width:100%;min-height:72px;padding:12px 14px 12px 16px;border:0;background:none;cursor:pointer}
+html body #phone #v-me .ps-group>button+button{border-top:1px solid #EEF2F6}
+html body #phone #v-me .ps-faces{display:flex;flex:none}
+html body #phone #v-me .ps-faces .pf-av{display:grid;place-items:center;width:30px!important;height:30px!important;border:2px solid #fff;border-radius:50%;font:700 10px Inter,system-ui,sans-serif}
+html body #phone #v-me .ps-faces .pf-av+.pf-av{margin-left:-9px}
+html body #phone #v-me .ps-faces .ps-more{background:#EEF2F6;color:#5D6D7E}
+html body #phone #v-me .pf-card.pf-menu.ps-menu{margin-top:0;gap:0;border:1px solid #DCE7F3!important;border-radius:24px!important;background:#fff!important;overflow:visible}
+html body #phone #v-me .pf-menu.ps-menu .pf-mrow{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:10px 14px!important}
+html body #phone #v-me .pf-menu.ps-menu .pf-mrow+.pf-mrow{border-top:1px solid #EEF2F6!important}
+html body #phone #v-me .pf-menu.ps-menu .pf-mic{width:34px!important;height:34px!important}
+html body #phone #v-me .pf-menu.ps-menu .pf-mrow[data-act=me-logout]{border-top:1px solid #EEF2F6!important;margin:0!important;border-radius:0 0 23px 23px!important;padding:14px!important;background:transparent!important}

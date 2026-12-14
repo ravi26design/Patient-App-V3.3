@@ -617,9 +617,15 @@ function renderMe() {
     return;
   }
   const next = pkUpcoming().find(a => pkState(a) !== 'declined');
-  const groups = [['people', 'users', 'g', 'My People', `${phones.length} people`], ['care', 'shield', 'b', 'Care Team', `${care.length} members`],
-    ['peer', 'chat', 'g', 'Peer Team', `${PK_COACHES.length} peers`]];
-  const appt = next ? `Next: ${pkDate(next.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} at ${next.time}` : 'Book a session with a peer';
+  const tints = ['#4A90D9', '#D8AD63', '#1F9D63', '#8A6FB0'];
+  const stack = list => `<span class="ps-faces" aria-hidden="true">${list.slice(0, 3).map(([c, t]) => face(c, t)).join('')}${list.length > 3 ? `<span class="pf-av ps-more">+${list.length - 3}</span>` : ''}</span>`;
+  const groups = [['people', 'My People', 'Call family and friends', phones.map(([c, t]) => [c, t])],
+    ['care', 'Care Team', 'Your doctor and therapist', care.map(([, i, , , c], k) => [c || tints[k], i === 'Sp' ? 'MR' : i])],
+    ['peer', 'Peer Team', 'People who’ve been there', PK_COACHES.map(c => [c.c, c.i])]];
+  const nextCard = next ? (() => {
+    const c = pkCoach(next.coach), d = pkDate(next.date), st = pkState(next);
+    return `<button class="ps-next" data-act="pk-appts"><span class="pk-tear"><small>${d.toLocaleDateString('en-US', { month: 'short' })}</small><b>${d.getDate()}</b></span><span class="ps-txt"><b>${c.n}</b><small>${d.toLocaleDateString('en-US', { weekday: 'long' })} at ${next.time}</small><em class="pk-tag ${st === 'accepted' ? 'done' : 'wait'}">${st === 'accepted' ? 'Confirmed' : 'Waiting for reply'}</em></span>${ic('chev', 16, 2.2)}</button>`;
+  })() : `<div class="ps-book"><b>Need someone to talk to?</b><small>Book a one-on-one session with a peer who’s been there.</small><button class="pk-main" data-act="pk-open">${ic('calendar', 18, 2)}Book a session</button><button class="ps-link" data-act="pk-appts">See past sessions</button></div>`;
   const menu = [['g', 'gear', 'Settings', 'me-settings', ''], ['b', 'shield', 'Privacy &amp; Data Sharing', 'me-privacy', ''], ['b', 'sparkle', 'Help', 'me-help', '']];
   $('#v-me').innerHTML = `${top('My Profile', 'data-act="tab" data-v="home"')}
     <div class="pf-hero"><span class="pf-hero-av">${avatar(full, 'blue', 104)}</span><h1>${name}</h1><p>Clean since ${since}</p>
@@ -627,9 +633,9 @@ function renderMe() {
     ${lab('Medication')}<div class="pf-card">${meds.map(m => `<div class="pf-row"><span class="pf-ic blue">${ic('pill', 20, 1.8)}</span><div><b>${esc(m)}</b><small>Daily · Sublingual · Prescribed by Dr. Rivera</small></div></div>`).join('')}</div>
     ${lab('What Helps Me', `<button class="pf-edit" data-act="pf-helps-edit" aria-label="Edit what helps me">${ic('pencil', 16, 1.8)}</button>`)}<div class="pf-card">
       <div class="pf-help">${helps.map(([i, c, t]) => `<div class="hp-${c}"><span>${ic(i, 24, 1.7)}</span><b>${t}</b></div>`).join('')}</div></div>
-    ${lab('My Support')}<div class="pf-card pf-list pf-menu pf-groups">${groups.map(([k, i, t, title, sub]) => `<button class="pf-mrow t-${t}" data-act="pf-group" data-k="${k}"><span class="pf-mic">${ic(i, 20, 1.8)}</span><b>${title}<small>${sub}</small></b>${ic('chev', 16, 2.2)}</button>`).join('')}</div>
-    ${lab('Appointments')}<div class="pf-card pf-list pf-menu pf-groups"><button class="pf-mrow t-b" data-act="pk-appts"><span class="pf-mic">${ic('calendar', 20, 1.8)}</span><b>My Appointments<small>${appt}</small></b>${ic('chev', 16, 2.2)}</button></div>
-    <div class="pf-card pf-list pf-menu">${menu.map(([t, i, l, a, d]) => `<button class="pf-mrow t-${t}" data-act="${a}" data-t="${d}"><span class="pf-mic">${ic(i, 20, 1.8)}</span><b>${l}</b>${ic('chev', 16, 2.2)}</button>`).join('')}
+    ${lab(next ? 'Your next session' : 'Appointments')}${nextCard}
+    ${lab('My Support')}<div class="ps-group">${groups.map(([k, title, sub, list]) => `<button data-act="pf-group" data-k="${k}"><span class="ps-txt"><b>${title}</b><small>${sub}</small></span>${stack(list)}${ic('chev', 16, 2.2)}</button>`).join('')}</div>
+    ${lab('More')}<div class="pf-card pf-list pf-menu ps-menu">${menu.map(([t, i, l, a, d]) => `<button class="pf-mrow t-${t}" data-act="${a}" data-t="${d}"><span class="pf-mic">${ic(i, 18, 1.8)}</span><b>${l}</b>${ic('chev', 16, 2.2)}</button>`).join('')}
       <button class="pf-mrow t-r" data-act="me-logout"><span class="pf-mic">${ic('out', 20, 1.8)}</span><b>Log out</b></button></div>`;
 }
 
