@@ -1181,12 +1181,13 @@ html body #phone #v-me .pk-meet button.on em{opacity:1}
 html body #phone #v-me .pk-times button:disabled{background:transparent;color:#C2CAD3;cursor:default}
 
 /* Peer booking in two steps */
-html body #phone #v-me .pk-steps{display:flex;align-items:center;gap:6px;margin:6px 2px 0}
-html body #phone #v-me .pk-steps i{flex:1;height:5px;border-radius:3px;background:#DCE5EF}
-html body #phone #v-me .pk-steps i.on{background:#6C9FCC}
-html body #phone #v-me .pk-steps small{margin-left:8px;font:600 12.5px Inter,system-ui,sans-serif;color:#8A95A1}
-html body #phone #v-me .pk-steps+.hl-h{margin-top:22px}
-html body #phone #v-me .pk-steps+.pk-select{margin-top:20px}
+html body #phone #v-me .pk-head{position:sticky;top:0;z-index:20;padding:4px 0 6px;background:#FAF2EF}
+html body #phone #v-me .pk-head::before{content:"";position:absolute;left:-24px;right:-24px;bottom:0;height:140px;z-index:-1;background:#FAF2EF}
+html body #phone #v-me .pk-head .step-head{margin:0}
+html body #phone #v-me .step-h{margin:14px 0 0!important;text-align:left;font-family:var(--f-disp,'Fraunces',serif)!important;font-size:24px!important;line-height:1.22!important;font-weight:500!important;letter-spacing:-.01em!important}
+html body #phone #v-me .step-h em{font-style:normal;color:var(--cta-d,#4B77A6)}
+html body #phone #v-me .step-p{margin:6px 0 18px;text-align:left;font-size:15px}
+html body #phone #v-me .step-p+.pk-select{margin-top:0}
 html body #phone #v-me .pk-search{display:flex;align-items:center;gap:10px;height:50px;padding:0 18px;border:1px solid #DCE7F3;border-radius:999px;background:#fff;color:#8A95A1}
 html body #phone #v-me .pk-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 15px Inter,system-ui,sans-serif;color:#1F2A37}
 html body #phone #v-me .pk-search:focus-within{border-color:#6C9FCC}
@@ -1199,3 +1200,5 @@ html body #phone #v-me .pk-list b{display:block;font:600 15px/1.3 Inter,system-u
 html body #phone #v-me .pk-list small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:#7B8794}
 html body #phone #v-me .pk-list small.pk-about{margin-top:4px;font-size:12px;color:#4B77A6;font-weight:600}
 html body #phone #v-me .pk-empty{margin:30px 0;text-align:center;color:#8A95A1;font-size:14px}
+
+html[data-theme="dark"] body #phone #v-me .pk-head,html[data-theme="dark"] body #phone #v-me .pk-head::before{background:#F6F6F7}

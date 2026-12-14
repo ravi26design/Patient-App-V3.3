@@ -395,10 +395,10 @@ function pkScreen(top) {
     cells += `<button class="${b.date === k ? 'on' : ''}${k === today ? ' now' : ''}" data-act="pk-day" data-k="${k}"${off ? ' disabled' : ''} aria-label="${d.toDateString()}" aria-pressed="${b.date === k}">${n}</button>`;
   }
   const peer = PK_COACHES.find(c => c.id === b.coach), ready = peer && b.date && b.time;
-  const steps = k => `<div class="pk-steps" aria-label="Step ${k} of 2"><i class="on"></i><i class="${k === 2 ? 'on' : ''}"></i><small>Step ${k} of 2</small></div>`;
+  const steps = k => `<div class="pk-head"><div class="step-head"><button class="back-c" data-act="me-back" aria-label="Back">${ic('back', 20)}</button><div class="step-bar" role="progressbar" aria-label="Step ${k} of 2" aria-valuenow="${k}" aria-valuemin="1" aria-valuemax="2"><i style="width:${k * 50}%"></i></div><span class="step-n"><b>${k}</b>/2</span></div></div>`;
   if (b.step !== 2 || !peer) {
-    $('#v-me').innerHTML = `${top('Schedule', 'data-act="me-back"')}${steps(1)}
-    <h3 class="hl-h">Select a peer</h3>
+    $('#v-me').innerHTML = `${steps(1)}
+    <h1 class="step-h">Select a <em>peer</em></h1><p class="step-p">Choose who you’d like to talk with.</p>
     <label class="pk-search">${ic('search', 18, 2)}<input type="search" placeholder="Search by name or topic" aria-label="Search peers" autocomplete="off"></label>
     <div class="pk-list"></div>`;
     const input = $('#v-me .pk-search input'), draw = () => {
@@ -409,8 +409,8 @@ function pkScreen(top) {
     input.addEventListener('input', () => { b.q = input.value; draw(); });
     return;
   }
-  $('#v-me').innerHTML = `${top('Schedule', 'data-act="me-back"')}
-    ${steps(2)}
+  $('#v-me').innerHTML = `${steps(2)}
+    <h1 class="step-h">Book your <em>session</em></h1><p class="step-p">Pick a day, a time and how to meet.</p>
     <button class="pk-select on" data-act="pk-change">${pkAv(peer)}<span><b>${peer.n}</b><small>${peer.r}</small></span><em>Change</em></button>
     <div class="pk-info" style="--pc:${peer.c}">
       <blockquote><i aria-hidden="true">“</i><p>${peer.about}</p></blockquote>
