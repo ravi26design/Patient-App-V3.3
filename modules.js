@@ -249,7 +249,7 @@ function roomsSheet() {
 
 /* ═════════ PROFILE (Me) - content ported from Patient Dashboard Version 2.0 ═════════ */
 const PF_PEOPLE = [
-  ['#4A90D9', 'DR', 'Daniel Ruiz', 'Your recovery coach', '(310) 555-0142'],
+  ['#4A90D9', 'DR', 'Daniel Ruiz', 'Recovery coach', '(310) 555-0142'],
   ['#D8AD63', 'MS', 'Mom (Sarah M.)', 'Family', '(562) 555-0193'], ['#5E8560', 'JP', 'Jack P.', 'Supportive friend', '(213) 555-0175']
 ];
 /* "What helps me": the options a person can pick from, and which are chosen */
@@ -368,11 +368,14 @@ function renderMe() {
       ['How do I add someone I trust?', 'Open My Profile, choose My People, then tap “Add a person”.'],
       ['Who can see my reflections?', 'Your care team. Open Privacy &amp; Data Sharing to see who can see what.'],
       ['What if I miss a day?', 'That’s okay. Open the app and pick up from today.']];
+    const qi = [['coin', 'gold'], ['clock', 'sage'], ['users', 'blue'], ['shield', 'lav'], ['sun', 'coral']];
     $('#v-me').innerHTML = `${top('Help', 'data-act="me-back"')}
-    <div class="pf-card hl-crisis"><b>In crisis or need to talk now?</b><p>Call or text 988, the Suicide &amp; Crisis Lifeline. In an emergency, call 911.</p>
-      <div><a class="hl-btn" href="tel:988">${ic('phone', 16, 2)}Call 988</a><a class="hl-btn alt" href="sms:988">${ic('sms', 16, 2)}Text 988</a></div></div>
-    ${lab('Common questions')}<div class="pf-card">${faq.map(([q, a]) => `<details class="hl-q"><summary>${q}${ic('chev', 16, 2.2)}</summary><p>${a}</p></details>`).join('')}</div>
-    ${lab('Contact')}<div class="pf-card pf-list"><button class="pf-mrow t-b" data-act="care-chat" data-n="Dr. Chen" data-i="Th" data-r="Therapist · CBT" data-t="purple"><span class="pf-mic">${ic('sms', 20, 1.8)}</span><b>Message my care team</b>${ic('chev', 16, 2.2)}</button></div>`;
+    <section class="hl-hero"><svg class="hl-art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="62" cy="58" r="54" fill="#F4D9D0"/><circle cx="62" cy="58" r="38" fill="#F9E7E0"/><path d="M62 82C44 70 36 60 36 50a13.5 13.5 0 0 1 26-5 13.5 13.5 0 0 1 26 5c0 10-8 20-26 32z" fill="#E59A8C"/><path d="M45 56h9l5-9 7 17 5-8h9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>You’re not alone</h2><p>Call or text 988 any time. In an emergency, call 911.</p>
+      <div><a class="hl-btn" href="tel:988">${ic('phone', 17, 2)}Call 988</a><a class="hl-btn alt" href="sms:988">${ic('sms', 17, 2)}Text 988</a></div></section>
+    <h3 class="hl-h">Common questions</h3>${faq.map(([q, a], k) => `<details class="hl-q" name="hl-faq"><summary><span class="hl-ic ${qi[k][1]}">${ic(qi[k][0], 18, 1.9)}</span><b>${q}</b>${ic('chev', 16, 2.2)}</summary><p>${a}</p></details>`).join('')}
+    <h3 class="hl-h">Still need help?</h3>
+    <button class="hl-care" data-act="care-chat" data-n="Dr. Chen" data-i="Th" data-r="Therapist · CBT" data-t="purple"><span class="hl-av">Th</span><span><b>Message your care team</b><small>Dr. Chen · Therapist</small></span><i>${ic('sms', 18, 2)}</i></button>`;
     return;
   }
   if (PF_PRIVACY) {
@@ -417,8 +420,8 @@ function renderMe() {
     ${lab('What Helps Me', `<button class="pf-edit" data-act="pf-helps-edit" aria-label="Edit what helps me">${ic('pencil', 16, 1.8)}</button>`)}<div class="pf-card">
       <div class="pf-help">${helps.map(([i, c, t]) => `<div class="hp-${c}"><span>${ic(i, 24, 1.7)}</span><b>${t}</b></div>`).join('')}</div></div>
     <div class="st-lang pf-seg" role="tablist">${[['people', 'My People'], ['care', 'Care Team']].map(([k, l]) => `<button role="tab" aria-selected="${PF_TAB === k}" class="${PF_TAB === k ? 'on' : ''}" data-act="pf-tab" data-k="${k}">${l}</button>`).join('')}</div>
-    <div class="pf-card">${PF_TAB === 'care' ? care.map(([t, i, n, r, c]) => `<div class="pf-row">${av(c, i === 'Sp' ? 'MR' : i)}<div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><button class="call" data-act="care-call" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Call ${n}">${ic('phone', 16, 2)}</button><button class="txt" data-act="care-chat" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Chat with ${n}">${ic('sms', 16, 2)}</button></span></div>`).join('') : [...PF_PEOPLE, ...(S.people || []).map(x => [x.c, x.i, x.n, x.r, x.p])].map(([c, i, n, r, p]) => { const d = String(p || '').replace(/[^\d+]/g, ''); if (!d) return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${esc(n)}</b><small>${esc(r)}</small></div></div>`; return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><a class="call" href="tel:${d}" aria-label="Call ${n}">${ic('phone', 16, 2)}</a><a class="txt" href="sms:${d}" aria-label="Text ${n}">${ic('sms', 16, 2)}</a></span></div>`; }).join('') + `<button class="pf-addrow" data-act="pf-add">${ic('plus', 16, 2.4)}Add a person</button>`}</div>
-    <div class="pf-card pf-list">${menu.map(([t, i, l, a, d]) => `<button class="pf-mrow t-${t}" data-act="${a}" data-t="${d}"><span class="pf-mic">${ic(i, 20, 1.8)}</span><b>${l}</b>${ic('chev', 16, 2.2)}</button>`).join('')}
+    <div class="pf-card pf-people">${PF_TAB === 'care' ? care.map(([t, i, n, r, c]) => `<div class="pf-row">${av(c, i === 'Sp' ? 'MR' : i)}<div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><button class="call" data-act="care-call" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Call ${n}">${ic('phone', 16, 2)}</button><button class="txt" data-act="care-chat" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Chat with ${n}">${ic('sms', 16, 2)}</button></span></div>`).join('') : [...PF_PEOPLE, ...(S.people || []).map(x => [x.c, x.i, x.n, x.r, x.p])].map(([c, i, n, r, p]) => { const d = String(p || '').replace(/[^\d+]/g, ''); if (!d) return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${esc(n)}</b><small>${esc(r)}</small></div></div>`; return `<div class="pf-row"><span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span><div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><a class="call" href="tel:${d}" aria-label="Call ${n}">${ic('phone', 16, 2)}</a><a class="txt" href="sms:${d}" aria-label="Text ${n}">${ic('sms', 16, 2)}</a></span></div>`; }).join('') + `<button class="pf-addrow" data-act="pf-add">${ic('plus', 16, 2.4)}Add a person</button>`}</div>
+    <div class="pf-card pf-list pf-menu">${menu.map(([t, i, l, a, d]) => `<button class="pf-mrow t-${t}" data-act="${a}" data-t="${d}"><span class="pf-mic">${ic(i, 20, 1.8)}</span><b>${l}</b>${ic('chev', 16, 2.2)}</button>`).join('')}
       <button class="pf-mrow t-r" data-act="me-logout"><span class="pf-mic">${ic('out', 20, 1.8)}</span><b>Log out</b></button></div>`;
 }
 

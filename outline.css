@@ -1011,17 +1011,56 @@ html body #phone #v-me .pv-choices .st-row small{display:block;line-height:1.35}
 html body #phone #v-me .pv-choices .st-sw{flex:none}
 html body #phone #v-me .pv-note{margin:14px 8px 0;text-align:center;font-size:12px;color:#8A95A1}
 
-/* My Profile: Help screen */
-html body #phone #v-me .hl-crisis{padding:18px!important}
-html body #phone #v-me .hl-crisis b{display:block;margin-bottom:4px;font:600 16px Inter,system-ui,sans-serif}
-html body #phone #v-me .hl-crisis p{margin:0 0 14px;font-size:13.5px;line-height:1.45;color:#66727F}
-html body #phone #v-me .hl-crisis>div{display:flex;gap:10px}
-html body #phone #v-me .hl-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px;border-radius:14px;background:#C9675A;color:#fff;font:600 14px Inter,system-ui,sans-serif;text-decoration:none}
-html body #phone #v-me .hl-btn.alt{background:#F8ECEA;color:#A84E43}
-html body #phone #v-me .hl-q{padding:0 4px}
-html body #phone #v-me .hl-q+.hl-q{border-top:1px solid #EEF2F6}
-html body #phone #v-me .hl-q summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;list-style:none;cursor:pointer;font:500 14.5px Inter,system-ui,sans-serif}
+/* My Profile: Help screen (matches 1:1 Support) */
+html body #phone #v-me .hl-hero{position:relative;overflow:hidden;padding:22px 20px 20px;border:1px solid #F1C7BF;border-radius:26px;background:#FBE9E5}
+html body #phone #v-me .hl-art{position:absolute;right:6px;top:8px;width:104px;height:104px}
+html body #phone #v-me .hl-hero h2{position:relative;margin:4px 0 8px;max-width:62%;font:700 22px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:-.02em;color:#1F2A37}
+html body #phone #v-me .hl-hero p{position:relative;margin:0 0 18px;max-width:64%;font-size:14px;line-height:1.45;color:#6B5A57}
+html body #phone #v-me .hl-hero>div{display:flex;gap:10px}
+html body #phone #v-me .hl-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:26px;background:#6C9FCC;color:#fff;font:600 15px Inter,system-ui,sans-serif;text-decoration:none}
+html body #phone #v-me .hl-btn.alt{background:#fff;color:#4B77A6}
+html body #phone #v-me .hl-h{margin:30px 2px 14px;font:700 20px Inter,system-ui,sans-serif!important;letter-spacing:-.02em;color:#1F2A37}
+html body #phone #v-me .hl-q{margin-bottom:10px;border:1px solid #DCE7F3;border-radius:20px;background:#fff}
+html body #phone #v-me .hl-q summary{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;list-style:none;cursor:pointer}
 html body #phone #v-me .hl-q summary::-webkit-details-marker{display:none}
-html body #phone #v-me .hl-q summary svg{flex:none;transition:transform .2s}
-html body #phone #v-me .hl-q[open] summary svg{transform:rotate(90deg)}
-html body #phone #v-me .hl-q p{margin:0 0 15px;font-size:13.5px;line-height:1.5;color:#66727F}
+html body #phone #v-me .hl-q summary b{flex:1;font:600 14.5px/1.35 Inter,system-ui,sans-serif;color:#1F2A37}
+html body #phone #v-me .hl-q summary>svg{flex:none;color:#8A95A1;transition:transform .2s}
+html body #phone #v-me .hl-q[open] summary>svg{transform:rotate(90deg)}
+html body #phone #v-me .hl-q p{margin:0;padding:0 16px 16px 62px;font-size:13.5px;line-height:1.5;color:#66727F}
+html body #phone #v-me .hl-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%}
+html body #phone #v-me .hl-ic.gold{background:#F7F0DD;color:#9A7A2E}
+html body #phone #v-me .hl-ic.sage{background:#E5EFE7;color:#4E7A5E}
+html body #phone #v-me .hl-ic.blue{background:#E4EDF7;color:#4B77A6}
+html body #phone #v-me .hl-ic.lav{background:#EEEAF7;color:#6B5BA8}
+html body #phone #v-me .hl-ic.coral{background:#F6E4E0;color:#B8584C}
+html body #phone #v-me .hl-care{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:1px solid #CFDDEC;border-radius:24px;background:#E4EDF7;text-align:left;cursor:pointer}
+html body #phone #v-me .hl-care>span:nth-child(2){flex:1;min-width:0}
+html body #phone #v-me .hl-care b{display:block;font:600 15px Inter,system-ui,sans-serif;color:#1F2A37}
+html body #phone #v-me .hl-care small{display:block;margin-top:2px;font-size:13px;color:#5D6D7E}
+html body #phone #v-me .hl-av{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:#6B5BA8;font:700 14px Inter,system-ui,sans-serif}
+html body #phone #v-me .hl-care i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#6C9FCC;color:#fff}
+
+/* My Profile: tabs, people and menu as separate soft cards */
+html body #phone #v-me .pf-seg{display:flex!important;gap:4px!important;margin:28px 0 12px!important;padding:4px!important;border:1px solid #DCE7F3;border-radius:999px;background:#fff}
+html body #phone #v-me .pf-seg button{flex:1;height:40px;padding:0!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#5D6D7E!important;font:600 14.5px Inter,system-ui,sans-serif!important}
+html body #phone #v-me .pf-seg button.on{background:#6C9FCC!important;color:#fff!important}
+html body #phone #v-me .pf-card.pf-people,html body #phone #v-me .pf-card.pf-menu{display:flex;flex-direction:column;gap:10px;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+html body #phone #v-me .pf-people .pf-row,html body #phone #v-me .pf-menu .pf-mrow{margin:0!important;border:1px solid #DCE7F3!important;border-radius:20px!important;background:#fff!important;box-shadow:none!important}
+html body #phone #v-me .pf-people .pf-row{gap:12px;padding:12px!important}
+html body #phone #v-me .pf-people .pf-row>div{flex:1;min-width:0}
+html body #phone #v-me .pf-people .pf-av{flex:none;width:44px!important;height:44px!important;font:700 14px Inter,system-ui,sans-serif}
+html body #phone #v-me .pf-people .pf-row b{font:600 15px/1.3 Inter,system-ui,sans-serif;color:#1F2A37}
+html body #phone #v-me .pf-people .pf-row small{margin-top:2px;font-size:13px;line-height:1.35}
+html body #phone #v-me .pf-people .pf-btns{flex:none;gap:8px}
+html body #phone #v-me .pf-people .pf-btns>*{width:40px!important;height:40px!important}
+html body #phone #v-me .pf-people .pf-addrow{height:48px;padding:0;border:1.5px dashed #B7CCE3;border-radius:999px;background:transparent}
+html body #phone #v-me .pf-card.pf-menu{margin-top:28px}
+html body #phone #v-me .pf-menu .pf-mrow{gap:12px;padding:12px 16px 12px 12px!important}
+html body #phone #v-me .pf-menu .pf-mic{width:40px!important;height:40px!important;border-radius:50%!important}
+html body #phone #v-me .pf-menu .pf-mrow b{font:600 14.5px Inter,system-ui,sans-serif;color:#1F2A37}
+html body #phone #v-me .pf-menu .pf-mrow[data-act=me-logout]{justify-content:center;gap:8px;margin-top:8px!important;border:0!important;background:#F6E4E0!important;border-radius:999px!important;height:50px;padding:0!important}
+html body #phone #v-me .pf-menu .pf-mrow[data-act=me-logout] b{flex:none;color:#B8584C}
+html body #phone #v-me .pf-menu .pf-mrow[data-act=me-logout] .pf-mic{width:auto!important;height:auto!important;background:none!important;color:#B8584C}
+/* keep the header in place so content does not run under the phone's status bar */
+html:not([data-theme="dark"]) body #phone #v-me .pf-top{position:sticky;top:0;z-index:20;background:#FAF2EF}
+html:not([data-theme="dark"]) body #phone #v-me .pf-top::before{content:"";position:absolute;left:-24px;right:-24px;bottom:0;height:150px;z-index:-1;background:#FAF2EF}
