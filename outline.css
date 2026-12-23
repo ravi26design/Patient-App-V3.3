@@ -1372,3 +1372,15 @@ html body #phone #v-me .pf-menu.ps-menu .pf-mrow[data-act=me-help] .pf-mic{displ
 html body #phone #v-me .pf-menu.ps-menu .pf-mrow[data-act=me-help] .pf-mic svg{stroke:#9A7A2E!important}
 html body #phone #v-me .pf-menu.ps-menu .pf-mrow[data-act=me-logout] .pf-mic{display:grid;place-items:center;width:34px!important;height:34px!important;border-radius:50%!important;background:#F6E4E0!important;color:#B8584C!important}
 html body #phone #v-me .pf-menu.ps-menu .pf-mrow[data-act=me-logout] .pf-mic svg{stroke:#B8584C!important}
+
+/* Community opens from My Profile; Messages takes its place in the tab bar */
+html body #phone #v-community .tools-head.zcm-head{display:flex;align-items:center;justify-content:flex-start;gap:12px}
+html body #phone #v-community .tools-head.zcm-head h1{margin:0}
+html body #phone #v-community{padding-bottom:calc(24px + var(--sab))!important}
+html body #phone #v-me .ps-group .ps-cm{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#E3F1E9;color:#1F9D63}
+html body #phone #v-messages:not([hidden]){display:flex;flex-direction:column;padding:0 var(--gutter) calc(120px + var(--sab))}
+html body #phone #v-messages .tools-head{padding-left:0;padding-right:0}
+html body #phone #v-messages .msg-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+html body #phone #v-messages .msg-empty span{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#E4EDF7;color:#4B77A6;margin-bottom:8px}
+html body #phone #v-messages .msg-empty b{font-family:var(--f-disp,'Fraunces',serif);font-size:20px}
+html body #phone #v-messages .msg-empty p{margin:0;font-family:Inter,system-ui,sans-serif;font-size:14px;opacity:.65}

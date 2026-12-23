@@ -179,19 +179,24 @@ const nextReward = () => REWARDS.find(r => r.at > S.bucks) || REWARDS[REWARDS.le
 
 /* ═════════ router / views ═════════ */
 let tab = 'home';
-const VIEWS = ['onb', 'setup', 'home', 'tools', 'wallet', 'me', 'community', 'progress'];
+const VIEWS = ['onb', 'setup', 'home', 'tools', 'wallet', 'me', 'community', 'messages', 'progress'];
 function mountViews() {
   $('#views').innerHTML = VIEWS.map(v => `<section class="view${v === 'onb' ? ' noscroll' : ''}" id="v-${v}" hidden></section>`).join('');
 }
 function showView(v) { VIEWS.forEach(x => { $('#v-' + x).hidden = x !== v; }); document.getElementById('phone').classList.remove('on-intro'); }
 function go(t) {
   tab = t; showView(t);
-  $('#nav').hidden = t === 'me';
+  $('#nav').hidden = t === 'me' || t === 'community';
   if (t === 'wallet') markWalletViewed();   // loop step: View Wallet
-  ({ home: renderHome, tools: renderTools, wallet: renderWallet, me: renderMe, community: renderCommunity, progress: renderProgress })[t]();
+  ({ home: renderHome, tools: renderTools, wallet: renderWallet, me: renderMe, community: renderCommunity, messages: renderMessages, progress: renderProgress })[t]();
   renderNav(); $('#v-' + t).scrollTop = 0;
 }
+function renderMessages() {
+  $('#v-messages').innerHTML = `<div class="tools-head"><h1>Messages</h1></div>
+    <div class="msg-empty"><span>${ic('chat', 30, 1.8)}</span><b>No messages yet</b><p>Your conversations will show up here.</p></div>`;
+}
 const NAV_ICON = {
+  messages: ['<path d="M6 5h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8.5 9.5h7M8.5 12.8h4.5"/>', '<path fill-rule="evenodd" d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6.7l-4.7 3.8a.9.9 0 0 1-1.5-.7V17.800A3 3 0 0 1 3 15V7a3 3 0 0 1 3-3zm2.5 4.6a.9.9 0 0 0 0 1.8h7a.9.9 0 0 0 0-1.8zm0 3.4a.9.9 0 0 0 0 1.8H13a.9.9 0 0 0 0-1.8z"/>'],
   home: ['<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>', '<path d="M11.1 3.3a1.4 1.4 0 0 1 1.8 0l7.4 6A1.4 1.4 0 0 1 20.8 10.4V19.2A1.8 1.8 0 0 1 19 21h-4a.9.9 0 0 1-.9-.9V15.5h-4.2v4.6a.9.9 0 0 1-.9.9H5A1.8 1.8 0 0 1 3.2 19.2V10.4A1.4 1.4 0 0 1 3.7 9.3z"/>'],
   community: ['<path d="M12 4C7.6 4 4 7.1 4 11c0 2 .9 3.700 2.400 5L5.800 20l3.900-1.800c.7.200 1.500.3 2.300.3 4.400 0 8-3.100 8-7S16.400 4 12 4z"/>', '<path d="M12 3C6.900 3 3 6.600 3 11c0 2.200 1 4.200 2.600 5.600L5 21l4.200-2c.9.200 1.800.4 2.800.4 5.100 0 9-3.600 9-8S17.100 3 12 3z"/>'],
   progress: ['<rect x="4" y="11" width="4" height="9" rx="1.200"/><rect x="10" y="4" width="4" height="16" rx="1.200"/><rect x="16" y="8" width="4" height="12" rx="1.200"/>', '<rect x="3.500" y="10.500" width="5" height="10" rx="1.600"/><rect x="9.500" y="3.500" width="5" height="17" rx="1.600"/><rect x="15.500" y="7.500" width="5" height="13" rx="1.600"/>'],
@@ -202,7 +207,7 @@ function renderNav() {
     return `<button data-act="tab" data-v="${id}" class="${on ? 'on' : ''}" aria-label="${l}" ${on ? 'aria-current="page"' : ''}><i class="nav-ic">${on
       ? `<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">${fill.replace(/<rect([^>]*)\/>/g, '<rect$1/>')}</svg>`
       : `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${line}</svg>`}</i><span>${l}</span></button>`; };
-  $('#nav').innerHTML = [['home', 'Home'], ['community', 'Community']].map(item).join('')
+  $('#nav').innerHTML = [['home', 'Home'], ['messages', 'Messages']].map(item).join('')
     + `<button class="nav-help" data-act="help" aria-label="Help">${ic('plus', 28, 2.6)}<span>HELP</span></button>`
     + [['progress', 'Progress'], ['wallet', 'Rewards']].map(item).join('');
 }

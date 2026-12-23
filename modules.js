@@ -650,7 +650,7 @@ function renderMe() {
     ${lab('What Helps Me', `<button class="pf-edit" data-act="pf-helps-edit" aria-label="Edit what helps me">${ic('pencil', 16, 1.8)}</button>`)}<div class="pf-card">
       <div class="pf-help">${helps.map(([i, c, t]) => `<div class="hp-${c}"><span>${ic(i, 24, 1.7)}</span><b>${t}</b></div>`).join('')}</div></div>
     ${lab(next ? 'Your next session' : 'Appointments')}${nextCard}
-    ${lab('My Support')}<div class="ps-group">${groups.map(([k, title, sub, list]) => `<button data-act="pf-group" data-k="${k}"><span class="ps-txt"><b>${title}</b><small>${sub}</small></span>${stack(list)}${ic('chev', 16, 2.2)}</button>`).join('')}</div>
+    ${lab('My Support')}<div class="ps-group">${groups.map(([k, title, sub, list]) => `<button data-act="pf-group" data-k="${k}"><span class="ps-txt"><b>${title}</b><small>${sub}</small></span>${stack(list)}${ic('chev', 16, 2.2)}</button>`).join('')}<button data-act="tab" data-v="community"><span class="ps-txt"><b>Community</b><small>Share and find support</small></span><span class="ps-cm">${ic('users', 18, 1.8)}</span>${ic('chev', 16, 2.2)}</button></div>
     ${lab('More')}<div class="pf-card pf-list pf-menu ps-menu">${menu.map(([t, i, l, a, d]) => `<button class="pf-mrow t-${t}" data-act="${a}" data-t="${d}"><span class="pf-mic">${ic(i, 18, 1.8)}</span><b>${l}</b>${ic('chev', 16, 2.2)}</button>`).join('')}
       <button class="pf-mrow t-r" data-act="me-logout"><span class="pf-mic">${ic('out', 20, 1.8)}</span><b>Log out</b></button></div>`;
 }
