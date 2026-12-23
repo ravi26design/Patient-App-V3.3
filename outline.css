@@ -1482,7 +1482,7 @@ html body #phone .pk-av img,html body #phone #v-me .pf-av img{display:block;widt
 html body #phone #v-me .pk-appt .pk-join{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 0;min-height:46px}
 html body #phone #v-messages .tools-head{padding-top:calc(var(--sat,0px) + 26px)!important;display:flex;align-items:center;justify-content:flex-start;gap:10px}
 html body #phone #v-community>.tools-head.zcm-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-html body #phone #v-community .zcm-chat{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid #DCE7F3;background:#fff;color:#4B77A6;cursor:pointer}
+html body #phone #v-community .zcm-chat{flex:none;height:44px;padding:0 18px 0 15px;border-radius:22px;display:inline-flex;align-items:center;gap:7px;font:600 15px/1 var(--f-body);border:1px solid #DCE7F3;background:#fff;color:#4B77A6;cursor:pointer}
 html[data-theme="dark"] body #phone #v-community .zcm-chat{background:#E3E4E7}
 /* "Mobile No CM" preview option and its check-in done screen */
 #devsw .nocm-link.on{background:#26323D;color:#fff}
