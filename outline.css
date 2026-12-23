@@ -1433,3 +1433,11 @@ html body #phone .cch-layer .cch-in input{background:#fff;border:1px solid #DDE0
 html body #phone .cch-layer .cch-send{background:#1F9D63;color:#fff;border-radius:50%}
 
 html[data-theme="dark"] body #phone #v-messages:not([hidden]){background:#E3E4E7!important}
+/* One title position on every page: title row centre sits at safe-area + 42px */
+html body #phone .view>.wal-top,html body #phone .view>.tools-head{padding-top:calc(var(--sat,0px) + 26px)!important}
+html body #phone #v-community>.tools-head.zcm-head{padding-top:calc(var(--sat,0px) + 22px)!important}
+html body #phone #v-messages .tools-head{padding-left:var(--gutter)!important;padding-right:var(--gutter)!important}
+html body #phone #v-messages .msg-search{margin-left:var(--gutter);margin-right:var(--gutter)}
+html body #phone #v-messages .msg-tabs{padding-left:var(--gutter);padding-right:var(--gutter)}
+html body #phone #v-messages .msg-row{padding-left:var(--gutter)}
+html body #phone #v-messages .msg-tx{padding-right:var(--gutter)}
