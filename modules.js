@@ -341,21 +341,184 @@ function careVideo(el) {
     else if (k === 'end') { const took = secs; popLayer(l); toast(took ? 'Video call ended · ' + fmt(took) : 'Video call ended'); }
   });
 }
+/* ═════════ messages: doctors and peers the patient chats with (sample threads) ═════════ */
+const MSG_PEOPLE = [
+  { n: 'Dr. Rivera', i: 'Dr', r: 'MOUD Prescriber', k: 'doc', c: '#1F9D63', t: 'sage' },
+  { n: 'Dr. Chen', i: 'Th', r: 'Therapist · CBT', k: 'doc', c: '#8A6FB0', t: 'purple' },
+  { n: 'Mike R.', i: 'MR', r: 'Sponsor · CPRS', k: 'peer', c: '#C97B6F', t: 'rose' },
+  ...['daniel', 'marcus', 'priya', 'aisha', 'luis', 'tasha'].map(id => ({ id }))];
+const msgPeople = () => MSG_PEOPLE.map(p => { if (!p.id) return p; const c = PK_COACHES.find(x => x.id === p.id); return { n: c.n, i: c.i, r: c.r, k: 'peer', c: c.c, t: 'sage' }; });
+/* stock portraits standing in for the sample care team and peers */
+const MSG_PHOTOS = ['Dr. Rivera', 'Dr. Chen', 'Mike R.', 'Daniel Ruiz', 'Marcus T.', 'Priya S.', 'Aisha K.', 'Luis G.', 'Tasha Brooks'];
+const msgFace = (n, t, size) => MSG_PHOTOS.includes(n) ? `<img src="assets/people/${n.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '')}.jpg" width="${size}" height="${size}" alt="">` : avatar(n, t, size);
+let MSG_TAB = 'all';
+/* first visit: a few sample conversations so the list has something to show */
+function msgSeed() {
+  if (S.msgSeeded === 2) return;
+  S.chats = S.chats || {}; S.chatRead = S.chatRead || {};
+  const now = Date.now(), min = 6e4, day = 864e5;
+  const add = (n, unread, list) => {
+    if (S.chats[n]) return;
+    S.chats[n] = list.map(([me, x, ago]) => ({ me: !!me, x, ts: now - ago }));
+    if (!unread) S.chatRead[n] = now;
+  };
+  add('Dr. Rivera', true, [[1, 'I took my dose this morning. Feeling a bit tired.', 70 * min], [0, 'Thanks for telling me. Some tiredness can happen. Let’s talk about it at your next visit.', 12 * min]]);
+  add('Daniel Ruiz', true, [[0, 'How did the meeting go last night?', 3 * 60 * min]]);
+  add('Dr. Chen', false, [[0, 'Try the breathing exercise before bed this week.', day + 60 * min], [1, 'Okay, I will try it tonight.', day]]);
+  add('Priya S.', false, [[1, 'Can we talk about family stuff next time?', 3 * day + 30 * min], [0, 'Of course. We’ll go at your pace.', 3 * day]]);
+  add('Mike R.', true, [[0, 'Proud of you for showing up today.', 2 * 60 * min], [0, 'Call me if tonight gets hard.', 118 * min]]);
+  add('Marcus T.', false, [[1, 'Is the Thursday meeting still on?', day + 5 * 60 * min], [0, 'Yes, 6 PM at the community center. I’ll save you a seat.', day + 4 * 60 * min]]);
+  add('Aisha K.', false, [[0, 'How are the kids doing this week?', 2 * day + 90 * min], [1, 'Better. We had a calm weekend.', 2 * day]]);
+  add('Luis G.', false, [[1, 'I had a rough day but I stayed on track.', 4 * day + 20 * min], [0, 'That’s a real win. One day at a time.', 4 * day]]);
+  add('Tasha Brooks', false, [[0, 'Your benefits form is ready to sign.', 6 * day]]);
+  S.msgSeeded = 2; save();
+}
+const msgWhen = ts => {
+  const d = new Date(ts), days = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(ts).setHours(0, 0, 0, 0)) / 864e5);
+  return days === 0 ? d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : days === 1 ? 'Yesterday' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+};
+const msgTicks = read => `<svg class="msg-tk${read ? ' read' : ''}" width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="${read ? 'Read' : 'Sent'}"><path d="M1 6l3 3 6-7.5"/><path d="M7.5 8.2l.8.8 6.5-7.5"/></svg>`;
+function renderMessages() {
+  msgSeed();
+  const all = msgPeople().filter(p => S.chats && S.chats[p.n] && S.chats[p.n].length)
+    .map(p => { const th = S.chats[p.n], last = th[th.length - 1], seen = (S.chatRead || {})[p.n] || 0; return { ...p, last, unread: th.filter(x => !x.me && x.ts > seen).length }; })
+    .sort((a, b) => b.last.ts - a.last.ts);
+  const list = all.filter(p => MSG_TAB === 'all' || (MSG_TAB === 'unread' ? p.unread : p.k === MSG_TAB));
+  const unread = all.filter(p => p.unread).length;
+  $('#v-messages').innerHTML = `<div class="tools-head zcm-head"><button class="back-c" data-act="tab" data-v="community" aria-label="Back to Community">${ic('back', 20)}</button><h1>Chats</h1></div>
+    <label class="msg-search">${ic('search', 16, 2)}<input id="msg-q" type="search" placeholder="Search" aria-label="Search chats" autocomplete="off"></label>
+    <div class="msg-tabs" role="tablist">${[['all', 'All'], ['unread', unread ? 'Unread ' + unread : 'Unread'], ['doc', 'Doctors'], ['peer', 'Peers']].map(([k, l]) => `<button role="tab" aria-selected="${MSG_TAB === k}" class="${MSG_TAB === k ? 'on' : ''}" data-act="msg-tab" data-k="${k}">${l}</button>`).join('')}</div>
+    <div class="msg-list">${list.map(p => `<button class="msg-row${p.unread ? ' new' : ''}" data-act="care-chat" data-n="${p.n}" data-i="${p.i}" data-r="${p.r}" data-t="${p.t}">
+      <span class="msg-av">${msgFace(p.n, p.t, 52)}</span>
+      <span class="msg-tx"><span class="msg-l1"><b>${p.n}</b><time>${msgWhen(p.last.ts)}</time></span>
+        <span class="msg-l2"><span>${p.last.me ? msgTicks(false) : ''}${esc(p.last.x)}</span>${p.unread ? `<i aria-label="${p.unread} unread">${p.unread}</i>` : ''}</span></span></button>`).join('')}</div>
+    <p class="msg-none"${list.length ? ' hidden' : ''}>${MSG_TAB === 'unread' ? 'No unread chats' : 'No chats yet'}</p>`;
+}
+document.addEventListener('input', e => {
+  if (e.target.id !== 'msg-q') return;
+  const q = e.target.value.trim().toLowerCase(); let n = 0;
+  $$('#v-messages .msg-row').forEach(r => { const hit = !q || r.textContent.toLowerCase().includes(q); r.hidden = !hit; if (hit) n++; });
+  const none = $('#v-messages .msg-none'); none.hidden = n > 0; none.textContent = 'No chats found';
+});
+/* chat media: small files are kept with the thread, larger ones only until the page reloads */
+const MSG_MEDIA = {};
+const msgSrc = m => m.src || MSG_MEDIA[m.ts] || '';
+const msgKeep = src => { const used = Object.values(S.chats || {}).flat().reduce((n, m) => n + (m.src ? m.src.length : 0), 0); return src.length < 400000 && used + src.length < 1500000; };
+const msgClock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const msgSize = b => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
+const MSG_SVG = {
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+  trash: '<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.8 12a2 2 0 0 0 2 1.8h5.4a2 2 0 0 0 2-1.8l.8-12"/>',
+  camera: '<path d="M4 8.5a2 2 0 0 1 2-2h1.6L9 4.5h6l1.4 2H18a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.8" r="3.4"/>',
+  photo: '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17.5 4.5-4.5 3 3 3-3.500 4 4.500"/>',
+  file: '<path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M8.5 13h7M8.5 16.500h5"/>' };
+const msgSvg = (k, z = 22) => `<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MSG_SVG[k]}</svg>`;
+function msgBody(m, playing) {
+  const src = msgSrc(m);
+  if (m.type === 'audio') {
+    const bars = Array.from({ length: 26 }, (_, k) => `<i style="height:${6 + (Math.floor(m.ts / (k + 3)) + k * 7) % 17}px"></i>`).join('');
+    return `<span class="cch-audio${playing ? ' on' : ''}" data-ts="${m.ts}"><button type="button" data-cc="play" data-ts="${m.ts}"${src ? '' : ' disabled'} aria-label="${playing ? 'Pause' : 'Play'} voice message">${ic(playing ? 'pause' : 'play', 18, 2)}</button><span class="cch-wave">${bars}</span><em>${src ? msgClock(m.dur) : 'Not saved'}</em></span>`;
+  }
+  if (m.type === 'image') return (src ? `<img class="cch-img" src="${src}" alt="Photo">` : `<span class="cch-gone">${msgSvg('photo', 18)}Photo not saved on this device</span>`) + (m.caption ? `<span class="cch-cap">${esc(m.caption)}</span>` : '');
+  if (m.type === 'file') return `<${src ? `a href="${src}" download="${esc(m.name)}"` : 'span'} class="cch-file">${msgSvg('file', 24)}<span><b>${esc(m.name)}</b><small>${msgSize(m.size)}</small></span></${src ? 'a' : 'span'}>` + (m.caption ? `<span class="cch-cap">${esc(m.caption)}</span>` : '');
+  return esc(m.x);
+}
 function careChat(el) {
   const { n, i, r, t } = el.dataset; S.chats = S.chats || {};
   const th = S.chats[n] || (S.chats[n] = [{ me: false, x: 'Hi, how are you feeling today? I’m here if you want to talk.', ts: Date.now() - 36e5 }]);
-  const l = pushLayer(`<div class="cch"><div class="cch-top"><button class="icon-btn" data-act="close-layer" aria-label="Back">${ic('back', 20)}</button><span class="pf-ic ${t} cc-av sm">${i}</span><div><b>${esc(n)}</b><small>${esc(r)}</small></div></div>
+  const who = n.split(' ')[0] === 'Dr.' ? n : n.split(' ')[0];
+  const l = pushLayer(`<div class="cch"><div class="cch-top"><button class="icon-btn" data-act="close-layer" aria-label="Back">${ic('back', 20)}</button><span class="cch-av">${msgFace(n, t, 40)}</span><div><b>${esc(n)}</b><small>${esc(r)}</small></div><span class="cch-acts"><button data-act="care-video" data-n="${esc(n)}" data-i="${i}" data-r="${esc(r)}" data-t="${t}" aria-label="Video call"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="12.5" height="12" rx="3"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/></svg></button><button data-act="care-call" data-n="${esc(n)}" data-i="${i}" data-r="${esc(r)}" data-t="${t}" aria-label="Call">${ic('phone', 21, 1.8)}</button></span></div>
     <div class="cch-body" id="cch-body"></div>
-    <form class="cch-in" id="cch-form" autocomplete="off"><input id="cch-msg" placeholder="Message ${esc(n.split(' ')[0] === 'Dr.' ? n : n.split(' ')[0])}…" aria-label="Message"><button class="cch-send" type="submit" aria-label="Send">${ic('next', 20, 2.4)}</button></form></div>`, 'care-layer cch-layer');
+    <form class="cch-in" id="cch-form" autocomplete="off"><button class="cch-plus" type="button" data-cc="attach" aria-label="Add attachment">${ic('plus', 24, 2)}</button><input id="cch-msg" placeholder="Message ${esc(who)}…" aria-label="Message"><button class="cch-send cch-mic" type="button" data-cc="rec" aria-label="Record voice message">${msgSvg('mic')}</button><button class="cch-send cch-go" type="submit" aria-label="Send" hidden>${ic('next', 20, 2.4)}</button></form>
+    <div class="cch-in cch-rec" hidden><button class="cch-plus" type="button" data-cc="rec-cancel" aria-label="Delete recording">${msgSvg('trash')}</button><span class="cch-time" role="status"><i></i><b id="cch-secs">0:00</b>Recording…</span><button class="cch-send" type="button" data-cc="rec-send" aria-label="Send voice message">${ic('next', 20, 2.4)}</button></div>
+    <div class="cch-sheet" hidden></div>
+    <input type="file" accept="image/*" capture="environment" data-pick="camera" hidden><input type="file" accept="image/*" data-pick="photo" hidden><input type="file" accept=".pdf,.doc,.docx,.txt" data-pick="file" hidden></div>`, 'care-layer cch-layer');
   const time = ts => new Date(ts).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-  const draw = typing => { const b = $('#cch-body', l); if (!b) return; b.innerHTML = `<div class="cch-day">Today</div>` + th.map(m => `<div class="cch-m ${m.me ? 'me' : 'them'}"><p>${esc(m.x)}</p><small>${time(m.ts)}</small></div>`).join('') + (typing ? `<div class="cch-m them"><p class="cch-typing"><i></i><i></i><i></i></p></div>` : ''); b.scrollTop = b.scrollHeight; };
+  const msg = $('#cch-msg', l), sheet = $('.cch-sheet', l);
+  let player = null, rec = null, pending = null, asking = false;
+  const draw = typing => { const b = $('#cch-body', l); if (!b) return; let day = ''; b.innerHTML = th.map((m, k) => { const d = new Date(m.ts).toDateString(), sep = d === day ? '' : `<div class="cch-day">${d === new Date().toDateString() ? 'Today' : new Date(m.ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</div>`; day = d; return sep + `<div class="cch-m ${m.me ? 'me' : 'them'}${m.type ? ' has-' + m.type : ''}"><p>${msgBody(m, player && player.ts === m.ts)}</p><small>${time(m.ts)}${m.me ? msgTicks(th.slice(k + 1).some(x => !x.me)) : ''}</small></div>`; }).join('') + (typing ? `<div class="cch-m them"><p class="cch-typing"><i></i><i></i><i></i></p></div>` : ''); b.scrollTop = b.scrollHeight; (S.chatRead = S.chatRead || {})[n] = Date.now(); save(); if (tab === 'messages') renderMessages(); };
   draw(false);
-  $('#cch-form', l).addEventListener('submit', e => {
-    e.preventDefault(); const inp = $('#cch-msg', l), v = inp.value.trim(); if (!v) return;
-    th.push({ me: true, x: v, ts: Date.now() }); inp.value = ''; save(); draw(true);
-    setTimeout(() => { if (!l.isConnected) { th.push({ me: false, x: CARE_REPLIES[th.length % CARE_REPLIES.length], ts: Date.now() }); save(); return; } th.push({ me: false, x: CARE_REPLIES[th.length % CARE_REPLIES.length], ts: Date.now() }); save(); draw(false); }, 1700);
+  const send = m => {
+    th.push({ me: true, ts: Date.now(), ...m }); save(); draw(true);
+    setTimeout(() => { th.push({ me: false, x: CARE_REPLIES[th.length % CARE_REPLIES.length], ts: Date.now() }); save(); if (l.isConnected) draw(false); }, 1700);
+  };
+  const sendMedia = m => { const ts = Date.now(), src = m.src; if (!msgKeep(src)) { MSG_MEDIA[ts] = src; delete m.src; } send({ ...m, ts }); };
+  const toggle = () => { const has = !!msg.value.trim(); $('.cch-mic', l).hidden = has; $('.cch-go', l).hidden = !has; };
+  msg.addEventListener('input', toggle);
+  $('#cch-form', l).addEventListener('submit', e => { e.preventDefault(); const v = msg.value.trim(); if (!v) return; msg.value = ''; toggle(); send({ x: v }); });
+
+  /* voice messages */
+  const recBar = on => { $('.cch-rec', l).hidden = !on; $('#cch-form', l).hidden = on; };
+  const stopRec = keep => {
+    if (!rec) return; const cur = rec; rec = null; clearInterval(cur.tick); recBar(false);
+    cur.keep = keep; cur.dur = Math.max(1, Math.round((Date.now() - cur.t0) / 1000));
+    if (cur.mr.state !== 'inactive') cur.mr.stop();
+  };
+  const startRec = async () => {
+    if (rec || asking) return;
+    if (!navigator.mediaDevices || !window.MediaRecorder) { toast('Voice messages aren’t supported in this browser'); return; }
+    asking = true; let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { asking = false; toast('Allow microphone access to send voice messages'); return; }
+    asking = false;
+    if (!l.isConnected) { stream.getTracks().forEach(x => x.stop()); return; }
+    const mr = new MediaRecorder(stream, { audioBitsPerSecond: 24000 }), parts = [], cur = { mr, t0: Date.now() };
+    mr.ondataavailable = e => parts.push(e.data);
+    mr.onstop = () => {
+      stream.getTracks().forEach(x => x.stop()); if (!cur.keep) return;
+      const fr = new FileReader(); fr.onload = () => sendMedia({ type: 'audio', x: 'Voice message · ' + msgClock(cur.dur), dur: cur.dur, src: fr.result });
+      fr.readAsDataURL(new Blob(parts, { type: mr.mimeType }));
+    };
+    mr.start(); rec = cur; recBar(true); $('#cch-secs', l).textContent = '0:00';
+    cur.tick = setInterval(() => { const s = (Date.now() - cur.t0) / 1000; $('#cch-secs', l).textContent = msgClock(s); if (s >= 60) stopRec(true); }, 250);
+  };
+  const stopPlay = () => { if (!player) return; player.a.pause(); player = null; };
+  const play = ts => {
+    const m = th.find(x => x.ts === ts), same = player && player.ts === ts; stopPlay();
+    if (!same && m && msgSrc(m)) {
+      const a = new Audio(msgSrc(m)); player = { ts, a };
+      a.ontimeupdate = () => { const bars = $$(`.cch-audio[data-ts="${ts}"] .cch-wave i`, l), upto = a.currentTime / m.dur * bars.length; bars.forEach((x, k) => x.classList.toggle('done', k < upto)); };
+      a.onended = () => { player = null; draw(false); };
+      a.play().catch(() => { player = null; draw(false); toast('Couldn’t play this message'); });
+    }
+    draw(false);
+  };
+
+  /* attachments */
+  const closeSheet = () => { sheet.hidden = true; sheet.innerHTML = ''; pending = null; };
+  const openMenu = () => { sheet.hidden = false; sheet.innerHTML = `<button class="cch-dim" type="button" data-cc="close" aria-label="Close"></button><div class="cch-card"><div class="cch-opts">${[['camera', 'Camera'], ['photo', 'Photo'], ['file', 'Document']].map(([k, lb]) => `<button type="button" data-cc="pick" data-k="${k}"><span>${msgSvg(k, 26)}</span>${lb}</button>`).join('')}</div></div>`; };
+  const preview = () => { sheet.hidden = false; sheet.innerHTML = `<button class="cch-dim" type="button" data-cc="close" aria-label="Close"></button><div class="cch-card">${pending.type === 'image' ? `<img class="cch-prev" src="${pending.src}" alt="Selected photo">` : `<span class="cch-file">${msgSvg('file', 28)}<span><b>${esc(pending.name)}</b><small>${msgSize(pending.size)}</small></span></span>`}
+    <input id="cch-cap" placeholder="Add a caption…" aria-label="Caption"><div class="cch-row"><button type="button" class="cch-cancel" data-cc="close">Cancel</button><button type="button" class="cch-ok" data-cc="media-send">Send to ${esc(who)}</button></div></div>`; };
+  const picked = (file, kind) => {
+    if (!file) return;
+    if (file.size > 10485760) { toast('Choose a file under 10 MB'); return; }
+    const fr = new FileReader();
+    fr.onload = () => {
+      if (kind === 'file') { pending = { type: 'file', name: file.name, size: file.size, src: fr.result }; preview(); return; }
+      const img = new Image();
+      img.onload = () => { const s = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); pending = { type: 'image', src: c.toDataURL('image/jpeg', .7) }; preview(); };
+      img.onerror = () => toast('That photo couldn’t be opened');
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  };
+  /* swipe the sheet down to close it */
+  let dragY = null;
+  sheet.addEventListener('pointerdown', e => { dragY = e.target.closest('.cch-card') ? e.clientY : null; });
+  sheet.addEventListener('pointerup', e => { if (dragY !== null && e.clientY - dragY > 50) closeSheet(); dragY = null; });
+  $$('[data-pick]', l).forEach(inp => inp.addEventListener('change', () => { picked(inp.files[0], inp.dataset.pick); inp.value = ''; }));
+  l.addEventListener('click', e => {
+    const b = e.target.closest('[data-cc]'); if (!b) return; const k = b.dataset.cc;
+    if (k === 'attach') openMenu();
+    else if (k === 'close') closeSheet();
+    else if (k === 'pick') { const kind = b.dataset.k; closeSheet(); $(`[data-pick="${kind}"]`, l).click(); }
+    else if (k === 'media-send' && pending) { const cap = $('#cch-cap', l).value.trim(), m = pending; closeSheet(); sendMedia({ ...m, caption: cap, x: cap || (m.type === 'image' ? 'Photo' : m.name) }); }
+    else if (k === 'rec') startRec();
+    else if (k === 'rec-cancel') stopRec(false);
+    else if (k === 'rec-send') stopRec(true);
+    else if (k === 'play') play(+b.dataset.ts);
   });
-  setTimeout(() => { const m = $('#cch-msg', l); m && m.focus({ preventScroll: true }); }, 350);
+  l._cleanup = () => { stopRec(false); stopPlay(); };
+  setTimeout(() => { msg.focus({ preventScroll: true }); }, 350);
 }
 let PF_SETTINGS = false, PF_PRIVACY = false, PF_HELP = false, PF_GROUP = '';
 /* Peer support booking (saved on this device only; sample availability) */
@@ -1003,6 +1166,7 @@ Object.assign(ACT, {
   'pf-helps-edit': () => helpsEdit(),
   'care-call': el => careCall(el),
   'care-chat': el => careChat(el),
+  'msg-tab': el => { MSG_TAB = el.dataset.k; renderMessages(); },
   'care-video': el => careVideo(el),
   'pf-soon': el => soonScreen(el.dataset.t || 'Coming soon', 'gear', 'Coming soon', 'This part of your profile is on its way.'),
   'md-crisis': () => crisisScreen(),

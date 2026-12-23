@@ -179,16 +179,16 @@ const nextReward = () => REWARDS.find(r => r.at > S.bucks) || REWARDS[REWARDS.le
 
 /* ═════════ router / views ═════════ */
 let tab = 'home';
-const VIEWS = ['onb', 'setup', 'home', 'tools', 'wallet', 'me', 'community', 'progress'];
+const VIEWS = ['onb', 'setup', 'home', 'tools', 'wallet', 'me', 'community', 'messages', 'progress'];
 function mountViews() {
   $('#views').innerHTML = VIEWS.map(v => `<section class="view${v === 'onb' ? ' noscroll' : ''}" id="v-${v}" hidden></section>`).join('');
 }
 function showView(v) { VIEWS.forEach(x => { $('#v-' + x).hidden = x !== v; }); document.getElementById('phone').classList.remove('on-intro'); }
 function go(t) {
   tab = t; showView(t);
-  $('#nav').hidden = t === 'me';
+  $('#nav').hidden = t === 'me' || t === 'messages';
   if (t === 'wallet') markWalletViewed();   // loop step: View Wallet
-  ({ home: renderHome, tools: renderTools, wallet: renderWallet, me: renderMe, community: renderCommunity, progress: renderProgress })[t]();
+  ({ home: renderHome, tools: renderTools, wallet: renderWallet, me: renderMe, community: renderCommunity, messages: renderMessages, progress: renderProgress })[t]();
   renderNav(); $('#v-' + t).scrollTop = 0;
 }
 const NAV_ICON = {
