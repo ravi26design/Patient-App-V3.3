@@ -612,11 +612,13 @@ function pkItem(a, past) {
     ? `<button data-act="pk-open" data-id="${a.id}">Pick another time</button><button class="del" data-act="pk-remove" data-id="${a.id}">Remove</button>`
     : `<button data-act="pk-open" data-id="${a.id}">Reschedule</button><button class="del" data-act="pk-cancel" data-id="${a.id}">Cancel</button>`;
   const icon = { pending: 'clock', accepted: 'check', declined: 'x' }[st];
+  /* confirmed calls can be joined from the card; in-person sessions have nothing to join */
+  const join = !past && st === 'accepted' && a.type !== 'person' ? `<button class="pk-main pk-join" data-act="${a.type === 'phone' ? 'care-call' : 'care-video'}" data-n="${c.n}" data-i="${c.i}" data-r="${c.r}" data-t="sage">${a.type === 'phone' ? ic('phone', 18, 2) : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="3"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/></svg>'}Join ${a.type === 'phone' ? 'call' : 'video'}</button>` : '';
   return `<div class="pk-card pk-appt${past ? ' past' : ''} is-${st}">
     <div class="pk-who">${pkAv(c)}<div><b>${c.n}</b><small>${type} · 1 hour</small></div><em class="pk-tag ${tag[0]}">${ic(past ? 'check' : icon, 12, 3)}${tag[1]}</em></div>
     <div class="pk-when"><div><span>${ic('calendar', 16, 2)}</span><p><small>Date</small><b>${d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</b></p></div><div><span>${ic('clock', 16, 2)}</span><p><small>Time · PT</small><b>${pkRange(a.time)}</b></p></div></div>
     ${!past && st !== 'declined' && a.remind !== '0' ? `<p class="pk-rem">${PK_BELL}Reminder ${pkRemind(a)}</p>` : ''}
-    ${!past && st === 'declined' ? `<p class="pk-why">${first} can’t make this time.</p>` : ''}${past ? '' : `<div class="pk-btns">${btns}</div>`}
+    ${!past && st === 'declined' ? `<p class="pk-why">${first} can’t make this time.</p>` : ''}${join}${past ? '' : `<div class="pk-btns">${btns}</div>`}
     ${!past && st === 'pending' ? `<div class="pk-demo"><span>Preview only · reply as ${first}</span><button data-act="pk-reply" data-id="${a.id}" data-ok="1">Accept</button><button data-act="pk-reply" data-id="${a.id}" data-ok="">Decline</button></div>` : ''}</div>`;
 }
 /* nothing booked: an invitation, then what happens after you ask */

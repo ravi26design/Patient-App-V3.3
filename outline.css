@@ -1489,3 +1489,4 @@ html body #phone .cch-layer .cch-card{touch-action:none}
 html body #phone .cch-layer .cch-opts{padding-bottom:6px}
 html body #phone .pk-av,html body #phone #v-me .pf-av{overflow:hidden}
 html body #phone .pk-av img,html body #phone #v-me .pf-av img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+html body #phone #v-me .pk-appt .pk-join{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 0;min-height:46px}
