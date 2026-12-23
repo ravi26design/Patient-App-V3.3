@@ -537,7 +537,7 @@ let PF_BOOK = null, PK_ASK = '', PF_APPTS = false, PK_TAB = 'up';
 const pkKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const pkDate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
 const pkCoach = id => PK_COACHES.find(c => c.id === id) || PK_COACHES[0];
-const pkAv = c => `<span class="pk-av" style="background:color-mix(in srgb,${c.c} 16%,#fff);color:${c.c}">${c.i}</span>`;
+const pkAv = c => `<span class="pk-av" style="background:color-mix(in srgb,${c.c} 16%,#fff);color:${c.c}">${MSG_PHOTOS.includes(c.n) ? msgFace(c.n, 'sage', 56) : c.i}</span>`;
 /* a slot is gone once its time today has passed */
 const pkPassed = (k, t) => { const now = new Date(); if (k !== pkKey(now)) return false; const [, h, m, ap] = t.match(/(\d+):(\d+) (AM|PM)/); return (+h % 12 + (ap === 'PM' ? 12 : 0)) * 60 + +m <= now.getHours() * 60 + now.getMinutes(); };
 /* today, or the next weekday that still has a free time */
@@ -771,8 +771,8 @@ function renderMe() {
   const care = [['sage', 'Dr', 'Dr. Rivera', 'MOUD Prescriber', '#1F9D63'], ['purple', 'Th', 'Dr. Chen', 'Therapist · CBT', '#8A6FB0'], ['rose', 'Sp', 'Mike R.', 'Sponsor · CPRS', '#C97B6F']];
   const av = (c, i) => `<span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span>`;
   const phones = [...PF_PEOPLE, ...(S.people || []).map(x => [x.c, x.i, x.n, x.r, x.p])];
-  const face = (c, i) => `<span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${i}</span>`;
-  const careRow = (t, i, n, r, c, mono) => `<div class="pf-row">${face(c, mono)}<div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><button class="call" data-act="care-call" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Call ${n}">${ic('phone', 16, 2)}</button><button class="txt" data-act="care-chat" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Chat with ${n}">${ic('sms', 16, 2)}</button></span></div>`;
+  const face = (c, i, n) => `<span class="pf-av" style="background:color-mix(in srgb,${c} 20%,#fff);color:color-mix(in srgb,${c} 78%,#26323D)">${MSG_PHOTOS.includes(n) ? msgFace(n, 'sage', 36) : i}</span>`;
+  const careRow = (t, i, n, r, c, mono) => `<div class="pf-row">${face(c, mono, n)}<div><b>${n}</b><small>${r}</small></div><span class="pf-btns"><button class="call" data-act="care-call" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Call ${n}">${ic('phone', 16, 2)}</button><button class="txt" data-act="care-chat" data-n="${n}" data-i="${i}" data-r="${r}" data-t="${t}" aria-label="Chat with ${n}">${ic('sms', 16, 2)}</button></span></div>`;
   if (PF_GROUP === 'people') {
     $('#v-me').innerHTML = `${top('My People', 'data-act="me-back"')}<div class="pf-card pf-people">${phones.map(([c, i, n, r, p]) => {
       const d = String(p || '').replace(/[^\d+]/g, '');
@@ -790,10 +790,10 @@ function renderMe() {
   }
   const next = pkUpcoming().find(a => pkState(a) !== 'declined');
   const tints = ['#4A90D9', '#D8AD63', '#1F9D63', '#8A6FB0'];
-  const stack = list => `<span class="ps-faces" aria-hidden="true">${list.slice(0, 3).map(([c, t]) => face(c, t)).join('')}${list.length > 3 ? `<span class="pf-av ps-more">+${list.length - 3}</span>` : ''}</span>`;
+  const stack = list => `<span class="ps-faces" aria-hidden="true">${list.slice(0, 3).map(([c, t, n]) => face(c, t, n)).join('')}${list.length > 3 ? `<span class="pf-av ps-more">+${list.length - 3}</span>` : ''}</span>`;
   const groups = [['people', 'My People', 'Call family and friends', phones.map(([c, t]) => [c, t])],
-    ['care', 'Care Team', 'Your doctor and therapist', care.map(([, i, , , c], k) => [c || tints[k], i === 'Sp' ? 'MR' : i])],
-    ['peer', 'Peer Team', 'People who’ve been there', PK_COACHES.map(c => [c.c, c.i])]];
+    ['care', 'Care Team', 'Your doctor and therapist', care.map(([, i, n, , c], k) => [c || tints[k], i === 'Sp' ? 'MR' : i, n])],
+    ['peer', 'Peer Team', 'People who’ve been there', PK_COACHES.map(c => [c.c, c.i, c.n])]];
   const nextCard = next ? (() => {
     const c = pkCoach(next.coach), d = pkDate(next.date), ok = pkState(next) === 'accepted', first = c.n.split(' ')[0];
     const type = (PK_TYPES.find(t => t[0] === next.type) || PK_TYPES[0])[1];
@@ -803,7 +803,7 @@ function renderMe() {
       <span class="ps-top">${pkAv(c)}<span class="ps-txt"><b>${c.n}</b><small>${type} session · 1 hour</small></span><span class="ps-go">${ic('chev', 14, 2.6)}</span></span>
       <span class="ps-when"><span><i>${ic('calendar', 16, 2)}</i><span><small>${day}</small><b>${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</b></span></span><span><i>${ic('clock', 16, 2)}</i><span><small>Time · PT</small><b>${pkRange(next.time)}</b></span></span></span>
       <span class="ps-status">${ic(ok ? 'check' : 'clock', 14, 2.8)}${ok ? 'Confirmed. See you there.' : `Waiting for ${first} to reply`}</span></button>`;
-  })() : `<div class="ps-book"><div class="ps-people" aria-hidden="true">${PK_COACHES.slice(0, 4).map(c => face(c.c, c.i)).join('')}<span class="pf-av ps-more">+${PK_COACHES.length - 4}</span></div>
+  })() : `<div class="ps-book"><div class="ps-people" aria-hidden="true">${PK_COACHES.slice(0, 4).map(c => face(c.c, c.i, c.n)).join('')}<span class="pf-av ps-more">+${PK_COACHES.length - 4}</span></div>
     <b>Need someone to <em>talk to?</em></b><small>One-on-one with a peer who’s been there.</small><button class="pk-main" data-act="pk-open">${ic('calendar', 18, 2)}Book a session</button><button class="ps-link" data-act="pk-appts" data-tab="past">See past sessions${ic('chev', 13, 2.6)}</button></div>`;
   const menu = [['g', 'gear', 'Settings', 'me-settings', ''], ['b', 'shield', 'Privacy &amp; Data Sharing', 'me-privacy', ''], ['b', 'sparkle', 'Help', 'me-help', '']];
   $('#v-me').innerHTML = `${top('My Profile', 'data-act="tab" data-v="home"')}
