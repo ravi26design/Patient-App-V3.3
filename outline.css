@@ -1490,3 +1490,7 @@ html[data-theme="dark"] #devsw .nocm-link.on{background:#E8EAED;color:#14171B}
 html[data-nocm] .reward-screen .nocm-tick{width:84px;height:84px;margin:40px auto 4px;border-radius:50%;display:grid;place-items:center;background:#E6F0E9;color:#2F7A4F}
 /* No CM: Chat is a bottom tab, so it needs no back button or second entry from Community */
 html[data-nocm] body #phone #v-messages .back-c,html[data-nocm] body #phone #v-community .zcm-chat{display:none}
+
+/* Tab page titles: less top space, all titles at the same height */
+html body #phone #v-community>.tools-head.zcm-head{padding-top:calc(var(--sat,0px) + 24px)!important}
+html body #phone #v-progress>.wal-top,html body #phone #v-wallet>.wal-top{padding-top:calc(var(--sat,0px) + 30px)!important}
