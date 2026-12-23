@@ -618,8 +618,7 @@ function pkItem(a, past) {
     <div class="pk-who">${pkAv(c)}<div><b>${c.n}</b><small>${type} · 1 hour</small></div><em class="pk-tag ${tag[0]}">${ic(past ? 'check' : icon, 12, 3)}${tag[1]}</em></div>
     <div class="pk-when"><div><span>${ic('calendar', 16, 2)}</span><p><small>Date</small><b>${d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</b></p></div><div><span>${ic('clock', 16, 2)}</span><p><small>Time · PT</small><b>${pkRange(a.time)}</b></p></div></div>
     ${!past && st !== 'declined' && a.remind !== '0' ? `<p class="pk-rem">${PK_BELL}Reminder ${pkRemind(a)}</p>` : ''}
-    ${!past && st === 'declined' ? `<p class="pk-why">${first} can’t make this time.</p>` : ''}${join}${past ? '' : `<div class="pk-btns">${btns}</div>`}
-    ${!past && st === 'pending' ? `<div class="pk-demo"><span>Preview only · reply as ${first}</span><button data-act="pk-reply" data-id="${a.id}" data-ok="1">Accept</button><button data-act="pk-reply" data-id="${a.id}" data-ok="">Decline</button></div>` : ''}</div>`;
+    ${!past && st === 'declined' ? `<p class="pk-why">${first} can’t make this time.</p>` : ''}${join}${past ? '' : `<div class="pk-btns">${btns}</div>`}</div>`;
 }
 /* nothing booked: an invitation, then what happens after you ask */
 function pkEmpty() {
