@@ -1,6 +1,6 @@
 /* Remember the tab the user is on, so a refresh brings them back to the same page */
 (function () {
-  const K = 'rudra_tab_v1', TABS = ['home', 'tools', 'community', 'messages', 'progress', 'wallet', 'me'];
+  const K = 'rudra_tab_v1', TABS = ['home', 'tools', 'community', 'progress', 'wallet', 'me'];
   let saved = null; try { saved = localStorage.getItem(K); } catch (e) { }   // read before the app's own startup go('home') overwrites it
   const _go = go;
   go = function (t) {
