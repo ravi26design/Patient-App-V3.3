@@ -341,14 +341,65 @@ function careVideo(el) {
     else if (k === 'end') { const took = secs; popLayer(l); toast(took ? 'Video call ended · ' + fmt(took) : 'Video call ended'); }
   });
 }
+/* ═════════ messages: doctors and peers the patient chats with (sample threads) ═════════ */
+const MSG_PEOPLE = [
+  { n: 'Dr. Rivera', i: 'Dr', r: 'MOUD Prescriber', k: 'doc', c: '#1F9D63', t: 'sage' },
+  { n: 'Dr. Chen', i: 'Th', r: 'Therapist · CBT', k: 'doc', c: '#8A6FB0', t: 'purple' },
+  { n: 'Mike R.', i: 'MR', r: 'Sponsor · CPRS', k: 'peer', c: '#C97B6F', t: 'rose' },
+  ...['daniel', 'marcus', 'priya', 'aisha', 'luis', 'tasha'].map(id => ({ id }))];
+const msgPeople = () => MSG_PEOPLE.map(p => { if (!p.id) return p; const c = PK_COACHES.find(x => x.id === p.id); return { n: c.n, i: c.i, r: c.r, k: 'peer', c: c.c, t: 'sage' }; });
+let MSG_TAB = 'all';
+/* first visit: a few sample conversations so the list has something to show */
+function msgSeed() {
+  if (S.msgSeeded) return;
+  S.chats = S.chats || {}; S.chatRead = S.chatRead || {};
+  const now = Date.now(), min = 6e4, day = 864e5;
+  const add = (n, unread, list) => {
+    if (S.chats[n]) return;
+    S.chats[n] = list.map(([me, x, ago]) => ({ me: !!me, x, ts: now - ago }));
+    if (!unread) S.chatRead[n] = now;
+  };
+  add('Dr. Rivera', true, [[1, 'I took my dose this morning. Feeling a bit tired.', 70 * min], [0, 'Thanks for telling me. Some tiredness can happen. Let’s talk about it at your next visit.', 12 * min]]);
+  add('Daniel Ruiz', true, [[0, 'How did the meeting go last night?', 3 * 60 * min]]);
+  add('Dr. Chen', false, [[0, 'Try the breathing exercise before bed this week.', day + 60 * min], [1, 'Okay, I will try it tonight.', day]]);
+  add('Priya S.', false, [[1, 'Can we talk about family stuff next time?', 3 * day + 30 * min], [0, 'Of course. We’ll go at your pace.', 3 * day]]);
+  S.msgSeeded = true; save();
+}
+const msgWhen = ts => {
+  const d = new Date(ts), days = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(ts).setHours(0, 0, 0, 0)) / 864e5);
+  return days === 0 ? d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : days === 1 ? 'Yesterday' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+};
+const msgTicks = read => `<svg class="msg-tk${read ? ' read' : ''}" width="17" height="11" viewBox="0 0 17 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="${read ? 'Read' : 'Sent'}"><path d="M1 6l3 3 6-7.5"/><path d="M7.5 8.2l.8.8 6.5-7.5"/></svg>`;
+function renderMessages() {
+  msgSeed();
+  const all = msgPeople().filter(p => S.chats && S.chats[p.n] && S.chats[p.n].length)
+    .map(p => { const th = S.chats[p.n], last = th[th.length - 1], seen = (S.chatRead || {})[p.n] || 0; return { ...p, last, unread: th.filter(x => !x.me && x.ts > seen).length }; })
+    .sort((a, b) => b.last.ts - a.last.ts);
+  const list = all.filter(p => MSG_TAB === 'all' || (MSG_TAB === 'unread' ? p.unread : p.k === MSG_TAB));
+  const unread = all.filter(p => p.unread).length;
+  $('#v-messages').innerHTML = `<div class="tools-head"><h1>Chats</h1></div>
+    <label class="msg-search">${ic('search', 16, 2)}<input id="msg-q" type="search" placeholder="Search" aria-label="Search chats" autocomplete="off"></label>
+    <div class="msg-tabs" role="tablist">${[['all', 'All'], ['unread', unread ? 'Unread ' + unread : 'Unread'], ['doc', 'Doctors'], ['peer', 'Peers']].map(([k, l]) => `<button role="tab" aria-selected="${MSG_TAB === k}" class="${MSG_TAB === k ? 'on' : ''}" data-act="msg-tab" data-k="${k}">${l}</button>`).join('')}</div>
+    <div class="msg-list">${list.map(p => `<button class="msg-row${p.unread ? ' new' : ''}" data-act="care-chat" data-n="${p.n}" data-i="${p.i}" data-r="${p.r}" data-t="${p.t}">
+      <span class="msg-av" style="background:color-mix(in srgb,${p.c} 18%,#fff);color:color-mix(in srgb,${p.c} 80%,#26323D)">${p.i}</span>
+      <span class="msg-tx"><span class="msg-l1"><b>${p.n}</b><time>${msgWhen(p.last.ts)}</time></span>
+        <span class="msg-l2"><span>${p.last.me ? msgTicks(false) : ''}${esc(p.last.x)}</span>${p.unread ? `<i aria-label="${p.unread} unread">${p.unread}</i>` : ''}</span></span></button>`).join('')}</div>
+    <p class="msg-none"${list.length ? ' hidden' : ''}>${MSG_TAB === 'unread' ? 'No unread chats' : 'No chats yet'}</p>`;
+}
+document.addEventListener('input', e => {
+  if (e.target.id !== 'msg-q') return;
+  const q = e.target.value.trim().toLowerCase(); let n = 0;
+  $$('#v-messages .msg-row').forEach(r => { const hit = !q || r.textContent.toLowerCase().includes(q); r.hidden = !hit; if (hit) n++; });
+  const none = $('#v-messages .msg-none'); none.hidden = n > 0; none.textContent = 'No chats found';
+});
 function careChat(el) {
   const { n, i, r, t } = el.dataset; S.chats = S.chats || {};
   const th = S.chats[n] || (S.chats[n] = [{ me: false, x: 'Hi, how are you feeling today? I’m here if you want to talk.', ts: Date.now() - 36e5 }]);
-  const l = pushLayer(`<div class="cch"><div class="cch-top"><button class="icon-btn" data-act="close-layer" aria-label="Back">${ic('back', 20)}</button><span class="pf-ic ${t} cc-av sm">${i}</span><div><b>${esc(n)}</b><small>${esc(r)}</small></div></div>
+  const l = pushLayer(`<div class="cch"><div class="cch-top"><button class="icon-btn" data-act="close-layer" aria-label="Back">${ic('back', 20)}</button><span class="pf-ic ${t} cc-av sm">${i}</span><div><b>${esc(n)}</b><small>${esc(r)}</small></div><span class="cch-acts"><button data-act="care-video" data-n="${esc(n)}" data-i="${i}" data-r="${esc(r)}" data-t="${t}" aria-label="Video call"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="12.5" height="12" rx="3"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/></svg></button><button data-act="care-call" data-n="${esc(n)}" data-i="${i}" data-r="${esc(r)}" data-t="${t}" aria-label="Call">${ic('phone', 21, 1.8)}</button></span></div>
     <div class="cch-body" id="cch-body"></div>
     <form class="cch-in" id="cch-form" autocomplete="off"><input id="cch-msg" placeholder="Message ${esc(n.split(' ')[0] === 'Dr.' ? n : n.split(' ')[0])}…" aria-label="Message"><button class="cch-send" type="submit" aria-label="Send">${ic('next', 20, 2.4)}</button></form></div>`, 'care-layer cch-layer');
   const time = ts => new Date(ts).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-  const draw = typing => { const b = $('#cch-body', l); if (!b) return; b.innerHTML = `<div class="cch-day">Today</div>` + th.map(m => `<div class="cch-m ${m.me ? 'me' : 'them'}"><p>${esc(m.x)}</p><small>${time(m.ts)}</small></div>`).join('') + (typing ? `<div class="cch-m them"><p class="cch-typing"><i></i><i></i><i></i></p></div>` : ''); b.scrollTop = b.scrollHeight; };
+  const draw = typing => { const b = $('#cch-body', l); if (!b) return; let day = ''; b.innerHTML = th.map((m, k) => { const d = new Date(m.ts).toDateString(), sep = d === day ? '' : `<div class="cch-day">${d === new Date().toDateString() ? 'Today' : new Date(m.ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</div>`; day = d; return sep + `<div class="cch-m ${m.me ? 'me' : 'them'}"><p>${esc(m.x)}</p><small>${time(m.ts)}${m.me ? msgTicks(th.slice(k + 1).some(x => !x.me)) : ''}</small></div>`; }).join('') + (typing ? `<div class="cch-m them"><p class="cch-typing"><i></i><i></i><i></i></p></div>` : ''); b.scrollTop = b.scrollHeight; (S.chatRead = S.chatRead || {})[n] = Date.now(); save(); if (tab === 'messages') renderMessages(); };
   draw(false);
   $('#cch-form', l).addEventListener('submit', e => {
     e.preventDefault(); const inp = $('#cch-msg', l), v = inp.value.trim(); if (!v) return;
@@ -1003,6 +1054,7 @@ Object.assign(ACT, {
   'pf-helps-edit': () => helpsEdit(),
   'care-call': el => careCall(el),
   'care-chat': el => careChat(el),
+  'msg-tab': el => { MSG_TAB = el.dataset.k; renderMessages(); },
   'care-video': el => careVideo(el),
   'pf-soon': el => soonScreen(el.dataset.t || 'Coming soon', 'gear', 'Coming soon', 'This part of your profile is on its way.'),
   'md-crisis': () => crisisScreen(),

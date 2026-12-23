@@ -191,10 +191,6 @@ function go(t) {
   ({ home: renderHome, tools: renderTools, wallet: renderWallet, me: renderMe, community: renderCommunity, messages: renderMessages, progress: renderProgress })[t]();
   renderNav(); $('#v-' + t).scrollTop = 0;
 }
-function renderMessages() {
-  $('#v-messages').innerHTML = `<div class="tools-head"><h1>Messages</h1></div>
-    <div class="msg-empty"><span>${ic('chat', 30, 1.8)}</span><b>No messages yet</b><p>Your conversations will show up here.</p></div>`;
-}
 const NAV_ICON = {
   messages: ['<path d="M6 5h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8.5 9.5h7M8.5 12.8h4.5"/>', '<path fill-rule="evenodd" d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-6.7l-4.7 3.8a.9.9 0 0 1-1.5-.7V17.800A3 3 0 0 1 3 15V7a3 3 0 0 1 3-3zm2.5 4.6a.9.9 0 0 0 0 1.8h7a.9.9 0 0 0 0-1.8zm0 3.4a.9.9 0 0 0 0 1.8H13a.9.9 0 0 0 0-1.8z"/>'],
   home: ['<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>', '<path d="M11.1 3.3a1.4 1.4 0 0 1 1.8 0l7.4 6A1.4 1.4 0 0 1 20.8 10.4V19.2A1.8 1.8 0 0 1 19 21h-4a.9.9 0 0 1-.9-.9V15.5h-4.2v4.6a.9.9 0 0 1-.9.9H5A1.8 1.8 0 0 1 3.2 19.2V10.4A1.4 1.4 0 0 1 3.7 9.3z"/>'],
