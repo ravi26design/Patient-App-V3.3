@@ -592,7 +592,7 @@ const PK_WAIT = {};
 setInterval(() => {
   if (PF_BOOK) return;
   pkList().forEach(a => {
-    if (pkState(a) !== 'pending') return;
+    if (a.sample || pkState(a) !== 'pending') return; // the sample stays Pending
     const k = a.id + a.date + a.time; PK_WAIT[k] = PK_WAIT[k] || Date.now();
     if (Date.now() - PK_WAIT[k] >= 6000) pkRespond(a.id, true);
   });
@@ -609,6 +609,14 @@ function pkNotes() {
   });
 }
 const pkUpcoming = () => pkList().filter(a => pkAt(a) > new Date()).sort((x, y) => pkAt(x) - pkAt(y));
+/* first visit: one sample booking for every state, so each kind of card can be seen */
+function pkSeed() {
+  if (S.apptSeeded) return;
+  const d = new Date(), next = () => { do d.setDate(d.getDate() + 1); while (d.getDay() === 0 || d.getDay() === 6); return pkKey(d); };
+  S.appts = [...pkList(), ...[['daniel', '1:00 PM', 'video', 'accepted'], ['marcus', '10:30 AM', 'phone', 'accepted'], ['priya', '2:30 PM', 'person', 'accepted'], ['aisha', '9:00 AM', 'video', 'pending'], ['luis', '4:00 PM', 'phone', 'declined']]
+    .map(([coach, time, type, status], k) => ({ id: 'x' + k, coach, date: next(), time, type, remind: '60', status, sample: true }))];
+  S.apptSeeded = true; save();
+}
 /* sample history for the preview, plus any booking whose time has gone by */
 function pkPast() {
   const ago = n => { const d = new Date(); d.setDate(d.getDate() - n); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() - 1); return pkKey(d); };
@@ -721,6 +729,7 @@ function pkAskCancel(id) {
 }
 function pkRedraw() { const v = $('#v-me'), y = v.scrollTop; renderMe(); v.scrollTop = y; }
 function renderMe() {
+  pkSeed();
   const lab = (title, extra = '') => `<div class="pf-lab"><span>${title}</span>${extra}</div>`;
   const top = (title, attrs) => `<div class="pf-top"><button ${attrs} aria-label="Back">${ic('back', 22)}</button><h2>${title}</h2>${title === 'My Profile' ? pkBell() : '<span></span>'}</div>`;
   if (PF_BOOK) { pkScreen(top); return; }
