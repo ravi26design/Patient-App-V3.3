@@ -587,6 +587,16 @@ function pkDue() {
   S.notes = [note, ...(S.notes || [])].slice(0, 20); save(); if (!$('#v-me').hidden && !PF_BOOK) renderMe(); pkBanner(note);
 }
 setInterval(pkDue, 30000);
+/* demo only: there is no peer side yet, so a pending request is accepted after a few seconds */
+const PK_WAIT = {};
+setInterval(() => {
+  if (PF_BOOK) return;
+  pkList().forEach(a => {
+    if (pkState(a) !== 'pending') return;
+    const k = a.id + a.date + a.time; PK_WAIT[k] = PK_WAIT[k] || Date.now();
+    if (Date.now() - PK_WAIT[k] >= 6000) pkRespond(a.id, true);
+  });
+}, 1000);
 function pkNotes() {
   const list = S.notes || [];
   const l = pushLayer(`<div class="sheet pk-done pk-inbox" role="dialog" aria-label="Notifications"><span class="grab"></span><h2>Notifications</h2>
