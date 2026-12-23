@@ -485,7 +485,7 @@ function careChat(el) {
 
   /* attachments */
   const closeSheet = () => { sheet.hidden = true; sheet.innerHTML = ''; pending = null; };
-  const openMenu = () => { sheet.hidden = false; sheet.innerHTML = `<button class="cch-dim" type="button" data-cc="close" aria-label="Close"></button><div class="cch-card"><div class="cch-opts">${[['camera', 'Camera'], ['photo', 'Photo'], ['file', 'Document']].map(([k, lb]) => `<button type="button" data-cc="pick" data-k="${k}"><span>${msgSvg(k, 26)}</span>${lb}</button>`).join('')}</div><button type="button" class="cch-cancel" data-cc="close">Cancel</button></div>`; };
+  const openMenu = () => { sheet.hidden = false; sheet.innerHTML = `<button class="cch-dim" type="button" data-cc="close" aria-label="Close"></button><div class="cch-card"><div class="cch-opts">${[['camera', 'Camera'], ['photo', 'Photo'], ['file', 'Document']].map(([k, lb]) => `<button type="button" data-cc="pick" data-k="${k}"><span>${msgSvg(k, 26)}</span>${lb}</button>`).join('')}</div></div>`; };
   const preview = () => { sheet.hidden = false; sheet.innerHTML = `<button class="cch-dim" type="button" data-cc="close" aria-label="Close"></button><div class="cch-card">${pending.type === 'image' ? `<img class="cch-prev" src="${pending.src}" alt="Selected photo">` : `<span class="cch-file">${msgSvg('file', 28)}<span><b>${esc(pending.name)}</b><small>${msgSize(pending.size)}</small></span></span>`}
     <input id="cch-cap" placeholder="Add a caption…" aria-label="Caption"><div class="cch-row"><button type="button" class="cch-cancel" data-cc="close">Cancel</button><button type="button" class="cch-ok" data-cc="media-send">Send to ${esc(who)}</button></div></div>`; };
   const picked = (file, kind) => {
@@ -501,6 +501,10 @@ function careChat(el) {
     };
     fr.readAsDataURL(file);
   };
+  /* swipe the sheet down to close it */
+  let dragY = null;
+  sheet.addEventListener('pointerdown', e => { dragY = e.target.closest('.cch-card') ? e.clientY : null; });
+  sheet.addEventListener('pointerup', e => { if (dragY !== null && e.clientY - dragY > 50) closeSheet(); dragY = null; });
   $$('[data-pick]', l).forEach(inp => inp.addEventListener('change', () => { picked(inp.files[0], inp.dataset.pick); inp.value = ''; }));
   l.addEventListener('click', e => {
     const b = e.target.closest('[data-cc]'); if (!b) return; const k = b.dataset.cc;
