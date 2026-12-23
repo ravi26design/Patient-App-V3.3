@@ -1483,3 +1483,5 @@ html body #phone #v-messages .msg-av img,html body #phone .cch-av img{display:bl
 /* Chats title stays put so rows never scroll under the status bar */
 html body #phone #v-messages .tools-head{position:sticky;top:0;z-index:3;flex:none;background:#FAF2EF;margin-bottom:0!important;padding-bottom:12px!important}
 html[data-theme="dark"] body #phone #v-messages .tools-head{background:#E3E4E7}
+/* grab line at the top of the chat sheet, as on iOS */
+html body #phone .cch-layer .cch-card::before{content:"";align-self:center;flex:none;width:36px;height:5px;margin:-12px 0 4px;border-radius:999px;background:#C7CCD3}
