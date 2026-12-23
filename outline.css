@@ -1394,15 +1394,14 @@ html body #phone #v-messages .msg-search input{flex:1;min-width:0;border:0;outli
 html body #phone #v-messages .msg-tabs{flex:none;display:flex;gap:8px;margin:12px 0 14px;padding:0 var(--gutter);overflow-x:auto;scrollbar-width:none}
 html body #phone #v-messages .msg-tabs button{flex:none;padding:7px 14px;border:1px solid #DCE7F3;border-radius:999px;background:#fff;font:500 14px Inter,system-ui,sans-serif;color:#5B6672}
 html body #phone #v-messages .msg-tabs button.on{background:#5B8FC0;border-color:#5B8FC0;color:#fff;font-weight:600}
-html body #phone #v-messages .msg-list{flex:none;margin:0 var(--gutter);border:1px solid #DCE7F3;border-radius:24px;background:#fff;overflow:hidden}
-html body #phone #v-messages .msg-row{display:flex;align-items:center;gap:12px;width:100%;padding:0 0 0 14px;border:0;background:none;text-align:left;font-family:Inter,system-ui,sans-serif}
+html body #phone #v-messages .msg-list{flex:none}
+html body #phone #v-messages .msg-row{display:flex;align-items:center;gap:12px;width:100%;padding:0 0 0 var(--gutter);border:0;background:none;text-align:left;font-family:Inter,system-ui,sans-serif}
 html body #phone #v-messages .msg-row[hidden]{display:none}
 html body #phone #v-messages .msg-row:active{background:#F3F7FB}
 html body #phone #v-messages .msg-av{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden}
 html body #phone #v-messages .msg-av svg,html body #phone .cch-av svg{display:block;width:100%;height:100%}
 html body #phone .cch-av{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden}
-html body #phone #v-messages .msg-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;min-height:76px;box-sizing:border-box;padding:12px 14px 10px 0;border-bottom:1px solid #EEF2F7}
-html body #phone #v-messages .msg-row:last-child .msg-tx{border-bottom:0}
+html body #phone #v-messages .msg-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;min-height:76px;box-sizing:border-box;padding:12px var(--gutter) 10px 0;border-bottom:1px solid #E6ECF2}
 html body #phone #v-messages .msg-l1{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 html body #phone #v-messages .msg-l1 b{font-size:16.5px;font-weight:600;color:#111B21}
 html body #phone #v-messages .msg-l1 time{flex:none;font-size:13px;color:#667781}
@@ -1434,7 +1433,7 @@ html body #phone .cch-layer .cch-in{background:#fff;border-top:1px solid #E6ECF2
 html body #phone .cch-layer .cch-in input{background:#fff;border:1px solid #DDE0E3;border-radius:999px;box-shadow:none}
 html body #phone .cch-layer .cch-send{background:#5B8FC0;color:#fff;border-radius:50%}
 
-html[data-theme="dark"] body #phone #v-messages .msg-list,html[data-theme="dark"] body #phone #v-messages .msg-search,html[data-theme="dark"] body #phone #v-messages .msg-tabs button:not(.on){background:#E3E4E7}
+html[data-theme="dark"] body #phone #v-messages .msg-search,html[data-theme="dark"] body #phone #v-messages .msg-tabs button:not(.on){background:#E3E4E7}
 /* One title position on every page: title row centre sits at safe-area + 42px */
 html body #phone .view>.wal-top,html body #phone .view>.tools-head{padding-top:calc(var(--sat,0px) + 26px)!important}
 html body #phone #v-community>.tools-head.zcm-head{padding-top:calc(var(--sat,0px) + 22px)!important}
