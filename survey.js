@@ -282,6 +282,8 @@ function advance() {
   if (s.type === 'sliders') s.items.forEach(i => { if (CI.a[i.k] == null) CI.a[i.k] = 0; CI.touched[i.k] = true; });
   CI.done[s.id] = true; CI.i++; renderCI(); CI.layer.scrollTop = 0;
 }
+// a "No" answer has no follow-up: show the pick briefly, then go on (unless the answer or screen changed meanwhile)
+function moveOn(still) { const c = CI, i = c.i; clearTimeout(c.auto); c.auto = setTimeout(() => { if (CI === c && c.i === i && still()) advance(); }, 350); }
 function sliderInput(el) {
   const L = +el.value, k = el.dataset.k; CI.a[k] = (L - 1) * 2.5; CI.touched[k] = true;
   el.style.setProperty('--p', (L - 1) * 25 + '%'); $('#sv-' + k, CI.layer).textContent = labelsFor(k)[L - 1];
@@ -301,8 +303,8 @@ function speakScreen() {
 Object.assign(ACT, {
   'ci-adv': advance,
   'ci-speak': speakScreen,
-  'ci-pick': el => { CI.a.meds = +el.dataset.k; $$('.choice', CI.layer).forEach((b, i) => b.classList.toggle('sel', i === CI.a.meds)); updateQGauge(); },   // single choice: tap and move on
-  'ci-yn': el => { CI.a.unreported = el.dataset.v; if (el.dataset.v === 'no') CI.a.dates = []; renderCI(); updateQGauge(); },
+  'ci-pick': el => { CI.a.meds = +el.dataset.k; $$('.choice', CI.layer).forEach((b, i) => b.classList.toggle('sel', i === CI.a.meds)); updateQGauge(); if (/^No\b/.test(MED_OPTS[CI.a.meds][0])) { const k = CI.a.meds; moveOn(() => CI.a.meds === k); } },
+  'ci-yn': el => { CI.a.unreported = el.dataset.v; if (el.dataset.v === 'no') CI.a.dates = []; renderCI(); updateQGauge(); if (el.dataset.v === 'no') moveOn(() => CI.a.unreported === 'no'); },
   'ci-date': el => { const d = el.dataset.d, a = CI.a.dates || (CI.a.dates = []), i = a.indexOf(d); if (i >= 0) a.splice(i, 1); else a.push(d); el.classList.toggle('sel'); updateQGauge(); },
   'ci-cal': el => { const m = CI.cal.m + +el.dataset.d; CI.cal = { y: CI.cal.y + Math.floor(m / 12), m: ((m % 12) + 12) % 12 }; renderCI(); updateQGauge(); },
   'ci-sub': el => {
