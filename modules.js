@@ -574,7 +574,7 @@ function pkBanner(note) {
 function pkRespond(id, ok) {
   const a = pkList().find(x => x.id === id); if (!a || pkState(a) !== 'pending') return;
   a.status = ok ? 'accepted' : 'declined';
-  const c = pkCoach(a.coach), first = c.n.split(' ')[0], when = `${pkDate(a.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}, ${pkRange(a.time)} PT`;
+  const c = pkCoach(a.coach), first = c.n.split(' ')[0], when = `${pkDate(a.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}, ${pkRange(a.time)} CT`;
   const note = { kind: a.status, read: false, title: ok ? `${first} accepted your request` : `${first} can’t make that time`, body: ok ? `${when} is now blocked for you and ${first}.` : `${when} was not booked. Pick another time.` };
   S.notes = [note, ...(S.notes || [])].slice(0, 20); save(); renderMe(); pkBanner(note);
 }
@@ -583,7 +583,7 @@ function pkDue() {
   const now = Date.now(), a = pkUpcoming().find(x => pkState(x) === 'accepted' && !x.reminded && x.remind && x.remind !== '0' && now >= pkAt(x) - x.remind * 60000);
   if (!a) return;
   a.reminded = true;
-  const note = { kind: 'reminder', read: false, title: `Reminder: session with ${pkCoach(a.coach).n.split(' ')[0]}`, body: `${pkDate(a.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}, ${pkRange(a.time)} PT` };
+  const note = { kind: 'reminder', read: false, title: `Reminder: session with ${pkCoach(a.coach).n.split(' ')[0]}`, body: `${pkDate(a.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}, ${pkRange(a.time)} CT` };
   S.notes = [note, ...(S.notes || [])].slice(0, 20); save(); if (!$('#v-me').hidden && !PF_BOOK) renderMe(); pkBanner(note);
 }
 setInterval(pkDue, 30000);
@@ -614,7 +614,7 @@ function pkItem(a, past) {
   const icon = { pending: 'clock', accepted: 'check', declined: 'x' }[st];
   return `<div class="pk-card pk-appt${past ? ' past' : ''} is-${st}">
     <div class="pk-who">${pkAv(c)}<div><b>${c.n}</b><small>${type} · 1 hour</small></div><em class="pk-tag ${tag[0]}">${ic(past ? 'check' : icon, 12, 3)}${tag[1]}</em></div>
-    <div class="pk-when"><div><span>${ic('calendar', 16, 2)}</span><p><small>Date</small><b>${d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</b></p></div><div><span>${ic('clock', 16, 2)}</span><p><small>Time · PT</small><b>${pkRange(a.time)}</b></p></div></div>
+    <div class="pk-when"><div><span>${ic('calendar', 16, 2)}</span><p><small>Date</small><b>${d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</b></p></div><div><span>${ic('clock', 16, 2)}</span><p><small>Time · CT</small><b>${pkRange(a.time)}</b></p></div></div>
     ${!past && st !== 'declined' && a.remind !== '0' ? `<p class="pk-rem">${PK_BELL}Reminder ${pkRemind(a)}</p>` : ''}
     ${!past && st === 'declined' ? `<p class="pk-why">${first} can’t make this time.</p>` : ''}${past ? '' : `<div class="pk-btns">${btns}</div>`}
     ${!past && st === 'pending' ? `<div class="pk-demo"><span>Preview only · reply as ${first}</span><button data-act="pk-reply" data-id="${a.id}" data-ok="1">Accept</button><button data-act="pk-reply" data-id="${a.id}" data-ok="">Decline</button></div>` : ''}</div>`;
@@ -671,7 +671,7 @@ function pkScreen(top) {
     <h3 class="hl-h">Pick a day</h3>
     <div class="pk-cal"><div class="pk-mon"><button data-act="pk-month" data-k="-1" aria-label="Previous month"${canPrev ? '' : ' disabled'}>${ic('back', 16, 2.4)}</button><b>${b.month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</b><button class="next" data-act="pk-month" data-k="1" aria-label="Next month"${canNext ? '' : ' disabled'}>${ic('back', 16, 2.4)}</button></div>
       <div class="pk-grid">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(x => `<em>${x}</em>`).join('')}${cells}</div></div>
-    <h3 class="hl-h">Pick a time <small>PT · 1 hour</small></h3>
+    <h3 class="hl-h">Pick a time <small>CT · 1 hour</small></h3>
     <div class="pk-times">${PK_TIMES.map(t => `<button class="${b.time === t ? 'on' : ''}" aria-pressed="${b.time === t}" data-act="pk-set" data-f="time" data-k="${t}"${pkPassed(b.date, t) || pkHold(b, t) ? ' disabled' : ''}>${t}${pkHold(b, t) ? `<small>${pkHold(b, t)}</small>` : ''}</button>`).join('')}</div>
     <h3 class="hl-h">How to meet</h3>
     <div class="pk-meet">${PK_TYPES.map(([k, l]) => `<button class="${b.type === k ? 'on' : ''}" aria-pressed="${b.type === k}" data-act="pk-set" data-f="type" data-k="${k}"><span>${k === 'video' ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg>' : ic(k === 'phone' ? 'phone' : 'pin', 22, 1.9)}</span><b>${l}</b><em aria-hidden="true">${ic('check', 11, 3.4)}</em></button>`).join('')}</div>
@@ -685,7 +685,7 @@ function pkDone(a) {
   const l = pushLayer(`<div class="sheet pk-done" role="dialog" aria-label="Request sent"><span class="grab"></span>
     <span class="pk-tick">${ic('check', 34, 3)}</span>
     <h2>Request sent!</h2><p>We’ll notify you when ${c.n} accepts or declines.</p>
-    <div class="pk-sum">${row('calendar', 'Date', pkDate(a.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }))}${row('clock', 'Time', pkRange(a.time) + ' PT')}${row(a.type === 'person' ? 'pin' : a.type === 'phone' ? 'phone' : 'chat', 'Meeting', type)}${row('clock', 'Reminder', pkRemind(a))}</div>
+    <div class="pk-sum">${row('calendar', 'Date', pkDate(a.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }))}${row('clock', 'Time', pkRange(a.time) + ' CT')}${row(a.type === 'person' ? 'pin' : a.type === 'phone' ? 'phone' : 'chat', 'Meeting', type)}${row('clock', 'Reminder', pkRemind(a))}</div>
     <button class="pk-ok" data-act="close-layer">Done</button>
     <button class="pk-edit-b" data-k="edit">Change booking</button><button class="pk-edit-b" data-k="list">View my appointments</button></div>`, 'sheet-wrap');
   l.addEventListener('click', e => {
@@ -700,7 +700,7 @@ function pkAskCancel(id) {
   const l = pushLayer(`<div class="sheet pk-done pk-ask" role="alertdialog" aria-label="Cancel appointment"><span class="grab"></span>
     <span class="pk-tick">${ic('calendar', 32, 1.9)}</span>
     <h2>Cancel appointment?</h2><p>This removes your session with ${c.n}.</p>
-    <div class="pk-sum"><div><span>${ic('calendar', 18, 1.9)}</span><small>Date</small><b>${when}</b></div><div><span>${ic('clock', 18, 1.9)}</span><small>Time</small><b>${a.time} PT</b></div></div>
+    <div class="pk-sum"><div><span>${ic('calendar', 18, 1.9)}</span><small>Date</small><b>${when}</b></div><div><span>${ic('clock', 18, 1.9)}</span><small>Time</small><b>${a.time} CT</b></div></div>
     <button class="pk-ok" data-act="close-layer">Keep appointment</button>
     <button class="pk-no" data-k="yes">Yes, cancel it</button></div>`, 'sheet-wrap');
   l.addEventListener('click', e => {
@@ -757,7 +757,7 @@ function renderMe() {
     $('#v-me').innerHTML = `${top('Settings', 'data-act="me-back"')}
     <h3 class="hl-h">Reminders</h3>
     <div class="se-card"><span class="hl-ic blue">${ic('clock', 19, 1.9)}</span><div><b>Daily reminder</b><small>${on ? 'For your daily reflection' : 'Reminders are off'}</small></div><button class="st-sw${on ? ' on' : ''}" id="st-sw" role="switch" aria-checked="${on}" aria-label="Daily Reflection reminders" data-act="pf-rem-toggle"><i></i></button></div>
-    <div class="se-card st-time${on ? '' : ' off'}" id="st-time"><span class="hl-ic gold">${ic('sun', 19, 1.9)}</span><div><b>Reminder time</b><small>${S.remindCustom ? 'Your time · PT' : 'Care team time · PT'}</small></div><select id="pf-time" aria-label="Daily Reflection time"${on ? '' : ' disabled'}>${times}</select></div>
+    <div class="se-card st-time${on ? '' : ' off'}" id="st-time"><span class="hl-ic gold">${ic('sun', 19, 1.9)}</span><div><b>Reminder time</b><small>${S.remindCustom ? 'Your time · CT' : 'Care team time · CT'}</small></div><select id="pf-time" aria-label="Daily Reflection time"${on ? '' : ' disabled'}>${times}</select></div>
     <h3 class="hl-h">Appearance</h3>
     <div class="se-themes">${[['light', 'Light', 'sun'], ['dark', 'Dark', 'moon']].map(([k, l, i]) => `<button class="se-theme ${k}${th === k ? ' on' : ''}" aria-pressed="${th === k}" data-act="pf-theme" data-k="${k}"><span class="se-prev"><i></i><i></i><i></i></span><span class="se-name">${ic(i, 16, 2)}${l}</span>${th === k ? `<em>${ic('check', 13, 3)}</em>` : ''}</button>`).join('')}</div>
     <h3 class="hl-h">Language</h3>
@@ -801,7 +801,7 @@ function renderMe() {
     const day = days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'short' });
     return `<button class="ps-next ${ok ? 'ok' : 'wait'}" data-act="pk-appts">
       <span class="ps-top">${pkAv(c)}<span class="ps-txt"><b>${c.n}</b><small>${type} session · 1 hour</small></span><span class="ps-go">${ic('chev', 14, 2.6)}</span></span>
-      <span class="ps-when"><span><i>${ic('calendar', 16, 2)}</i><span><small>${day}</small><b>${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</b></span></span><span><i>${ic('clock', 16, 2)}</i><span><small>Time · PT</small><b>${pkRange(next.time)}</b></span></span></span>
+      <span class="ps-when"><span><i>${ic('calendar', 16, 2)}</i><span><small>${day}</small><b>${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</b></span></span><span><i>${ic('clock', 16, 2)}</i><span><small>Time · CT</small><b>${pkRange(next.time)}</b></span></span></span>
       <span class="ps-status">${ic(ok ? 'check' : 'clock', 14, 2.8)}${ok ? 'Confirmed. See you there.' : `Waiting for ${first} to reply`}</span></button>`;
   })() : `<div class="ps-book"><div class="ps-people" aria-hidden="true">${PK_COACHES.slice(0, 4).map(c => face(c.c, c.i)).join('')}<span class="pf-av ps-more">+${PK_COACHES.length - 4}</span></div>
     <b>Need someone to <em>talk to?</em></b><small>One-on-one with a peer who’s been there.</small><button class="pk-main" data-act="pk-open">${ic('calendar', 18, 2)}Book a session</button><button class="ps-link" data-act="pk-appts" data-tab="past">See past sessions${ic('chev', 13, 2.6)}</button></div>`;
@@ -1205,7 +1205,7 @@ document.addEventListener('input', e => { if (e.target.id === 'cm-text') { CM.dr
 document.addEventListener('click', e => { const b = e.target.closest('#ap-rel button'); if (b) { $$('#ap-rel button').forEach(x => x.classList.toggle('on', x === b)); } });
 document.addEventListener('change', e => {
   if (e.target.id !== 'pf-time') return;
-  S.remindTime = e.target.value; S.remindCustom = true; const h = +e.target.value.slice(0, 2); S.remind = h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'; save(); renderMe(); toast('Reflection time set to ' + remindTime() + ' PT');
+  S.remindTime = e.target.value; S.remindCustom = true; const h = +e.target.value.slice(0, 2); S.remind = h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'; save(); renderMe(); toast('Reflection time set to ' + remindTime() + ' CT');
 });
 
 
@@ -1300,7 +1300,7 @@ function lcMap() {
     <path d="M0 150 Q45 132 90 148 T175 160 L175 260 L0 260 Z" fill="#CFE3B8"/><rect x="210" y="24" width="90" height="80" rx="6" fill="#CFE3B8"/><path d="M-10 220 Q120 205 310 224 L310 260 L-10 260 Z" fill="#DFE9CE"/>
     <g stroke="#fff" stroke-width="8" fill="none"><path d="M-10 74 L310 66"/><path d="M-10 182 L310 196"/><path d="M92 -10 L108 270"/><path d="M204 -10 L222 270"/></g><g stroke="#fff" stroke-width="4" fill="none"><path d="M-10 126 L310 120"/><path d="M150 -10 L150 270"/></g>
     <g fill="#D9D3C9"><rect x="26" y="86" width="54" height="60" rx="3"/><rect x="118" y="84" width="62" height="62" rx="3"/><rect x="232" y="130" width="58" height="46" rx="3"/><rect x="28" y="200" width="48" height="34" rx="3"/><rect x="120" y="196" width="60" height="40" rx="3"/></g></svg>
-    <iframe class="lc-img lc-real" title="Map of this place" loading="lazy" tabindex="-1" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=-122.6812,45.5136,-122.6756,45.5168&amp;layer=mapnik"></iframe><span class="lc-attr">© OpenStreetMap</span>
+    <iframe class="lc-img lc-real" title="Map of this place" loading="lazy" tabindex="-1" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=-89.3870,43.0731,-89.3814,43.0763&amp;layer=mapnik"></iframe><span class="lc-attr">© OpenStreetMap</span>
     <span class="lc-pin lc-flag" style="top:50%;left:50%"><span class="lc-pulse"></span><span class="lc-time">30+ min</span>${LC_PIN('#C25445')}</span>
     ${[[33, 24], [64, 31], [42, 73], [72, 62]].map(([t, l]) => `<span class="lc-pin lc-alt" style="top:${t}%;left:${l}%">${LC_PIN('#6E9E80')}</span>`).join('')}</div>`;
 }
