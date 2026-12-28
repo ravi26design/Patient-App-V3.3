@@ -225,7 +225,7 @@ function renderIntro() {
   $('#v-onb').innerHTML = `<div class="intro">
     <video class="intro-vid" src="assets/intro.mp4?v=2" poster="assets/intro-poster.jpg?v=2" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="intro-shade" aria-hidden="true"></div>
-    <div class="intro-top"><span class="intro-word">Recovery Insights</span></div>
+    <div class="intro-top"><span class="oh-brand brand-pill" role="img" aria-label="Recovery Insights"><img src="assets/logo-mark.png" alt=""><b>Recovery <i>Insights</i></b></span></div>
     <div class="intro-copy"><span class="intro-ic">${ic('heart', 24, 1.9)}</span><h1>Your recovery, personalized for you</h1>
       <p>I’m Recovery Insights, your companion. Here for the easy days and the hard ones.</p></div>
     <div class="intro-foot"><button class="btn intro-btn" data-act="intro-start">Get started ${ic('next', 16, 2.4)}</button></div></div>`;
@@ -239,7 +239,7 @@ const obHead = (n, back) => `<div class="step-head">${back ? `<button class="bac
 function renderOnb(i = 0) {
   onbI = i; showView('onb'); $('#nav').hidden = true;
   const s = ONB[i], last = i === ONB.length - 1;
-  $('#v-onb').innerHTML = `<div class="onb2"><div class="onb-top"><span class="intro-word">Recovery Insights</span>${last ? '' : '<button class="skip-link" data-act="onb-skip">Skip</button>'}</div>
+  $('#v-onb').innerHTML = `<div class="onb2"><div class="onb-top"><span class="oh-brand brand-pill" role="img" aria-label="Recovery Insights"><img src="assets/logo-mark.png" alt=""><b>Recovery <i>Insights</i></b></span>${last ? '' : '<button class="skip-link" data-act="onb-skip">Skip</button>'}</div>
     <div class="onb-img" key="${i}"><img src="assets/${ONB_IMG[i]}" alt="" draggable="false"></div>
     <div class="onb-copy" key="t${i}"><span class="intro-ic">${ic(s.i, 24, 1.9)}</span><h2>${s.t}</h2><p>${s.p}</p></div>
     <div class="onb-dots" role="tablist" aria-label="Intro pages">${ONB.map((_, k) => `<button class="${k === i ? 'on' : ''}" data-act="onb-go" data-i="${k}" aria-label="Page ${k + 1}"></button>`).join('')}</div>

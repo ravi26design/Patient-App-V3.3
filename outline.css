@@ -1504,3 +1504,7 @@ html body #phone #v-progress>.wal-top,html body #phone #v-wallet>.wal-top{paddin
 /* "Done" button shown beside a text field on touch devices (kbd.js) */
 .kbd-done{position:fixed;z-index:100000;height:36px;padding:0 18px;border:0;border-radius:18px;background:#1F2A37;color:#fff;font:600 14px/36px Inter,system-ui,sans-serif;box-shadow:0 6px 16px rgba(31,42,55,.25);cursor:pointer}
 .kbd-done[hidden]{display:none}
+
+/* Same wordmark on the welcome screens, on a white pill so it reads over photos */
+.brand-pill{height:40px;box-sizing:border-box;padding:0 16px;border-radius:20px;background:rgba(255,255,255,.94);box-shadow:0 4px 14px rgba(18,23,26,.14)}
+.brand-pill img{height:22px}
