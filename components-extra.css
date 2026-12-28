@@ -497,3 +497,10 @@ table.mx .fab *{font-size:9px}
 table.mx .ib{width:36px!important;height:36px!important}
 table.mx td{min-width:92px}
 table.mx{min-width:820px;border-spacing:10px 10px}
+
+/* Home header wordmark: bar mark + Recovery Insights */
+.oh-brand{display:inline-flex!important;align-items:center;gap:6px;width:auto!important;white-space:nowrap}
+.oh-brand img{height:100%;max-height:28px;width:auto;display:block}
+.oh-brand b{font:700 18px/1 Inter,system-ui,sans-serif!important;letter-spacing:-.02em;color:#E0857C}
+.oh-brand b i{font-style:normal;color:#5E93C4}
+.oh-brand img{height:26px}

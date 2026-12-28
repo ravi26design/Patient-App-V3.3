@@ -1494,3 +1494,9 @@ html[data-nocm] body #phone #v-messages .back-c,html[data-nocm] body #phone #v-c
 /* Tab page titles: less top space, all titles at the same height */
 html body #phone #v-community>.tools-head.zcm-head{padding-top:calc(var(--sat,0px) + 24px)!important}
 html body #phone #v-progress>.wal-top,html body #phone #v-wallet>.wal-top{padding-top:calc(var(--sat,0px) + 30px)!important}
+
+/* Home header wordmark: bar mark + Recovery Insights */
+.oh-brand{display:inline-flex!important;align-items:center;gap:6px;width:auto!important;white-space:nowrap}
+.oh-brand img{height:100%;max-height:28px;width:auto;display:block}
+.oh-brand b{font:700 18px/1 Inter,system-ui,sans-serif!important;letter-spacing:-.02em;color:#E0857C}
+.oh-brand b i{font-style:normal;color:#5E93C4}
