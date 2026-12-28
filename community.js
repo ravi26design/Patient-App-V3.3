@@ -73,7 +73,7 @@ const JOURNAL = [
     take: ['Researchers call the strengths you build “recovery capital.”', 'More recovery capital is linked to staying in recovery longer.', 'Small, steady steps in any area of life add up.'],
     body: ['Stopping opioid use is a big part of recovery, but it isn’t the whole picture. SAMHSA describes recovery as a process of change built on four dimensions: health, a stable home, purpose and community.',
       'Researchers use the term recovery capital for the inner and outer resources that support recovery: your health and coping skills, your relationships, a role that gives your days purpose, and a community that welcomes you. People with more recovery capital tend to stay in recovery longer.',
-      'That’s why Rudra asks about four parts of life each week: faith and meaning, family, friends and work. You don’t need all four to be strong. You just need to keep tending them, one small step at a time.'],
+      'That’s why Recovery Insights asks about four parts of life each week: faith and meaning, family, friends and work. You don’t need all four to be strong. You just need to keep tending them, one small step at a time.'],
     srcs: ['rri', 'samhsa'] },
   { id: 'j4', tp: 'faith', src: 'RRI', min: 3, t: 'Faith, meaning and recovery', dek: 'For many people, a spiritual life is a source of strength. Here’s how to make it yours.',
     take: ['Many people in recovery say faith or a sense of meaning helps them stay steady.', 'You don’t have to be religious. Meaning can come from values, service, nature or community.', 'Faith-based and secular support groups both help. Choose the one that feels like home.'],
@@ -261,7 +261,7 @@ PODS.forEach(p => p.tp = _relTag(p.tp)); BOOKS.forEach(b => b.tp = _relTag(b.tp)
       <div class="zrd-take"><small>The short version</small><ul>${j.take.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
       <div class="zrd-body">${j.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>
       <div class="zrd-srcs"><small>Sources</small>${j.srcs.filter(hasLink).map(s => `<a href="${LK[s].u}" target="_blank" rel="noopener"><i class="zsrc-i">${ic('shield', 18, 1.9)}</i><div>${esc(LK[s].t)}<span>${esc(LK[s].s)}</span></div>${ic('ext', 16, 1.8)}</a>`).join('')}
-      <p class="zcm-src">${ic('info', 16, 2)}<span>Written by Rudra for people in recovery. General information, not medical advice. Talk with your care team about your own treatment.</span></p></div>
+      <p class="zcm-src">${ic('info', 16, 2)}<span>Written by Recovery Insights for people in recovery. General information, not medical advice. Talk with your care team about your own treatment.</span></p></div>
       <div class="zrd-bar"><button class="btn zrd-save ${on ? 'on' : ''}" data-act="zrc-save" data-id="${id}" data-in="1">${ic('mark', 18, 2)}${on ? 'Saved' : 'Save'}</button><button class="btn" data-act="close-layer">Done</button></div></article>`, '', 'Article');
   }
 

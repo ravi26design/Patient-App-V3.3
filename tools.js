@@ -1,4 +1,4 @@
-/* Rudra Health - mobile app prototype
+/* Recovery Insights - mobile app prototype
    Part 2: Tools (calming activities - NOT CBT micro-interventions), coach chat, wallet, me, help, wiring. */
 'use strict';
 
@@ -340,7 +340,7 @@ function renderMe() {
       <div class="me-seg">${rem.map(([k, l, e]) => `<button class="${S.remind === k ? 'on' : ''}" data-act="me-remind" data-k="${k}"><i>${e}</i>${l}</button>`).join('')}</div></div></div>
   <div class="sec"><div class="eyebrow">Support</div>
     ${row('help', '', 'life', 'Help & crisis support', '988 Lifeline · 911 · your people')}
-    ${row('me-replay', '', 'play', 'Replay welcome tour', 'See how Rudra works again')}</div>
+    ${row('me-replay', '', 'play', 'Replay welcome tour', 'See how Recovery Insights works again')}</div>
   <div class="sec"><button class="me-logout" data-act="me-logout">${ic('x', 18, 2)}<span>Log out</span></button></div>`;
 }
 
@@ -443,7 +443,7 @@ const ACT = {
   /* me */
   'me-remind': el => { S.remind = el.dataset.k; save(); renderMe(); },
   'me-replay': () => { renderIntro(); },
-  'me-logout': () => { if (confirm('Log out of Rudra Health on this device?')) { const th = S.theme; try { localStorage.removeItem(KEY); } catch (e) { } S = DEFAULT(); if (typeof applyTheme === 'function') applyTheme(th); $$('.layer').forEach(popLayer); renderOnb(); } },
+  'me-logout': () => { if (confirm('Log out of Recovery Insights on this device?')) { const th = S.theme; try { localStorage.removeItem(KEY); } catch (e) { } S = DEFAULT(); if (typeof applyTheme === 'function') applyTheme(th); $$('.layer').forEach(popLayer); renderOnb(); } },
   'me-reset': () => { if (confirm('Reset the prototype and clear all data?')) { const th = S.theme; try { localStorage.removeItem(KEY); } catch (e) { } S = DEFAULT(); if (typeof applyTheme === 'function') applyTheme(th); $$('.layer').forEach(popLayer); renderOnb(); } }
 };
 document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el) return; const f = ACT[el.dataset.act]; if (f) f(el, e); });

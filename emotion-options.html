@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rudra Health · Emotion screen options</title>
+<title>Recovery Insights · Emotion screen options</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F6F5F2;--card:#fff;--ink:#1F2A37;--sub:#5C6975;--mute:#8A94A0;--line:#E0EAF4;--fill:#EEF2F6;--blue:#6C9FCC;--blue-d:#3E6E9E;--blue-t:#EAF2FA;--sage:#4E8A66;--sage-t:#E3F0E6;--gold:#A27A22;--gold-t:#F7EFD7;--coral:#C25445;--coral-t:#FBE9E5;--lav:#6B5BA8;--lav-t:#ECE8F7;--f-ui:'Inter',system-ui,sans-serif;--f-disp:'Fraunces',Georgia,serif}
@@ -78,7 +78,7 @@ O.push([8,'Pick what you feel, then rate only those','Shorter for most people ·
 O.push([9,'Two groups, collapsible','Difficult vs good feelings · easy to scan',ph(9,'<div class="acc"><div class="h">Difficult feelings <small>3 ▾</small></div>'+['Depressed','Angry','Anxious'].map(function(n,i){return '<div style="margin-top:10px"><div class="row1" style="margin:0 0 5px"><span class="nm" style="font-size:12.5px">'+n+'</span><span class="val" style="color:var(--sage)">Not at all</span></div>'+sl(6,'var(--sage)')+'</div>'}).join('')+'</div><div class="acc"><div class="h">Good feelings <small>2 ›</small></div></div>')]);
 O.push(['grp','Fewer questions']);
 O.push([10,'One overall mood, optional detail','Quickest · you lose the separate scores',ph(10,'<div class="art" style="width:130px;height:130px"><i></i><i></i><span>🙂</span></div><div class="card" style="text-align:center"><b style="font:500 18px var(--f-disp)">Okay</b><div style="margin-top:10px">'+sl(50,'var(--gold)')+'</div></div><div class="acc" style="margin-top:2px"><div class="h">Tell us more (optional) <small>▾</small></div></div>',{q:'How are you feeling overall?',noctx:1})]);
-O.push([11,'Say it or type it, with suggestions','Most natural · needs a parser, scores less exact',ph(11,'<div class="ta">I felt anxious this morning but a bit calmer now…</div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"><span class="chip">Anxious</span><span class="chip">Calm</span><span class="chip">Tired</span><span class="chip">Hopeful</span></div><div class="mic">🎤</div><p class="note">Rudra turns this into your five emotion scores.</p>',{noctx:1,q:'How are you feeling?'})]);
+O.push([11,'Say it or type it, with suggestions','Most natural · needs a parser, scores less exact',ph(11,'<div class="ta">I felt anxious this morning but a bit calmer now…</div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"><span class="chip">Anxious</span><span class="chip">Calm</span><span class="chip">Tired</span><span class="chip">Hopeful</span></div><div class="mic">🎤</div><p class="note">Recovery Insights turns this into your five emotion scores.</p>',{noctx:1,q:'How are you feeling?'})]);
 var html='';var open=false;
 O.forEach(function(o){
   if(o[0]==='grp'){if(open)html+='</div>';html+='<div class="grp">'+o[1]+'</div><div class="grid">';open=true;return;}

@@ -1,4 +1,4 @@
-/* Rudra Health - sign-up flow (after the welcome cards)
+/* Recovery Insights - sign-up flow (after the welcome cards)
    A little about you → code verification → 1/4 medications → 2/4 what brings on your urges → 3/4 what brings you relief → 4/4 care team.
    Also reused from Me to edit each part later (obEdit = 'me'). */
 'use strict';
@@ -45,7 +45,7 @@ function signupConfirm() {
       <g transform="translate(86 51) scale(2)" fill="none" stroke="#17784C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.500"/></g>
       <g fill="#E0B454"><path d="M30 38l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" opacity=".9"/><path d="M188 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".8"/><circle cx="186" cy="112" r="4" opacity=".7"/><circle cx="36" cy="110" r="3" opacity=".6"/></g></svg></div>
     <span class="wlc-chip">${ic('check', 14, 2.8)}Account created</span>
-    <h2>Welcome to Rudra, ${nm}</h2>
+    <h2>Welcome to Recovery Insights, ${nm}</h2>
     <p class="wlc-msg">Taking this step takes courage. One small step each day adds up, and we’ll be with you through all of it.</p>
     ${when}
     <button class="btn" data-act="wlc-go">Let’s get started</button></div>`, 'wlc-layer');
@@ -81,7 +81,7 @@ function renderProfile() {
     <div class="fld"><label class="lbl" for="dob">Date of birth</label><div class="inp-i">${ic('calendar', 20)}<input class="inp" id="dob" type="text" readonly inputmode="none" placeholder="mm/dd/yy" data-act="dob-open" data-iso="${esc(p.dob)}" value="${esc(dobFmt(p.dob))}">${ic('down', 16)}</div></div>
     <div class="fld"><span class="lbl">Language</span><div class="lang"><button class="${p.lang === 'en' ? 'on' : ''}" data-act="pick-lang" data-k="en">${p.lang === 'en' ? ic('check', 16, 2.6) : ''}English</button><button class="${p.lang === 'es' ? 'on' : ''}" data-act="pick-lang" data-k="es">${p.lang === 'es' ? ic('check', 16, 2.6) : ''}Spanish</button></div></div>
     <p class="consent-req">Both are required to continue.</p>
-    <label class="consent"><input type="checkbox" id="c1" ${p.terms ? 'checked' : ''}><i>${ic('check', 14, 3)}</i><span>I agree to Rudra Health AI’s <u>Terms of Use</u> and <u>Privacy Policy</u>.</span></label>
+    <label class="consent"><input type="checkbox" id="c1" ${p.terms ? 'checked' : ''}><i>${ic('check', 14, 3)}</i><span>I agree to Recovery Insights’ <u>Terms of Use</u> and <u>Privacy Policy</u>.</span></label>
     <label class="consent"><input type="checkbox" id="c2" ${p.contact ? 'checked' : ''}><i>${ic('check', 14, 3)}</i><span>I agree to receive text message reminders. Msg &amp; data rates may apply.</span></label>` : ''}
     </div>
     <div class="step-foot"><button class="btn" id="prof-go" data-act="prof-next" ${pStep === 1 || (pStep === 2 && !(p.terms && p.contact)) ? 'disabled' : ''}>${obEdit && pStep === 2 ? 'Save' : 'Continue'} ${obEdit && pStep === 2 ? '' : ic('next', 16, 2.4)}</button></div></div>`;
@@ -180,7 +180,7 @@ function renderLogin() {
       <div class="phone-row ${em ? 'is-email' : ''}">${em ? '' : `<label class="cc"><select id="cc" aria-label="Country code">${CODES.map(([c, f]) => `<option value="${c}" ${(p.cc || '+1') === c ? 'selected' : ''}>${f} ${c}</option>`).join('')}</select>${ic('down', 16)}</label>`}
       <input class="inp" id="lg" type="${em ? 'email' : 'tel'}" inputmode="${em ? 'email' : 'tel'}" autocomplete="${em ? 'email' : 'tel-national'}" autocapitalize="none" spellcheck="false" placeholder="${em ? 'you@example.com' : '(555) 123-4567'}"></div></div></div>
     <div class="step-foot"><button class="btn" id="prof-go" data-act="login-next" disabled>Log in ${ic('next', 16, 2.4)}</button>
-      <p class="login-alt">New to Rudra? <button class="link" data-act="login-signup">Sign up</button></p></div></div>`;
+      <p class="login-alt">New to Recovery Insights? <button class="link" data-act="login-signup">Sign up</button></p></div></div>`;
   const inp = $('#lg');
   const ok = () => em ? /^\S+@\S+\.\S+$/.test(inp.value.trim()) : inp.value.replace(/\D/g, '').length >= 7;
   inp.addEventListener('input', () => {

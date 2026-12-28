@@ -1266,7 +1266,7 @@ document.addEventListener('DOMContentLoaded', () => { gateRoute(); });
 let gateIdle = 0;
 setInterval(() => { updGate(); gateIdle = gateOn() && !$$('.layer').length ? gateIdle + 1 : 0; if (gateIdle >= 2) { gateIdle = 0; gateRoute(); } }, 350);
 
-/* ── Location reflection (flow from Version 2.0): map + a short survey about a place Rudra noticed ── */
+/* ── Location reflection (flow from Version 2.0): map + a short survey about a place Recovery Insights noticed ── */
 Object.assign(P, {
   building: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/>',
   users: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.5 0 4 2 4 5"/>',
@@ -1309,7 +1309,7 @@ function lcRender() {
   const ok = it.type === 'slider' ? true : it.type === 'multi' ? Array.isArray(sel) && sel.length > 0 : !!sel, Lv = it.type === 'slider' ? (sel ? it.labels.indexOf(sel) + 1 : 3) : 0;
   { const sh = $('#lc-sheet'); if (sh && sh.parentElement) sh.parentElement.classList.toggle('lc-slide', it.type === 'slider'); }
   $('#lc-sheet').innerHTML = `<div class="lc-top">${LC.step > 0 ? `<button class="lc-bk" type="button" data-act="lc-back" aria-label="Previous question">${ic('back', 20, 2.4)}</button>` : ''}<div class="lc-bar"><i style="width:${Math.round((LC.step + 1) / total * 100)}%"></i></div><span class="lc-cnt"><b>${LC.step + 1}</b>/${total}</span></div>
-    <div class="lc-content">${LC.step === 0 ? `<div class="lc-intro"><p>Rudra noticed you recently spent time here. A few quick questions about places you’ve visited more than once in the past 30 days.</p></div>` : ''}
+    <div class="lc-content">${LC.step === 0 ? `<div class="lc-intro"><p>Recovery Insights noticed you recently spent time here. A few quick questions about places you’ve visited more than once in the past 30 days.</p></div>` : ''}
     <h2 class="lc-q">${it.q}</h2>${it.hint ? `<p class="lc-hint">${it.hint}</p>` : ''}
     ${it.type === 'slider' ? `<div class="scard lc-scard"><div class="rq-mid">${rqArt(it.key === 'pleasant' ? 'pleasant' : 'confidence', Lv)}</div><div class="s-val" id="lc-sv">${it.labels[Lv - 1]}</div><div class="s-row"><input class="s-range lc-range" type="range" min="1" max="5" step="1" value="${Lv}" style="--p:${(Lv - 1) * 25}%" aria-label="${esc(it.q)}"></div><div class="s-lab"><span>${it.labels[0]}</span><span>${it.labels[4]}</span></div></div>` : `<div class="lc-opts">${it.options.map((o, i) => { const t = lcT(o), on = it.type === 'multi' ? Array.isArray(sel) && sel.includes(t) : sel === t;
       return `<button class="lc-opt${on ? ' on' : ''}" type="button" data-act="lc-pick" data-i="${i}"><span class="lc-oi">${ic((it.icons && it.icons[i]) || 'pin', 20, 1.8)}</span><span class="lc-ot">${esc(t)}</span><span class="lc-ck ${it.type === 'multi' ? 'sq' : ''}">${on ? ic('check', 14, 3.2) : ''}</span></button>`; }).join('')}</div>`}</div>
@@ -1333,7 +1333,7 @@ Object.assign(ACT, {
   'me-logout': () => {
     if ($('.lo-sheet')) return;
     const l = pushLayer(`<div class="sheet trig lo-sheet"><span class="grab"></span>
-      <h2>Log out of Rudra?</h2>
+      <h2>Log out of Recovery Insights?</h2>
       <p class="trig-p">Are you sure you want to log out?</p>
       <div class="lo-btns"><button class="btn ghost lo-cancel" data-act="close-layer">Cancel</button><button class="btn lo-yes" data-act="lo-yes">Yes, log out</button></div></div>`, 'sheet-wrap');
     l.addEventListener('click', e => { if (e.target === l) popLayer(l); });

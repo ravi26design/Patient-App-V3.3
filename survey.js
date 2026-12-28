@@ -1,4 +1,4 @@
-/* Rudra Health - daily reflection survey (9 screens) + scoring
+/* Recovery Insights - daily reflection survey (9 screens) + scoring
    1 medication yesterday · 2 past 24 hours · 3 emotions · 4 body · 5 next week · 6 unreported use (+dates) · 7 substances.
    Every screen is worth 100/7 ≈ 14.3 points; the speedometer at the top climbs to the final score (0–100). */
 'use strict';
@@ -251,7 +251,7 @@ function prepScreenB(root) {
   const layers = [[40, 90, 140, 190], [25, 65, 105, 145, 185], [65, 115, 165], [90, 140]], xs = [26, 96, 164, 234];
   const lines = []; layers.forEach((a, li) => { if (li < layers.length - 1) a.forEach((y1, i) => layers[li + 1].forEach((y2, j) => lines.push(`<line class="l${li}" x1="${xs[li]}" y1="${y1}" x2="${xs[li + 1]}" y2="${y2}" style="--d:${((i * 3 + j * 5 + li * 2) % 9) * .3}s"/>`))); });
   const nodes = layers.map((a, li) => a.map((y, i) => `<circle class="l${li}" cx="${xs[li]}" cy="${y}" r="${li === 0 || li === layers.length - 1 ? 7 : 5.5}" style="--d:${(li * 1.1 + i * .35).toFixed(2)}s"/>`).join('')).join('');
-  root.innerHTML = `<div class="prepb"><h1>Analyzing your reflection</h1><p class="pb-sub" id="pb-stage">Reading your 7 signals</p><span class="pb-tag"><i></i>Rudra Insights is analyzing</span>
+  root.innerHTML = `<div class="prepb"><h1>Analyzing your reflection</h1><p class="pb-sub" id="pb-stage">Reading your 7 signals</p><span class="pb-tag"><i></i>Recovery Insights Insights is analyzing</span>
     <div class="pb-net"><svg viewBox="0 0 260 230" aria-hidden="true"><g class="pb-lines">${lines.join('')}</g><g class="pb-nodes">${nodes}</g><rect class="pb-scan" x="0" y="0" width="38" height="230"/></svg></div>
     <div class="pb-chips">${sig.map((t, i) => `<span class="c${i}" style="--i:${i}">${t}</span>`).join('')}</div>
     </div>`;

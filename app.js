@@ -1,5 +1,5 @@
-/* Rudra Health - mobile app prototype
-   Built from: "UI UX feedback 10.20.26" + "Rudra Health Design Exploration" (core loop, coach, wallet).
+/* Recovery Insights - mobile app prototype
+   Built from: "UI UX feedback 10.20.26" + "Recovery Insights Design Exploration" (core loop, coach, wallet).
    Part 1: state, helpers, art, onboarding, home, reflection loop. Part 2 (tools.js-style code) follows below. */
 'use strict';
 
@@ -38,7 +38,7 @@ const checkedInToday = () => S.lastCheckin === today();
 
 /* journey stage flags (deck: "How will we handle phases of treatment?") */
 const F = () => ({
-  memory: S.history.length > 0,   // Rudra remembers last answers + focus area (the "memory & personalization" gap)
+  memory: S.history.length > 0,   // Recovery Insights remembers last answers + focus area (the "memory & personalization" gap)
   trends: S.day >= 30,            // score shown in context of trends / milestones
   level: S.day >= 90 ? 3 : S.day >= 30 ? 2 : 1   // activity level - unlocked by doing earlier activities
 });
@@ -225,9 +225,9 @@ function renderIntro() {
   $('#v-onb').innerHTML = `<div class="intro">
     <video class="intro-vid" src="assets/intro.mp4?v=2" poster="assets/intro-poster.jpg?v=2" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="intro-shade" aria-hidden="true"></div>
-    <div class="intro-top"><span class="intro-word">Insights</span></div>
+    <div class="intro-top"><span class="intro-word">Recovery Insights</span></div>
     <div class="intro-copy"><span class="intro-ic">${ic('heart', 24, 1.9)}</span><h1>Your recovery, personalized for you</h1>
-      <p>I’m Rudra, your recovery companion. Here for the easy days and the hard ones.</p></div>
+      <p>I’m Recovery Insights, your companion. Here for the easy days and the hard ones.</p></div>
     <div class="intro-foot"><button class="btn intro-btn" data-act="intro-start">Get started ${ic('next', 16, 2.4)}</button></div></div>`;
   const v = $('.intro-vid');
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
@@ -239,7 +239,7 @@ const obHead = (n, back) => `<div class="step-head">${back ? `<button class="bac
 function renderOnb(i = 0) {
   onbI = i; showView('onb'); $('#nav').hidden = true;
   const s = ONB[i], last = i === ONB.length - 1;
-  $('#v-onb').innerHTML = `<div class="onb2"><div class="onb-top"><span class="intro-word">Insights</span>${last ? '' : '<button class="skip-link" data-act="onb-skip">Skip</button>'}</div>
+  $('#v-onb').innerHTML = `<div class="onb2"><div class="onb-top"><span class="intro-word">Recovery Insights</span>${last ? '' : '<button class="skip-link" data-act="onb-skip">Skip</button>'}</div>
     <div class="onb-img" key="${i}"><img src="assets/${ONB_IMG[i]}" alt="" draggable="false"></div>
     <div class="onb-copy" key="t${i}"><span class="intro-ic">${ic(s.i, 24, 1.9)}</span><h2>${s.t}</h2><p>${s.p}</p></div>
     <div class="onb-dots" role="tablist" aria-label="Intro pages">${ONB.map((_, k) => `<button class="${k === i ? 'on' : ''}" data-act="onb-go" data-i="${k}" aria-label="Page ${k + 1}"></button>`).join('')}</div>
@@ -283,12 +283,12 @@ function loopCard(rec) {
 }
 function memoryCard() {
   const last = S.history[S.history.length - 1];
-  if (!last) return `<div class="mem-card"><div class="mem-h">${brandMark(30)}<b>Personalized for you</b></div><p class="mem-empty">After your first reflection, Rudra remembers your answers and picks activities that fit.</p></div>`;
+  if (!last) return `<div class="mem-card"><div class="mem-h">${brandMark(30)}<b>Personalized for you</b></div><p class="mem-empty">After your first reflection, Recovery Insights remembers your answers and picks activities that fit.</p></div>`;
   const la = S.lastActivity ? (TOOLS.find(t => t.id === S.lastActivity) || {}).title : null, when = dateWord(last.date), r = REMIND[S.remind];
   const word = last.overall >= 75 ? 'Strong' : last.overall >= 55 ? 'Steady' : last.overall >= 40 ? 'Building' : 'Needs care';
   const tile = (tone, icon, label, value, sub, corner = '', bar = '') => `<div class="mem-t mt-${tone}"><div class="mt-top"><span class="s-ic tn-${tone}">${ic(icon, 20, 1.8)}</span>${corner}</div>
     <div class="mt-bot"><small>${label}</small><b>${value}</b><em>${sub}</em>${bar}</div></div>`;
-  return `<div class="mem-card"><div class="mem-h">${brandMark(30)}<b>Rudra remembers</b><span class="mem-tag">For you</span></div>
+  return `<div class="mem-card"><div class="mem-h">${brandMark(30)}<b>Recovery Insights remembers</b><span class="mem-tag">For you</span></div>
     <div class="mem-grid">${tile('blue', 'pulse', 'Last reflection', `${last.overall}<i>/100</i>`, when, `<span class="mt-pill">${word}</span>`, `<div class="mt-bar"><i style="width:${last.overall}%"></i></div>`)}
       ${tile('amber', 'target', 'Focus area', focusArea(last), 'Lowest this time')}
       ${tile('green', 'leaf', 'Last activity', la || 'Not yet', la ? 'Completed' : 'Pick one below', la ? `<span class="mt-ok">${ic('check', 13, 3)}</span>` : '')}
@@ -374,7 +374,7 @@ function renderWaitHome() {
   $('#nav').hidden = true;   // no bottom bar while waiting for Monday
   $('#v-home').innerHTML = `
   <div class="oh-top"><div class="oh-lead"><button class="oh-chip" data-act="tab" data-v="me" aria-label="Profile">${ic('user', 22, 1.6)}</button><span class="oh-logo oh-brand" role="img" aria-label="Recovery Insights"><img src="assets/logo-mark.png" alt=""><b>Recovery <i>Insights</i></b></span></div><button class="wm-help" data-act="help">Help</button></div>
-  <h1 class="oh-hey"><span>Hey,</span> ${esc(S.name || 'friend')}</h1>
+  <h1 class="oh-hey"><span>Hi,</span> ${esc(S.name || 'friend')}</h1>
   <div class="wm-card"><svg class="wm-ill" viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="86" rx="82" ry="54" fill="#DCE8F6"/><ellipse cx="100" cy="86" rx="58" ry="38" fill="#DCE8F6" opacity=".7"/><g fill="#5B8FC0" opacity=".5"><circle cx="34" cy="40" r="3"/><circle cx="170" cy="34" r="2.5"/><circle cx="162" cy="118" r="3"/><circle cx="40" cy="112" r="2.2"/></g><rect x="46" y="34" width="108" height="92" rx="16" fill="#fff" stroke="#5B8FC0" stroke-width="3"/><path d="M46 62h108" stroke="#5B8FC0" stroke-width="3" fill="none"/><path d="M74 26v16M126 26v16" stroke="#5B8FC0" stroke-width="3" stroke-linecap="round"/><g fill="#5B8FC0" opacity=".4"><circle cx="72" cy="84" r="5"/><circle cx="100" cy="84" r="5"/><circle cx="128" cy="84" r="5"/><circle cx="72" cy="106" r="5"/></g><circle cx="100" cy="106" r="7" fill="#5B8FC0"/></svg>
     <h2>You’re all set</h2>
     <p>Your daily check-in and activity begin on Monday. Nothing to do until then.</p>
@@ -392,7 +392,7 @@ function renderHome() {
   v.innerHTML = `
   <div class="oh-top"><div class="oh-lead"><button class="oh-chip" data-act="tab" data-v="me" aria-label="Profile">${ic('user', 22, 1.6)}</button><span class="oh-logo oh-brand" role="img" aria-label="Recovery Insights"><img src="assets/logo-mark.png" alt=""><b>Recovery <i>Insights</i></b></span></div>
     <div class="oh-actions"><button class="oh-chip" data-act="open-map" aria-label="Location reflection">${ic('pin', 22, 1.6)}${S.locDone === today() ? '' : '<span class="lc-bdg">2</span>'}</button></div></div>
-  <h1 class="oh-hey"><span>Hey,</span> ${esc(S.name || 'friend')}</h1><p class="oh-sub">Take a breath - one small step today.</p>
+  <h1 class="oh-hey"><span>Hi,</span> ${esc(S.name || 'friend')}</h1><p class="oh-sub">Take a breath - one small step today.</p>
   ${homeScoreCard(last)}
   ${homeNextCard(last)}
   ${last ? `<button class="oh-pastlink" data-act="past-acts">View past activities ${ic('next', 16, 2.2)}</button>` : ''}
@@ -406,10 +406,10 @@ function weekRow() {
   for (let i = 6; i >= 0; i--) { const d = daysAgo(i), done = S.history.some(h => h.date === d) || (i === 0 && checkedInToday()); days.push({ d, done, now: i === 0, l: ['S', 'M', 'T', 'W', 'T', 'F', 'S'][new Date(d + 'T12:00:00').getDay()] }); }
   return `<div class="week">${days.map(x => `<div class="wd ${x.done ? 'done' : ''} ${x.now ? 'now' : ''}"><i>${x.done ? ic('check', 14, 3) : ''}</i><span>${x.l}</span></div>`).join('')}</div>`;
 }
-const DAY_TITLE = { 1: 'First experience', 14: 'Rudra remembers you', 30: 'Score in context', 60: 'Fresh activities', 90: 'Level III unlocked' };
+const DAY_TITLE = { 1: 'First experience', 14: 'Recovery Insights remembers you', 30: 'Score in context', 60: 'Fresh activities', 90: 'Level III unlocked' };
 const DAY_NOTE = {
   1: 'Day 1 - the full loop with helper text on each step. Nothing to remember yet.',
-  14: 'Day 14 - Rudra remembers: questions show your last answers and focus area.',
+  14: 'Day 14 - Recovery Insights remembers: questions show your last answers and focus area.',
   30: 'Day 30 - your score appears in context of trends and milestones.',
   60: 'Day 60 - longer history and bigger milestones; activities rotate so they stay fresh.',
   90: 'Day 90 - Level III activities unlocked by earlier ones; activity earnings scale with level.'

@@ -1500,3 +1500,7 @@ html body #phone #v-progress>.wal-top,html body #phone #v-wallet>.wal-top{paddin
 .oh-brand img{height:100%;max-height:28px;width:auto;display:block}
 .oh-brand b{font:700 18px/1 Inter,system-ui,sans-serif!important;letter-spacing:-.02em;color:#E0857C}
 .oh-brand b i{font-style:normal;color:#5E93C4}
+
+/* "Done" button shown beside a text field on touch devices (kbd.js) */
+.kbd-done{position:fixed;z-index:100000;height:36px;padding:0 18px;border:0;border-radius:18px;background:#1F2A37;color:#fff;font:600 14px/36px Inter,system-ui,sans-serif;box-shadow:0 6px 16px rgba(31,42,55,.25);cursor:pointer}
+.kbd-done[hidden]{display:none}
