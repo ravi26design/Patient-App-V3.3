@@ -12,9 +12,9 @@ Style (28 Dec): pastel background, dark headline with a coloured italic second l
 
 # Play Store (`play-store/`)
 
-- `phone/playstore-phone-1..8.png`    1080 x 1920 (9:16)
-- `tablet/playstore-tablet-1..8.png`  1440 x 2560 (9:16), for 7" and 10" tablets
+- `phone/playstore-phone-1..10.png`    1080 x 1920 (9:16)
+- `tablet/playstore-tablet-1..10.png`  1600 x 2560 (10:16), for 7" and 10" tablets
 - `graphics/play-feature-graphic-1024x500.png`, `graphics/play-icon-512.png`
 
-Source: `compose-play.html?s=0..7&d=m|t` (Android frame; Google Play takes at most 8 screenshots,
-so the recap and profile slides are left out) and `feature-play.html`.
+Source: `compose-play.html?s=0..9&d=m|t` (Android frame; 9 and 10 are the onboarding slides.
+Google Play takes at most 8 screenshots per device type, so pick 8 when uploading) and `feature-play.html`.

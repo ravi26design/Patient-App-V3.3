@@ -30,11 +30,13 @@ const S=[
  {bg:'#DFEBF3',ac:'#3F6E99',h:'A check-in<br><i>that feels easy</i>',p:'',js:"/*q1*/"},
  {bg:'#FBF0D6',ac:'#A87C2E',h:'Tell us how<br><i>you really feel</i>',p:'',js:"/*q2*/"},
  {bg:'#E2EDE2',ac:'#597A5E',h:'Your profile,<br><i>your pace</i>',p:'',js:POP+"go('me')"},
- {bg:'#F8E5E1',ac:'#B5635A',h:'Help is always<br><i>one tap away</i>',p:'',js:"/*help*/"}
+ {bg:'#F8E5E1',ac:'#B5635A',h:'Help is always<br><i>one tap away</i>',p:'',js:"/*help*/"},
+ {bg:'#DFEBF3',ac:'#3F6E99',h:'Made for<br><i>your recovery</i>',p:'',js:'/*welcome*/'},
+ {bg:'#FBF0D6',ac:'#A87C2E',h:'Getting started<br><i>is simple</i>',p:'',js:'/*signup*/'}
 ];
 const q=new URLSearchParams(location.search),n=+(q.get('s')||0),t=q.get('d')==='t';
-const ORDER=[0,1,2,3,4,6,7,9],c=S[ORDER[n]];
-const G=t?{W:1440,H:2560,hs:120,hf:150,pt:640,fw:768,fh:1024,sc:1.62,pad:24,r:66,ir:44,dis:0,bw:180}:{W:1080,H:1920,hs:84,hf:118,pt:420,fw:393,fh:872,sc:1.65,pad:14,r:84,ir:70,dis:1,bw:140};
+const ORDER=[0,1,2,3,4,6,7,9,10,11],c=S[ORDER[n]];
+const G=t?{W:1600,H:2560,hs:130,hf:160,pt:620,fw:768,fh:1024,sc:1.72,pad:24,r:66,ir:44,dis:0,bw:180}:{W:1080,H:1920,hs:84,hf:118,pt:420,fw:393,fh:872,sc:1.65,pad:14,r:84,ir:70,dis:1,bw:140};
 document.documentElement.style.cssText=`width:${G.W}px;height:${G.H}px`;document.body.style.cssText=`width:${G.W}px;height:${G.H}px`;
 const iw=Math.round(G.fw*G.sc),innerH=Math.round(G.fh*G.sc),phw=iw+G.pad*2;
 ph.style.cssText=`left:${(G.W-phw)/2}px;top:${G.pt}px;width:${phw}px;height:${innerH+G.pad*2}px;border-radius:${G.r}px;padding:${G.pad}px`;
@@ -49,7 +51,7 @@ const u=G.H/2000, rad=Math.round(G.bw*.7);
 const bar=(css,col,top)=>{const d=document.createElement('div');d.className='bar';d.style.cssText=`${css};top:${Math.round(top*u)}px;width:${G.bw}px;background:${col}`;document.body.insertBefore(d,ph)};
 const barTop=1766-107*n;
 bar(`left:0;border-radius:0 ${rad}px 0 0`,tones[n][0],barTop);
-if(n<7) bar(`right:0;border-radius:${rad}px 0 0 0`,tones[n][1],barTop-107);
+if(n!==7) bar(`right:0;border-radius:${rad}px 0 0 0`,tones[n][1],barTop-107);
 else{ bar(`right:0;border-radius:${rad}px 0 0 0`,tones[n][1],570);
  const d=document.createElement('div'),sz=Math.round(G.bw*.94);d.style.cssText=`position:absolute;right:0;top:${Math.round(377*u)}px;width:${sz}px;height:${sz}px;border-radius:50%;background:${tones[n][1]}`;document.body.insertBefore(d,ph)}
 bg.style.background=c.bg;h.innerHTML=c.h;p.textContent=c.p;
@@ -58,7 +60,7 @@ f.src="../index.html?nowait&nogate";
 
 (function(){
  const sc=G.sc, u=sc/2.45;
- const sb=document.createElement('div');sb.id='sb';
+ const sb=window.sb=document.createElement('div');sb.id='sb';
  const side=t?44:40, top=t?14:16, h=t?44:52, k=t?30:32;
  sb.style.cssText=`top:${top}px;height:${h}px;padding:0 ${side}px;font-size:${t?28:30}px`;
  const wifi=`<svg width="${k}" height="${k}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 1 8.2C4 5.6 7.8 4 12 4s8 1.6 11 4.2z"/></svg>`;
@@ -77,6 +79,8 @@ f.onload=async()=>{try{
    if(c.js!=='/*recap*/'){const b=w.document.querySelector('[data-act=rc-go]'); if(b){b.click();await sleep(2000)}
     if(c.js==='/*q2*/'){const idx=w.eval("SCREENS.findIndex(s=>/Worst pain/i.test(screenTitle(s)))");w.eval("CI.i="+idx+";renderCI()");await sleep(1500)}}
  }
+ else if(c.js==='/*welcome*/'){w.eval(POP+"go('home')");await sleep(1500);w.eval(POP+"renderIntro()");sb.style.color='#fff';sb.style.textShadow='0 1px 4px rgba(0,0,0,.5)'}
+ else if(c.js==='/*signup*/'){w.eval(POP+"go('home')");await sleep(1500);w.eval(POP+"startProfile()")}
  else if(c.js==='/*help*/'){w.eval(POP+"go('home')");await sleep(1200);(w.document.querySelector('.nav-help')||w.document.querySelector('[data-act=help]')).click()}
  else{w.eval(c.js);await sleep(1500);w.eval(c.js)}
  inject();await sleep(2500);document.title='ready'}catch(e){document.title='err '+e}};
