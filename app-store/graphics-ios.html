@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@700&display=block" rel="stylesheet">
+<style>*{margin:0;box-sizing:border-box}body{overflow:hidden;position:relative;background:#DFEBF3;font-family:Inter,sans-serif}
+.bar{position:absolute;bottom:0}.ph{position:absolute;overflow:hidden;box-shadow:0 36px 80px rgba(46,51,56,.28)}.ph img{position:absolute}
+b{position:absolute;color:#111}h1{position:absolute;font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.18;color:#2E3338;letter-spacing:-.015em}i{color:#3F6E99}</style>
+<body><script>
+// k: card (16:9, no text), detail (9:16, no text), banner (16:9 with headline)
+const k=new URLSearchParams(location.search).get('k');
+const [W,H]=k==='detail'?[1080,1920]:[1920,1080];
+document.body.style.cssText=`width:${W}px;height:${H}px`;
+const bar=(x,w,h,c)=>document.body.insertAdjacentHTML('beforeend',`<div class="bar" style="left:${x}px;width:${w}px;height:${h}px;background:${c};border-radius:${w/2}px ${w/2}px 0 0"></div>`);
+// the phone is cut out of the 2x App Store screenshot: frame at 179.5,706, 931 x 2017, radius 140
+const phone=(x,y,w)=>{const s=w/931;document.body.insertAdjacentHTML('beforeend',`<div class="ph" style="left:${x}px;top:${y}px;width:${w}px;height:${2017*s}px;border-radius:${140*s}px"><img src="graphic-source-iphone.png" style="width:${1290*s}px;left:${-179.5*s}px;top:${-706*s}px"></div>`)};
+if(k==='card'){bar(360,200,400,'#EBBA6E');bar(1360,200,640,'#8FB596');bar(130,200,240,'#6CA0CB');bar(1590,200,840,'#E6968E');phone(660,120,600)}
+if(k==='detail'){bar(0,140,520,'#6CA0CB');bar(940,140,760,'#EBBA6E');phone(160,240,760)}
+if(k==='banner'){bar(1010,190,330,'#EBBA6E');bar(1730,190,660,'#8FB596');
+ document.body.insertAdjacentHTML('beforeend','<b style="left:140px;top:220px;font-size:56px">Recovery Insights</b><h1 style="left:140px;top:390px;font-size:124px">One small step,<br><i>every day</i></h1>');phone(1200,120,540)}
+</script></body>

@@ -18,3 +18,11 @@ Style (28 Dec): pastel background, dark headline with a coloured italic second l
 
 Source: `compose-play.html?s=0..9&d=m|t` (Android frame; 9 and 10 are the onboarding slides.
 Google Play takes at most 8 screenshots per device type, so pick 8 when uploading) and `feature-play.html`.
+
+# App Store graphics (`graphics/`)
+
+- `app-store-event-card-1920x1080.png`, `app-store-event-detail-1080x1920.png`  In-App Event images (no text, as Apple advises)
+- `app-store-banner-1920x1080.png`  marketing banner (website, slides); not an App Store upload slot
+- `app-store-icon-1024.png`
+
+Source: `graphics-ios.html?k=card|detail|banner`, using `graphic-source-iphone.png` (2x capture of slide 1).
