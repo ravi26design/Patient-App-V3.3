@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=block" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0}
+html,body{overflow:hidden;font-family:'Inter',-apple-system,sans-serif}
+#bg{position:absolute;inset:0}
+h1,p{position:absolute;left:0;right:0;text-align:center}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:400;font-variation-settings:'opsz' 40;line-height:1.16;letter-spacing:-.015em;color:#2E3338}
+.bar{position:absolute;bottom:0}
+h1 i{font-style:italic;font-weight:400;color:var(--acc)}
+p{display:none}
+#ph{position:absolute;background:#2E3338;box-shadow:0 36px 80px rgba(46,51,56,.28)}
+#in{overflow:hidden;position:relative;background:#fff}
+iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0}
+#sb{position:absolute;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;color:#1F2A37;font-weight:600;pointer-events:none}
+#sb span{display:flex;align-items:center}
+#di{position:absolute;left:50%;z-index:5;background:#000}
+</style></head><body>
+<div id="bg"></div><h1 id="h"></h1><p id="p"></p>
+<div id="ph"><div id="in"><div id="di"></div><iframe id="f"></iframe></div></div>
+<script>
+// sample data is shown as of a Thursday, so "this week" is never empty
+const P="const R=Date,off=((new R).getDay()+3)%7*864e5;window.Date=class extends R{constructor(...a){a.length?super(...a):super(R.now()-off)}static now(){return R.now()-off}};S.onboarded=true;S.name='Alex';S.firstMonday='2026-12-01';save();setDay(14);";
+const POP="document.querySelectorAll('.layer').forEach(l=>popLayer(l));";
+const S=[
+ {bg:'#DFEBF3',ac:'#3F6E99',h:'One small step,<br><i>every day</i>',p:'',js:POP+"go('home')"},
+ {bg:'#F8E5E1',ac:'#B5635A',h:'Guided steps,<br><i>in 3 minutes</i>',p:'',js:POP+"focusPage(focusKey(S.history[S.history.length-1]))"},
+ {bg:'#E2EDE2',ac:'#597A5E',h:'See your<br><i>progress grow</i>',p:'',js:POP+"go('progress')"},
+ {bg:'#FBF0D6',ac:'#A87C2E',h:'Earn rewards<br><i>for showing up</i>',p:'',js:POP+"go('wallet')"},
+ {bg:'#DFEBF3',ac:'#3F6E99',h:'You are<br><i>never alone</i>',p:'',js:POP+"go('community')"},
+ {bg:'#F8E5E1',ac:'#B5635A',h:'Celebrate your<br><i>weekly wins</i>',p:'',js:"/*recap*/"},
+ {bg:'#DFEBF3',ac:'#3F6E99',h:'A check-in<br><i>that feels easy</i>',p:'',js:"/*q1*/"},
+ {bg:'#FBF0D6',ac:'#A87C2E',h:'Tell us how<br><i>you really feel</i>',p:'',js:"/*q2*/"},
+ {bg:'#E2EDE2',ac:'#597A5E',h:'Your profile,<br><i>your pace</i>',p:'',js:POP+"go('me')"},
+ {bg:'#F8E5E1',ac:'#B5635A',h:'Help is always<br><i>one tap away</i>',p:'',js:"/*help*/"}
+];
+const q=new URLSearchParams(location.search),n=+(q.get('s')||0),t=q.get('d')==='t';
+const ORDER=[0,1,2,3,4,6,7,9],c=S[ORDER[n]];
+const G=t?{W:1440,H:2560,hs:120,hf:150,pt:640,fw:768,fh:1024,sc:1.62,pad:24,r:66,ir:44,dis:0,bw:180}:{W:1080,H:1920,hs:84,hf:118,pt:420,fw:393,fh:872,sc:1.65,pad:14,r:84,ir:70,dis:1,bw:140};
+document.documentElement.style.cssText=`width:${G.W}px;height:${G.H}px`;document.body.style.cssText=`width:${G.W}px;height:${G.H}px`;
+const iw=Math.round(G.fw*G.sc),innerH=Math.round(G.fh*G.sc),phw=iw+G.pad*2;
+ph.style.cssText=`left:${(G.W-phw)/2}px;top:${G.pt}px;width:${phw}px;height:${innerH+G.pad*2}px;border-radius:${G.r}px;padding:${G.pad}px`;
+in_=document.getElementById('in');in_.style.cssText=`width:${iw}px;height:${innerH}px;border-radius:${G.ir}px`;
+f.style.cssText=`width:${G.fw}px;height:${G.fh}px;transform:scale(${G.sc})`;
+if(G.dis){di.style.cssText=`top:24px;width:36px;height:36px;margin-left:-18px;border-radius:50%`}else{di.style.display='none'}
+h.style.cssText=`top:${G.hs}px;font-size:${G.hf}px;padding:0 40px;--acc:${c.ac}`;
+// backdrop: the logo's bars, growing a step on every slide
+const A='#EBBA6E',C='#E6968E',Gr='#8FB596',B='#6CA0CB';
+const tones=[[B,A],[Gr,C],[A,C],[C,Gr],[Gr,A],[A,Gr],[Gr,C],[C,B],[B,A],[A,Gr]];
+const u=G.H/2000, rad=Math.round(G.bw*.7);
+const bar=(css,col,top)=>{const d=document.createElement('div');d.className='bar';d.style.cssText=`${css};top:${Math.round(top*u)}px;width:${G.bw}px;background:${col}`;document.body.insertBefore(d,ph)};
+const barTop=1766-107*n;
+bar(`left:0;border-radius:0 ${rad}px 0 0`,tones[n][0],barTop);
+if(n<7) bar(`right:0;border-radius:${rad}px 0 0 0`,tones[n][1],barTop-107);
+else{ bar(`right:0;border-radius:${rad}px 0 0 0`,tones[n][1],570);
+ const d=document.createElement('div'),sz=Math.round(G.bw*.94);d.style.cssText=`position:absolute;right:0;top:${Math.round(377*u)}px;width:${sz}px;height:${sz}px;border-radius:50%;background:${tones[n][1]}`;document.body.insertBefore(d,ph)}
+bg.style.background=c.bg;h.innerHTML=c.h;p.textContent=c.p;
+try{localStorage.setItem('rudra_device',t?'tablet':'mobile')}catch(e){}
+f.src="../index.html?nowait&nogate";
+
+(function(){
+ const sc=G.sc, u=sc/2.45;
+ const sb=document.createElement('div');sb.id='sb';
+ const side=t?44:40, top=t?14:16, h=t?44:52, k=t?30:32;
+ sb.style.cssText=`top:${top}px;height:${h}px;padding:0 ${side}px;font-size:${t?28:30}px`;
+ const wifi=`<svg width="${k}" height="${k}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 1 8.2C4 5.6 7.8 4 12 4s8 1.6 11 4.2z"/></svg>`;
+ const sig=`<svg width="${k}" height="${k}" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21h19V3z"/></svg>`;
+ const bat=`<svg width="${Math.round(k*.62)}" height="${k}" viewBox="0 0 10 18" fill="currentColor"><path d="M3 0h4v2h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h2z"/></svg>`;
+ sb.innerHTML=`<b style="font-weight:600">9:30</b><span style="gap:8px">${wifi}${sig}${bat}</span>`;
+ document.getElementById('in').appendChild(sb);
+})();
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+f.onload=async()=>{try{
+ const w=f.contentWindow;const inject=()=>{if(!t)return;if(t){const st=w.document.createElement('style');st.textContent='.statusbar,.statusbar *{visibility:hidden!important;opacity:0!important;display:none!important}.layer{transform:none!important;opacity:1!important;animation:none!important;transition:none!important}.phone{animation:none!important;transition:none!important}#devsw{display:none!important}html::before,html::after,.phone::before,.phone::after,body::before,body::after{display:none!important}html body{padding:0!important;margin:0!important;display:block!important;overflow:hidden}html[data-device] body .phone,html[data-device=tablet] body div.phone{position:absolute!important;left:0!important;top:0!important;margin:0!important;border-width:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;zoom:1!important}';w.document.head.appendChild(st);const ph=w.document.querySelector('.phone');[['border-width','0'],['border-radius','0'],['box-shadow','none'],['transform','none'],['zoom','1'],['position','absolute'],['left','0'],['top','0'],['margin','0'],['width',G.fw+'px'],['height',G.fh+'px'],['min-height',G.fh+'px'],['max-height',G.fh+'px']].forEach(([k,v])=>ph.style.setProperty(k,v,'important'));w.document.body.style.setProperty('padding','0','important');}};for(let i=0;i<200;i++){try{if(w.eval("typeof S!=='undefined'&&typeof go==='function'&&document.readyState==='complete'"))break}catch(e){}await sleep(500)}await sleep(800);{const a=w.document.createElement('style');a.textContent='*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}';w.document.head.appendChild(a)}
+ w.document.documentElement.style.setProperty('--sat',t?'48px':'50px');
+ setInterval(inject,300);w.eval(P);await sleep(2500);inject();await sleep(500);
+ if(c.js==='/*recap*/'||c.js==='/*q1*/'||c.js==='/*q2*/'){
+   w.eval(POP+"go('home')");await sleep(1200);w.eval("startCheckin()");await sleep(2500);
+   if(c.js!=='/*recap*/'){const b=w.document.querySelector('[data-act=rc-go]'); if(b){b.click();await sleep(2000)}
+    if(c.js==='/*q2*/'){const idx=w.eval("SCREENS.findIndex(s=>/Worst pain/i.test(screenTitle(s)))");w.eval("CI.i="+idx+";renderCI()");await sleep(1500)}}
+ }
+ else if(c.js==='/*help*/'){w.eval(POP+"go('home')");await sleep(1200);(w.document.querySelector('.nav-help')||w.document.querySelector('[data-act=help]')).click()}
+ else{w.eval(c.js);await sleep(1500);w.eval(c.js)}
+ inject();await sleep(2500);document.title='ready'}catch(e){document.title='err '+e}};
+</script></body></html>

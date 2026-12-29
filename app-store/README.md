@@ -9,3 +9,12 @@ Chrome at the sizes above (`--virtual-time-budget=120000`, a persistent `--user-
 Slide copy and gradients are defined in the `S` array at the top of the script in compose.html.
 
 Style (28 Dec): pastel background, dark headline with a coloured italic second line, logo bars behind the phone. The earlier solid-colour template is `compose-solid.html`.
+
+# Play Store (`play-store/`)
+
+- `phone/playstore-phone-1..8.png`    1080 x 1920 (9:16)
+- `tablet/playstore-tablet-1..8.png`  1440 x 2560 (9:16), for 7" and 10" tablets
+- `graphics/play-feature-graphic-1024x500.png`, `graphics/play-icon-512.png`
+
+Source: `compose-play.html?s=0..7&d=m|t` (Android frame; Google Play takes at most 8 screenshots,
+so the recap and profile slides are left out) and `feature-play.html`.
