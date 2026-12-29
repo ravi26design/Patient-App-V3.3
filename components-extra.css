@@ -509,3 +509,4 @@ table.mx{min-width:820px;border-spacing:10px 10px}
 .oh-brand b,.oh-brand b i{color:#111!important}
 html[data-theme="dark"] .oh-logo.oh-brand{filter:none}
 html[data-theme="dark"] .oh-brand:not(.brand-pill) b,html[data-theme="dark"] .oh-brand:not(.brand-pill) b i{color:#fff!important}
+.oh-brand:not(.brand-pill) b{font-size:21px!important}

@@ -1515,3 +1515,4 @@ html[data-theme="dark"] .oh-logo.oh-brand{filter:none}
 html[data-theme="dark"] .oh-brand:not(.brand-pill) b,html[data-theme="dark"] .oh-brand:not(.brand-pill) b i{color:#fff!important}
 .oh-brand.brand-pill b,.oh-brand.brand-pill b i{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.45),0 2px 16px rgba(0,0,0,.35)}
 .oh-brand.brand-pill b{font-size:22px!important}
+.oh-brand:not(.brand-pill) b{font-size:21px!important}
