@@ -504,3 +504,8 @@ table.mx{min-width:820px;border-spacing:10px 10px}
 .oh-brand b{font:700 18px/1 Inter,system-ui,sans-serif!important;letter-spacing:-.02em;color:#E0857C}
 .oh-brand b i{font-style:normal;color:#5E93C4}
 .oh-brand img{height:26px}
+
+/* Name only, in black: no logo mark, no two-tone colours */
+.oh-brand b,.oh-brand b i{color:#111!important}
+html[data-theme="dark"] .oh-logo.oh-brand{filter:none}
+html[data-theme="dark"] .oh-brand:not(.brand-pill) b,html[data-theme="dark"] .oh-brand:not(.brand-pill) b i{color:#fff!important}

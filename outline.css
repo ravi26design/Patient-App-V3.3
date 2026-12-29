@@ -1508,3 +1508,8 @@ html body #phone #v-progress>.wal-top,html body #phone #v-wallet>.wal-top{paddin
 /* Same wordmark on the welcome screens, on a white pill so it reads over photos */
 .brand-pill{height:40px;box-sizing:border-box;padding:0 16px;border-radius:20px;background:rgba(255,255,255,.94);box-shadow:0 4px 14px rgba(18,23,26,.14)}
 .brand-pill img{height:22px}
+
+/* Name only, in black: no logo mark, no two-tone colours */
+.oh-brand b,.oh-brand b i{color:#111!important}
+html[data-theme="dark"] .oh-logo.oh-brand{filter:none}
+html[data-theme="dark"] .oh-brand:not(.brand-pill) b,html[data-theme="dark"] .oh-brand:not(.brand-pill) b i{color:#fff!important}
